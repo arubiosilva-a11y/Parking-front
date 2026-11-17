@@ -1,4 +1,5 @@
 export interface Ticket {
+
   idTicket: number;
   matricula: string;
   horaEntrada: string;
@@ -7,4 +8,5 @@ export interface Ticket {
   descuento: number | null;
   importeDescuento: number | null;
   estado: string;
+
 }

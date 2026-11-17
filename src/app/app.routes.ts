@@ -3,6 +3,7 @@ import { Routes } from '@angular/router';
 import { Inicio } from './pages/inicio/inicio';
 import { Disponibilidad } from './pages/disponibilidad/disponibilidad';
 import { TarifaVigente } from './pages/tarifa-vigente/tarifa-vigente';
+
 import { Login } from './pages/login/login';
 import { Registro } from './pages/registro/registro';
 import { MisEstancias } from './pages/mis-estancias/mis-estancias';
@@ -18,6 +19,7 @@ import { Abonados } from './pages/abonados/abonados';
 import { Informes } from './pages/informes/informes';
 
 export const routes: Routes = [
+
   { path: '', component: Inicio },
 
   { path: 'disponibilidad', component: Disponibilidad },
@@ -38,4 +40,5 @@ export const routes: Routes = [
   { path: 'informes', component: Informes },
 
   { path: '**', redirectTo: '' }
+
 ];
