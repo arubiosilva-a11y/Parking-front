@@ -1,1 +1,20 @@
-<p>navbar works!</p>
+<nav>
+  <h2>ParkControl</h2>
+
+  <a routerLink="/" routerLinkActive="activo"
+     [routerLinkActiveOptions]="{exact: true}">
+    Inicio
+  </a>
+
+  <a routerLink="/disponibilidad" routerLinkActive="activo">
+    Disponibilidad
+  </a>
+
+  <a routerLink="/tarifa-vigente" routerLinkActive="activo">
+    Tarifas
+  </a>
+
+  <a routerLink="/login" routerLinkActive="activo">
+    Iniciar sesión
+  </a>
+</nav>
