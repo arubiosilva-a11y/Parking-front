@@ -1,12 +1,13 @@
+import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
-import { Plaza } from './plaza';
+import { ServicioPlazas } from './plaza';
 
-describe('Plaza', () => {
-  let service: Plaza;
+describe('ServicioPlazas', () => {
+  let service: ServicioPlazas;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(Plaza);
+    TestBed.configureTestingModule({ providers: [provideHttpClient()] });
+    service = TestBed.inject(ServicioPlazas);
   });
 
   it('should be created', () => {

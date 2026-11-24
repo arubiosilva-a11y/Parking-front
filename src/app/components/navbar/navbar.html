@@ -1,21 +1,10 @@
-<nav>
-
-  <h2>ParkControl</h2>
-
-  <a routerLink="/">
-    Inicio
-  </a>
-
-  <a routerLink="/disponibilidad">
-    Disponibilidad
-  </a>
-
-  <a routerLink="/tarifa-vigente">
-    Tarifa vigente
-  </a>
-
-  <a routerLink="/login">
-    Iniciar sesión
-  </a>
-
+<nav class="container" aria-label="Navegación principal">
+  <a class="marca" routerLink="/">ParkControl</a>
+  <div class="enlaces">
+    <a routerLink="/" routerLinkActive="activa" [routerLinkActiveOptions]="{ exact: true }"
+       ariaCurrentWhenActive="page">Inicio</a>
+    <a routerLink="/disponibilidad" routerLinkActive="activa" ariaCurrentWhenActive="page">Disponibilidad</a>
+    <a routerLink="/tarifa-vigente" routerLinkActive="activa" ariaCurrentWhenActive="page">Tarifa vigente</a>
+    <a routerLink="/login" routerLinkActive="activa" ariaCurrentWhenActive="page">Iniciar sesión</a>
+  </div>
 </nav>
