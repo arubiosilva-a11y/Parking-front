@@ -4,13 +4,15 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 
 ## Development server
 
-To start a local development server, run:
+Inicia el backend local de ProyectoParking en el puerto 8084. Después, ejecuta:
 
 ```bash
-ng serve
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abre `http://localhost:4200/`. El servidor de Angular envía las peticiones de `/api/v1` al backend mediante `proxy.conf.json`. En producción, sirve la API bajo ese mismo prefijo en el origen del frontend.
+
+Las pantallas de operación se prueban directamente en `/entrada` y `/cobro` durante el desarrollo, mientras se incorpora el control de acceso por rol.
 
 ## Code scaffolding
 
