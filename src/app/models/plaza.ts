@@ -7,3 +7,9 @@ export interface Plaza {
   estado: string;
 
 }
+
+export interface DisponibilidadPlanta {
+  planta: number;
+  tipo: string;
+  plazasLibres: number;
+}
