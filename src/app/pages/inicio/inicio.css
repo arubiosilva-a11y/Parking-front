@@ -1,0 +1,6 @@
+.portada {
+  padding-block: clamp(2rem, 7vw, 5rem);
+  background: #e2f3eb;
+}
+
+.portada p { margin-bottom: 1.5rem; }
