@@ -1,1 +1,26 @@
-<p>entrada works!</p>
+<h1>Barrera de entrada</h1>
+<section class="panel">
+  <form (ngSubmit)="registrar()">
+    <fieldset [disabled]="guardando()">
+      <label>
+        Matrícula
+        <input name="matricula" [(ngModel)]="matricula" placeholder="1234BCD"
+               autocomplete="off" autocapitalize="characters" required>
+      </label>
+      <label>
+        Tipo de plaza
+        <input name="tipo" [(ngModel)]="tipo" required>
+      </label>
+      <button type="submit">{{ guardando() ? 'Registrando…' : 'Registrar entrada' }}</button>
+    </fieldset>
+  </form>
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  @if (ticket(); as entrada) {
+    <p class="exito" role="status">
+      Entrada de {{ entrada.matricula }} registrada. Ticket nº {{ entrada.idTicket }},
+      plaza asignada (ID {{ entrada.idPlaza }}).
+    </p>
+  }
+</section>
