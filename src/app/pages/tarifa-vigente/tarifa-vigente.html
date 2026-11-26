@@ -1,1 +1,17 @@
-<p>tarifa-vigente works!</p>
+<h1>Tarifa vigente</h1>
+<section class="panel">
+  @if (cargando()) {
+    <p role="status">Consultando la tarifa…</p>
+  } @else if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+    <button type="button" (click)="cargar()">Reintentar</button>
+  } @else if (tarifa(); as vigente) {
+    <dl class="datos">
+      <div><dt>Precio por minuto</dt><dd>{{ vigente.precioMin | currency:'EUR':'symbol':'1.2-4' }}</dd></div>
+      <div><dt>Minutos de cortesía</dt><dd>{{ vigente.minCortesia }} min</dd></div>
+      <div><dt>Máximo facturable cada 24 horas</dt><dd>{{ vigente.horasMaximas }} h</dd></div>
+    </dl>
+  } @else {
+    <p role="status">No hay una tarifa vigente.</p>
+  }
+</section>
