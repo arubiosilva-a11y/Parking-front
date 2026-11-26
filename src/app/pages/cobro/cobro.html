@@ -1,1 +1,44 @@
-<p>cobro works!</p>
+<h1>Cajero</h1>
+<section class="panel">
+  <form (ngSubmit)="consultar()">
+    <fieldset [disabled]="cobrando()">
+      <label>
+        Matrícula
+        <input name="matricula" [ngModel]="matricula" (ngModelChange)="cambiarMatricula($event)"
+               placeholder="1234BCD" autocomplete="off" autocapitalize="characters" required>
+      </label>
+      <button type="submit" [disabled]="consultando()">Consultar importe</button>
+    </fieldset>
+  </form>
+
+  @if (consultando() || cobrando()) {
+    <p role="status">{{ cobrando() ? 'Registrando el cobro…' : 'Consultando el importe…' }}</p>
+  }
+  @if (errorConsulta()) {
+    <p class="error" role="alert">{{ errorConsulta() }}</p>
+  }
+  @if (errorCobro()) {
+    <p class="error" role="alert">{{ errorCobro() }}</p>
+  }
+
+  @let valor = importe();
+  @if (valor !== null) {
+    <app-importe-ticket [importe]="valor" />
+    <form (ngSubmit)="cobrar()">
+      <fieldset [disabled]="cobrando()">
+        <label>
+          Código de cine (opcional)
+          <input name="codigoCine" [(ngModel)]="codigoCine" autocomplete="off">
+        </label>
+        <button type="submit">Confirmar cobro</button>
+      </fieldset>
+    </form>
+  }
+
+  @if (recibo(); as pagado) {
+    <p class="exito" role="status">
+      Cobro registrado para {{ pagado.matricula }}. Ticket nº {{ pagado.idTicket }}.
+      Importe final <strong>{{ pagado.importe | currency:'EUR' }}</strong>.
+    </p>
+  }
+</section>
