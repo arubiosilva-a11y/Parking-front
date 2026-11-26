@@ -1,8 +1,8 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-import { Plaza } from '../models/plaza';
+import { DisponibilidadPlanta, Plaza } from '../models/plaza';
 import { environment } from '../../environments/environment';
 
 @Injectable({
@@ -20,17 +20,8 @@ export class ServicioPlazas {
 
   }
 
-  obtenerDisponibilidad(planta: number, tipo: string): Observable<Plaza[]> {
-
-    var parametros = new HttpParams()
-      .set('planta', planta)
-      .set('tipo', tipo);
-
-    return this.http.get<Plaza[]>(
-      this.url + '/disponibilidad',
-      { params: parametros }
-    );
-
+  obtenerDisponibilidad(): Observable<DisponibilidadPlanta[]> {
+    return this.http.get<DisponibilidadPlanta[]>(this.url + '/disponibilidad');
   }
 
   crearPlaza(plaza: Partial<Plaza>): Observable<Plaza> {

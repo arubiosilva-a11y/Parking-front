@@ -1,1 +1,45 @@
-<p>disponibilidad works!</p>
+<h1>Disponibilidad de plazas</h1>
+<section class="panel">
+  @if (cargando()) {
+    <p role="status">Consultando plazas libres…</p>
+  } @else if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+    <button type="button" (click)="cargar()">Reintentar</button>
+  } @else {
+    <div class="filtros">
+      <label>
+        Planta
+        <select #filtroPlanta (change)="planta.set(filtroPlanta.value)">
+          <option value="" [selected]="planta() === ''">Todas</option>
+          @for (opcion of plantas(); track opcion) {
+            <option [value]="opcion" [selected]="planta() === opcion.toString()">{{ opcion }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Tipo de plaza
+        <select #filtroTipo (change)="tipo.set(filtroTipo.value)">
+          <option value="" [selected]="tipo() === ''">Todos</option>
+          @for (opcion of tipos(); track opcion) {
+            <option [value]="opcion" [selected]="tipo() === opcion">{{ opcion }}</option>
+          }
+        </select>
+      </label>
+    </div>
+    @if (resultados().length) {
+      <p role="status">{{ total() }} {{ total() === 1 ? 'plaza libre' : 'plazas libres' }}</p>
+      <table aria-label="Plazas libres por planta y tipo">
+        <thead>
+          <tr><th scope="col">Planta</th><th scope="col">Tipo</th><th scope="col">Plazas libres</th></tr>
+        </thead>
+        <tbody>
+          @for (fila of resultados(); track fila.planta + ':' + fila.tipo) {
+            <tr><td>{{ fila.planta }}</td><td>{{ fila.tipo }}</td><td>{{ fila.plazasLibres }}</td></tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p role="status">No hay plazas libres para esta selección.</p>
+    }
+  }
+</section>

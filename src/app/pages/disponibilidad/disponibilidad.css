@@ -1,0 +1,4 @@
+.filtros { margin-bottom: 1rem; }
+label { min-width: 8rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: .6rem .35rem; border-bottom: 1px solid var(--borde); }
