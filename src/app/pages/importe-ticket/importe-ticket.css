@@ -1,0 +1,8 @@
+.importe {
+  margin-block: 1rem;
+  padding: .75rem;
+  border-radius: .45rem;
+  background: #e2f3eb;
+}
+
+strong { margin-inline-start: .35rem; font-size: 1.25rem; }

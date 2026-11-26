@@ -9,7 +9,6 @@ import { Registro } from './pages/registro/registro';
 import { MisEstancias } from './pages/mis-estancias/mis-estancias';
 
 import { Entrada } from './pages/entrada/entrada';
-import { ImporteTicket } from './pages/importe-ticket/importe-ticket';
 import { Cobro } from './pages/cobro/cobro';
 import { Plazas } from './pages/plazas/plazas';
 import { Tickets } from './pages/tickets/tickets';
@@ -30,7 +29,7 @@ export const routes: Routes = [
   { path: 'mis-estancias', component: MisEstancias },
 
   { path: 'entrada', component: Entrada },
-  { path: 'importe-ticket', component: ImporteTicket },
+  { path: 'importe-ticket', redirectTo: 'cobro', pathMatch: 'full' },
   { path: 'cobro', component: Cobro },
   { path: 'plazas', component: Plazas },
   { path: 'tickets', component: Tickets },

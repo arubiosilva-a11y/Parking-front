@@ -11,6 +11,7 @@ describe('ImporteTicket', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(ImporteTicket);
+    fixture.componentRef.setInput('importe', 0);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
