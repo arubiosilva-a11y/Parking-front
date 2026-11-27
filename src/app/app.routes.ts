@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { acceso } from './guards/roles.guard';
 
 import { Inicio } from './pages/inicio/inicio';
 import { Disponibilidad } from './pages/disponibilidad/disponibilidad';
@@ -27,18 +28,18 @@ export const routes: Routes = [
 
   { path: 'login', component: Login },
   { path: 'registro', component: Registro },
-  { path: 'mis-estancias', component: MisEstancias },
+  { path: 'mis-estancias', component: MisEstancias, ...acceso('ABONADO') },
 
-  { path: 'entrada', component: Entrada },
+  { path: 'entrada', component: Entrada, ...acceso('ADMIN', 'OPERADOR') },
   { path: 'importe-ticket', redirectTo: 'cobro', pathMatch: 'full' },
-  { path: 'cobro', component: Cobro },
-  { path: 'plazas/nueva', component: AltaPlaza },
-  { path: 'plazas', component: Plazas },
-  { path: 'tickets', component: Tickets },
+  { path: 'cobro', component: Cobro, ...acceso('ADMIN', 'OPERADOR') },
+  { path: 'plazas/nueva', component: AltaPlaza, ...acceso('ADMIN') },
+  { path: 'plazas', component: Plazas, ...acceso('ADMIN', 'OPERADOR') },
+  { path: 'tickets', component: Tickets, ...acceso('ADMIN', 'OPERADOR') },
 
-  { path: 'tarifas', component: Tarifas },
-  { path: 'abonados', component: Abonados },
-  { path: 'informes', component: Informes },
+  { path: 'tarifas', component: Tarifas, ...acceso('ADMIN') },
+  { path: 'abonados', component: Abonados, ...acceso('ADMIN') },
+  { path: 'informes', component: Informes, ...acceso('ADMIN') },
 
   { path: '**', redirectTo: '' }
 

@@ -1,1 +1,27 @@
-<p>login works!</p>
+<h1>Iniciar sesión</h1>
+<section class="panel">
+  @if (sesion(); as activa) {
+    <p role="status">Sesión iniciada como {{ activa.nombre }}.</p>
+  } @else {
+    @if (registrado) {
+      <p class="exito" role="status">Tu cuenta está activada. Ya puedes iniciar sesión.</p>
+    }
+    <form #formulario="ngForm" (ngSubmit)="entrar(formulario)">
+      <fieldset [disabled]="guardando()">
+        <label>
+          Correo electrónico
+          <input type="email" name="email" [(ngModel)]="email" autocomplete="username" maxlength="255" email required>
+        </label>
+        <label>
+          Contraseña
+          <input type="password" name="password" [(ngModel)]="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit">{{ guardando() ? 'Entrando…' : 'Entrar' }}</button>
+        <a class="boton secundaria" routerLink="/registro">Activar cuenta de abonado</a>
+      </fieldset>
+    </form>
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+  }
+</section>
