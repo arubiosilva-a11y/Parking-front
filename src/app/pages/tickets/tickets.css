@@ -1,0 +1,11 @@
+form, .tabla { margin-bottom: 1rem; }
+.tabla { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: .6rem; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+.acciones { align-items: center; }
+.detalle { margin-top: 1rem; }
+.cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
+.cabecera h2 { margin: 0; }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 1rem; }
+dt { font-weight: 650; }
+dd { margin: 0; }

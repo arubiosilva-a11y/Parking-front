@@ -1,1 +1,112 @@
-<p>tickets works!</p>
+<h1>Tickets</h1>
+
+<section class="panel" aria-label="Historial de tickets">
+  <form (ngSubmit)="aplicarFiltros()">
+    <fieldset [disabled]="cargando()">
+      <label>
+        Matrícula
+        <input name="matricula" [(ngModel)]="matricula" placeholder="1234BCD"
+               autocomplete="off" autocapitalize="characters">
+      </label>
+      <label>
+        Estado
+        <select name="estado" [(ngModel)]="estado">
+          <option value="">Todos</option>
+          <option value="ACTIVO">Activo</option>
+          <option value="PAGADO">Pagado</option>
+        </select>
+      </label>
+      <label>Desde <input type="date" name="desde" [(ngModel)]="desde"></label>
+      <label>Hasta <input type="date" name="hasta" [(ngModel)]="hasta"></label>
+      <button type="submit">Aplicar filtros</button>
+    </fieldset>
+  </form>
+
+  @if (errorFiltros()) {
+    <p class="error" role="alert">{{ errorFiltros() }}</p>
+  }
+  @if (cargando()) {
+    <p role="status">Cargando tickets…</p>
+  } @else if (errorCarga()) {
+    <p class="error" role="alert">{{ errorCarga() }}</p>
+    <button type="button" (click)="cargarPagina(paginaSolicitada)">Reintentar</button>
+  } @else if (pagina(); as resultado) {
+    @if (resultado.content.length) {
+      <div class="tabla" role="region" aria-label="Resultados de tickets" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Ticket</th><th scope="col">Matrícula</th><th scope="col">Entrada</th>
+              <th scope="col">Estado</th><th scope="col">Importe</th><th scope="col">Detalle</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (ticket of resultado.content; track ticket.idTicket) {
+              <tr>
+                <th scope="row">{{ ticket.idTicket }}</th>
+                <td>{{ ticket.matricula }}</td>
+                <td>{{ ticket.horaEntrada | date:'dd/MM/yyyy HH:mm' }}</td>
+                <td>{{ ticket.estado }}</td>
+                <td>{{ (ticket.importe | currency:'EUR') ?? 'Pendiente' }}</td>
+                <td>
+                  <button type="button" class="boton secundaria"
+                          [attr.aria-label]="'Ver detalle del ticket ' + ticket.idTicket"
+                          [attr.aria-expanded]="idSeleccionado() === ticket.idTicket"
+                          (click)="abrirDetalle(ticket.idTicket)">Ver</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p role="status">No hay tickets para esta página.</p>
+    }
+    @if (resultado.page.totalPages > 1 || resultado.page.number > 0) {
+      <nav class="acciones" aria-label="Paginación de tickets">
+        <button type="button" class="boton secundaria" [disabled]="resultado.page.number === 0"
+                (click)="cargarPagina(resultado.page.number - 1)">Anterior</button>
+        <span>Página {{ resultado.page.number + 1 }} de {{ resultado.page.totalPages }}</span>
+        <button type="button" class="boton secundaria"
+                [disabled]="resultado.page.number + 1 >= resultado.page.totalPages"
+                (click)="cargarPagina(resultado.page.number + 1)">Siguiente</button>
+      </nav>
+    }
+  }
+</section>
+
+@if (idSeleccionado(); as id) {
+  <section class="panel detalle" aria-labelledby="titulo-detalle">
+    <div class="cabecera">
+      <h2 #tituloDetalle id="titulo-detalle" tabindex="-1">Detalle del ticket {{ id }}</h2>
+      <button type="button" class="boton secundaria" (click)="cerrarDetalle()">Cerrar detalle</button>
+    </div>
+    @if (cargandoDetalle()) {
+      <p role="status">Consultando el ticket…</p>
+    } @else if (errorDetalle()) {
+      <p class="error" role="alert">{{ errorDetalle() }}</p>
+      <button type="button" (click)="abrirDetalle(id)">Reintentar</button>
+    } @else if (detalle(); as ticket) {
+      <dl>
+        <div><dt>Matrícula</dt><dd>{{ ticket.matricula }}</dd></div>
+        <div><dt>Estado</dt><dd>{{ ticket.estado }}</dd></div>
+        <div><dt>Entrada</dt><dd>{{ ticket.horaEntrada | date:'dd/MM/yyyy HH:mm' }}</dd></div>
+        <div><dt>Salida</dt><dd>{{ (ticket.horaSalida | date:'dd/MM/yyyy HH:mm') ?? 'Pendiente' }}</dd></div>
+        <div><dt>Plaza</dt><dd>ID {{ ticket.idPlaza }}</dd></div>
+        <div><dt>Duración (min)</dt><dd>{{ ticket.minutos ?? 'Pendiente' }}</dd></div>
+        <div><dt>Importe</dt><dd>{{ (ticket.importe | currency:'EUR') ?? 'Pendiente' }}</dd></div>
+      </dl>
+      <h3>Descuentos aplicados</h3>
+      @for (descuento of ticket.descuentos; track descuento.idDescuento ?? $index) {
+        <p>
+          Promoción {{ descuento.idPromocion }} · {{ descuento.minutos }} min
+          @if (descuento.aplicadoEn) {
+            · {{ descuento.aplicadoEn | date:'dd/MM/yyyy HH:mm' }}
+          }
+        </p>
+      } @empty {
+        <p>Sin descuentos.</p>
+      }
+    }
+  </section>
+}

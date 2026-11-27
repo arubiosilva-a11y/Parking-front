@@ -1,1 +1,76 @@
-<p>plazas works!</p>
+<h1>Mapa de plazas</h1>
+
+<section class="panel" aria-label="Plazas del aparcamiento">
+  @if (cargando()) {
+    <p role="status">Cargando las plazas…</p>
+  } @else if (errorCarga()) {
+    <p class="error" role="alert">{{ errorCarga() }}</p>
+    <button type="button" (click)="cargar()">Reintentar</button>
+  } @else {
+    <div class="filtros">
+      <label>
+        Planta
+        <select #filtroPlanta (change)="planta.set(filtroPlanta.value)">
+          <option value="" [selected]="planta() === ''">Todas</option>
+          @for (opcion of plantas(); track opcion) {
+            <option [value]="opcion" [selected]="planta() === opcion.toString()">{{ opcion }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Tipo de plaza
+        <select #filtroTipo (change)="tipo.set(filtroTipo.value)">
+          <option value="" [selected]="tipo() === ''">Todos</option>
+          @for (opcion of tipos(); track opcion) {
+            <option [value]="opcion" [selected]="tipo() === opcion">{{ opcion }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Estado
+        <select #filtroEstado (change)="estado.set(filtroEstado.value)">
+          <option value="" [selected]="estado() === ''">Todos</option>
+          @for (opcion of opcionesEstado; track opcion[0]) {
+            <option [value]="opcion[0]" [selected]="estado() === opcion[0]">{{ opcion[1] }}</option>
+          }
+        </select>
+      </label>
+      <button type="button" class="boton secundaria" [disabled]="guardando() !== null" (click)="cargar()">
+        Actualizar
+      </button>
+    </div>
+
+    @if (errorEstado()) {
+      <p class="error" role="alert">{{ errorEstado() }}</p>
+    }
+    @if (confirmacion()) {
+      <p class="exito" role="status">{{ confirmacion() }}</p>
+    }
+
+    @for (grupo of mapa(); track grupo[0]) {
+      <h2>Planta {{ grupo[0] }}</h2>
+      <ul class="mapa" [attr.aria-label]="'Plazas de la planta ' + grupo[0]">
+        @for (plaza of grupo[1]; track plaza.idPlaza) {
+          <li [attr.data-estado]="plaza.estado">
+            <h3>Plaza {{ plaza.numero }}</h3>
+            <p>{{ plaza.tipo }} · {{ estados[plaza.estado] }}</p>
+            @if (plaza.estado !== 'OCUPADO') {
+              <button type="button" class="boton secundaria" [disabled]="guardando() !== null"
+                      [attr.aria-label]="(plaza.estado === 'LIBRE' ? 'Bloquear' : 'Desbloquear')
+                        + ' plaza ' + plaza.numero + ', planta ' + plaza.planta"
+                      (click)="cambiarEstado(plaza)">
+                @if (guardando() === plaza.idPlaza) {
+                  Actualizando…
+                } @else {
+                  {{ plaza.estado === 'LIBRE' ? 'Bloquear' : 'Desbloquear' }}
+                }
+              </button>
+            }
+          </li>
+        }
+      </ul>
+    } @empty {
+      <p class="vacio" role="status">No hay plazas para esta selección.</p>
+    }
+  }
+</section>

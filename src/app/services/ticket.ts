@@ -1,8 +1,8 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { ImporteActual, Ticket } from '../models/ticket';
+import { DetalleTicket, FiltrosTicket, ImporteActual, PaginaTickets, Ticket } from '../models/ticket';
 
 @Injectable({ providedIn: 'root' })
 export class ServicioTickets {
@@ -19,5 +19,19 @@ export class ServicioTickets {
 
   pagar(matricula: string, codigoCine: string): Observable<Ticket> {
     return this.http.post<Ticket>(this.url + '/pago', { matricula, codigoCine: codigoCine || null });
+  }
+
+  listar(filtros: FiltrosTicket, pagina: number): Observable<PaginaTickets> {
+    let params = new HttpParams().set('page', pagina).set('size', 20);
+    for (const [campo, valor] of Object.entries(filtros)) {
+      if (valor) {
+        params = params.set(campo, valor);
+      }
+    }
+    return this.http.get<PaginaTickets>(this.url, { params });
+  }
+
+  consultarDetalle(id: number): Observable<DetalleTicket> {
+    return this.http.get<DetalleTicket>(this.url + '/' + id);
   }
 }

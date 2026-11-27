@@ -1,0 +1,22 @@
+.mapa {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .75rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.mapa li {
+  padding: .8rem;
+  border: 1px solid var(--borde);
+  border-radius: .6rem;
+  background: #f4f6f7;
+}
+
+.mapa li[data-estado="LIBRE"] { background: #e0f4e9; }
+.mapa li[data-estado="BLOQUEADA"] { background: #f9eddd; }
+.mapa h3 { margin: 0; }
+.mapa p { margin-bottom: .5rem; }
+.filtros label { min-width: 8rem; }
+.vacio { margin-top: 1rem; }

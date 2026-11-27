@@ -19,3 +19,31 @@ export interface Ticket {
 export interface ImporteActual {
   importe: number;
 }
+
+export interface FiltrosTicket {
+  matricula?: string;
+  estado?: string;
+  desde?: string;
+  hasta?: string;
+}
+
+export interface PaginaTickets {
+  content: Ticket[];
+  page: {
+    size: number;
+    number: number;
+    totalElements: number;
+    totalPages: number;
+  };
+}
+
+export interface DescuentoTicket {
+  idDescuento: number | null;
+  idPromocion: number;
+  minutos: number;
+  aplicadoEn: string | null;
+}
+
+export interface DetalleTicket extends Ticket {
+  descuentos: DescuentoTicket[];
+}

@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-import { DisponibilidadPlanta, Plaza } from '../models/plaza';
+import { DisponibilidadPlanta, EstadoPlaza, Plaza } from '../models/plaza';
 import { environment } from '../../environments/environment';
 
 @Injectable({
@@ -30,7 +30,7 @@ export class ServicioPlazas {
 
   }
 
-  cambiarEstado(id: number, estado: string): Observable<Plaza> {
+  cambiarEstado(id: number, estado: EstadoPlaza): Observable<Plaza> {
 
     return this.http.patch<Plaza>(
       this.url + '/' + id + '/estado',

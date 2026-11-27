@@ -1,21 +1,71 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Tickets } from './tickets';
 
+const ticket = {
+  idTicket: 17,
+  matricula: '1234BCD',
+  horaEntrada: '2026-11-26T09:00:00',
+  horaSalida: null,
+  minutos: null,
+  importe: null,
+  estado: 'Activo',
+  idPlaza: 3,
+};
+
 describe('Tickets', () => {
-  let component: Tickets;
   let fixture: ComponentFixture<Tickets>;
+  let http: HttpTestingController;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Tickets],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
+    http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(Tickets);
-    component = fixture.componentInstance;
+    fixture.detectChanges();
+    http.expectOne('/api/v1/tickets?page=0&size=20').flush({
+      content: [ticket],
+      page: { size: 20, number: 0, totalElements: 21, totalPages: 2 },
+    });
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  afterEach(() => http.verify());
+
+  it('normaliza la matrícula y mantiene los filtros al cambiar de página', async () => {
+    const pagina: HTMLElement = fixture.nativeElement;
+    const matricula = pagina.querySelector<HTMLInputElement>('input[name="matricula"]')!;
+    matricula.value = '1234 bcd';
+    matricula.dispatchEvent(new Event('input'));
+    pagina.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
+
+    http.expectOne('/api/v1/tickets?page=0&size=20&matricula=1234BCD').flush({
+      content: [ticket],
+      page: { size: 20, number: 0, totalElements: 21, totalPages: 2 },
+    });
+    await fixture.whenStable();
+    pagina.querySelector<HTMLButtonElement>('nav button:last-child')!.click();
+    http.expectOne('/api/v1/tickets?page=1&size=20&matricula=1234BCD').flush({
+      content: [ticket],
+      page: { size: 20, number: 1, totalElements: 21, totalPages: 2 },
+    });
+    await fixture.whenStable();
+    expect(pagina.querySelector('nav')?.textContent).toContain('Página 2 de 2');
+  });
+
+  it('consulta el detalle y muestra también los descuentos anteriores sin identificador', async () => {
+    const pagina: HTMLElement = fixture.nativeElement;
+    pagina.querySelector<HTMLButtonElement>('button[aria-label="Ver detalle del ticket 17"]')!.click();
+    http.expectOne('/api/v1/tickets/17').flush({
+      ...ticket,
+      descuentos: [{ idDescuento: null, idPromocion: 4, minutos: 30, aplicadoEn: null }],
+    });
+    await fixture.whenStable();
+    expect(document.activeElement?.id).toBe('titulo-detalle');
+    expect(pagina.querySelector('.detalle')?.textContent).toContain('Promoción 4 · 30 min');
   });
 });
