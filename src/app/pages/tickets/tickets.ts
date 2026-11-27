@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import {
-  afterNextRender, Component, DestroyRef, ElementRef, inject, Injector, OnInit, signal, viewChild,
+  afterNextRender, Component, DestroyRef, ElementRef, inject, Injector, input, OnInit, signal, viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -24,6 +24,7 @@ export class Tickets implements OnInit {
   private filtrosAplicados: FiltrosTicket = {};
   private consultaDetalle?: Subscription;
 
+  readonly soloPropios = input(false);
   protected matricula = '';
   protected estado = '';
   protected desde = '';
@@ -47,7 +48,7 @@ export class Tickets implements OnInit {
       return;
     }
     this.errorFiltros.set('');
-    const matricula = this.matricula.trim() ? validarMatricula(this.matricula) : undefined;
+    const matricula = !this.soloPropios() && this.matricula.trim() ? validarMatricula(this.matricula) : undefined;
     if (matricula === null) {
       this.errorFiltros.set('Introduce una matrícula española válida.');
       return;

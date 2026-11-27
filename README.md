@@ -12,7 +12,9 @@ npm start
 
 Abre `http://localhost:4200/`. El servidor de Angular envía las peticiones de `/api/v1` al backend mediante `proxy.conf.json`. En producción, sirve la API bajo ese mismo prefijo en el origen del frontend.
 
-Las pantallas de operación se prueban directamente en `/entrada` y `/cobro` durante el desarrollo, mientras se incorpora el control de acceso por rol.
+Entra en `/login` con una cuenta de Spring Boot. El menú muestra las pantallas del rol de esa cuenta. Para activar una cuenta de abonado, un administrador genera el código desde `/abonados`; el titular lo usa en `/registro` junto con el correo de su ficha.
+
+La sesión se guarda en `sessionStorage` de la pestaña y se elimina al cerrar sesión, al caducar o si la API rechaza el token. Angular controla la navegación y Spring Boot valida el rol y la propiedad de los tickets.
 
 ## Code scaffolding
 

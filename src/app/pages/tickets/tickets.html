@@ -1,13 +1,15 @@
-<h1>Tickets</h1>
+<h1>{{ soloPropios() ? 'Mis estancias' : 'Tickets' }}</h1>
 
 <section class="panel" aria-label="Historial de tickets">
   <form (ngSubmit)="aplicarFiltros()">
     <fieldset [disabled]="cargando()">
-      <label>
-        Matrícula
-        <input name="matricula" [(ngModel)]="matricula" placeholder="1234BCD"
-               autocomplete="off" autocapitalize="characters">
-      </label>
+      @if (!soloPropios()) {
+        <label>
+          Matrícula
+          <input name="matricula" [(ngModel)]="matricula" placeholder="1234BCD"
+                 autocomplete="off" autocapitalize="characters">
+        </label>
+      }
       <label>
         Estado
         <select name="estado" [(ngModel)]="estado">

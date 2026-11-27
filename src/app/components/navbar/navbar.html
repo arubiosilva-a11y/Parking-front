@@ -5,6 +5,25 @@
        ariaCurrentWhenActive="page">Inicio</a>
     <a routerLink="/disponibilidad" routerLinkActive="activa" ariaCurrentWhenActive="page">Disponibilidad</a>
     <a routerLink="/tarifa-vigente" routerLinkActive="activa" ariaCurrentWhenActive="page">Tarifa vigente</a>
-    <a routerLink="/login" routerLinkActive="activa" ariaCurrentWhenActive="page">Iniciar sesión</a>
+    @if (sesion(); as activa) {
+      @if (activa.rol === 'ABONADO') {
+        <a routerLink="/mis-estancias" routerLinkActive="activa" ariaCurrentWhenActive="page">Mis estancias</a>
+      } @else {
+        <a routerLink="/entrada" routerLinkActive="activa" ariaCurrentWhenActive="page">Entrada</a>
+        <a routerLink="/cobro" routerLinkActive="activa" ariaCurrentWhenActive="page">Cajero</a>
+        <a routerLink="/plazas" routerLinkActive="activa" [routerLinkActiveOptions]="{ exact: true }"
+           ariaCurrentWhenActive="page">Mapa de plazas</a>
+        <a routerLink="/tickets" routerLinkActive="activa" ariaCurrentWhenActive="page">Tickets</a>
+        @if (activa.rol === 'ADMIN') {
+          <a routerLink="/plazas/nueva" routerLinkActive="activa" ariaCurrentWhenActive="page">Nueva plaza</a>
+          <a routerLink="/tarifas" routerLinkActive="activa" ariaCurrentWhenActive="page">Tarifas</a>
+          <a routerLink="/abonados" routerLinkActive="activa" ariaCurrentWhenActive="page">Abonados</a>
+          <a routerLink="/informes" routerLinkActive="activa" ariaCurrentWhenActive="page">Informes</a>
+        }
+      }
+      <button class="boton secundaria" type="button" (click)="salir()">Cerrar sesión</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="activa" ariaCurrentWhenActive="page">Iniciar sesión</a>
+    }
   </div>
 </nav>
