@@ -9,9 +9,19 @@
       </label>
       <label>
         Tipo de plaza
-        <input name="tipo" [(ngModel)]="tipo" required>
+        <select name="tipo" [(ngModel)]="tipo"
+                [disabled]="cargandoTipos() || !!errorTipos() || !tipos().length" required>
+          <option value="" disabled>Selecciona un tipo</option>
+          @if (!errorTipos()) {
+            @for (opcion of tipos(); track opcion) {
+              <option [value]="opcion">{{ opcion }}</option>
+            }
+          }
+        </select>
       </label>
-      <button type="submit">{{ guardando() ? 'Registrando…' : 'Registrar entrada' }}</button>
+      <button type="submit" [disabled]="cargandoTipos() || !!errorTipos() || !tipo">
+        {{ guardando() ? 'Registrando…' : 'Registrar entrada' }}
+      </button>
     </fieldset>
   </form>
   @if (error()) {
@@ -22,5 +32,14 @@
       Entrada de {{ entrada.matricula }} registrada. Ticket nº {{ entrada.idTicket }},
       plaza asignada (ID {{ entrada.idPlaza }}).
     </p>
+  }
+  @if (cargandoTipos()) {
+    <p class="disponibilidad" role="status">Consultando los tipos de plaza disponibles…</p>
+  } @else if (errorTipos()) {
+    <p class="error" role="alert">{{ errorTipos() }}</p>
+    <button class="boton secundaria" type="button" (click)="cargarTipos()">Actualizar disponibilidad</button>
+  } @else if (!tipos().length) {
+    <p class="disponibilidad" role="status">No hay plazas libres en este momento.</p>
+    <button class="boton secundaria" type="button" (click)="cargarTipos()">Actualizar disponibilidad</button>
   }
 </section>

@@ -51,17 +51,16 @@ describe('Auth', () => {
     expect(router.url).toBe('/entrada');
     expect(auth.sesion()?.rol).toBe('OPERADOR');
     expect(sessionStorage.getItem(CLAVE_SESION)).not.toContain(datos.password);
-
-    await harness.navigateByUrl('/informes');
-    expect(router.url).toBe('/');
-    await harness.navigateByUrl('/entrada');
-
-    const cliente = TestBed.inject(HttpClient);
-    cliente.get('/api/v1/plazas/disponibilidad').subscribe();
     const publica = http.expectOne('/api/v1/plazas/disponibilidad');
     expect(publica.request.headers.has('Authorization')).toBe(false);
     publica.flush([]);
 
+    await harness.navigateByUrl('/informes');
+    expect(router.url).toBe('/');
+    await harness.navigateByUrl('/entrada');
+    http.expectOne('/api/v1/plazas/disponibilidad').flush([]);
+
+    const cliente = TestBed.inject(HttpClient);
     cliente.get('/api/v1/plazas').subscribe({ error: () => {} });
     const protegida = http.expectOne('/api/v1/plazas');
     expect(protegida.request.headers.get('Authorization')).toBe('Bearer operador-prueba');
