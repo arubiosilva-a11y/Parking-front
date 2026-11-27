@@ -1,22 +1,26 @@
 .mapa {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-  gap: .75rem;
+  gap: .65rem;
   margin: 0 0 1.5rem;
   padding: 0;
   list-style: none;
 }
 
 .mapa li {
+  --estado: var(--texto-secundario);
   padding: .8rem;
   border: 1px solid var(--borde);
-  border-radius: .6rem;
-  background: #f4f6f7;
+  border-block-start: 2px solid var(--estado);
+  border-radius: var(--radio);
+  background: var(--fondo);
 }
 
-.mapa li[data-estado="LIBRE"] { background: #e0f4e9; }
-.mapa li[data-estado="BLOQUEADA"] { background: #f9eddd; }
-.mapa h3 { margin: 0; }
-.mapa p { margin-bottom: .5rem; }
-.filtros label { min-width: 8rem; }
+.mapa li[data-estado="LIBRE"] { --estado: var(--exito); }
+.mapa li[data-estado="BLOQUEADA"] { --estado: var(--primario); }
+.mapa h3 { margin: 0 0 .25rem; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.mapa p { margin-bottom: .65rem; }
+.estado { color: var(--estado); font-weight: 600; }
+.filtros { margin-bottom: 1.25rem; }
+.filtros label { flex: 0 1 11rem; }
 .vacio { margin-top: 1rem; }

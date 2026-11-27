@@ -28,16 +28,18 @@
     </div>
     @if (resultados().length) {
       <p role="status">{{ total() }} {{ total() === 1 ? 'plaza libre' : 'plazas libres' }}</p>
-      <table aria-label="Plazas libres por planta y tipo">
-        <thead>
-          <tr><th scope="col">Planta</th><th scope="col">Tipo</th><th scope="col">Plazas libres</th></tr>
-        </thead>
-        <tbody>
-          @for (fila of resultados(); track fila.planta + ':' + fila.tipo) {
-            <tr><td>{{ fila.planta }}</td><td>{{ fila.tipo }}</td><td>{{ fila.plazasLibres }}</td></tr>
-          }
-        </tbody>
-      </table>
+      <div class="tabla" role="region" aria-label="Plazas libres por planta y tipo" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Planta</th><th scope="col">Tipo</th><th scope="col" class="numero">Plazas libres</th></tr>
+          </thead>
+          <tbody>
+            @for (fila of resultados(); track fila.planta + ':' + fila.tipo) {
+              <tr><td>{{ fila.planta }}</td><td>{{ fila.tipo }}</td><td class="numero">{{ fila.plazasLibres }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
     } @else {
       <p role="status">No hay plazas libres para esta selección.</p>
     }

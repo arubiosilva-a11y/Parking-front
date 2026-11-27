@@ -1,8 +1,18 @@
 .importe {
-  margin-block: 1rem;
-  padding: .75rem;
-  border-radius: .45rem;
-  background: #e2f3eb;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-block: 1.5rem;
+  padding: .9rem 1.2rem;
+  border-inline-start: 3px solid var(--primario);
+  background: var(--fondo);
+  color: var(--texto-secundario);
 }
 
-strong { margin-inline-start: .35rem; font-size: 1.25rem; }
+strong {
+  color: var(--primario);
+  font: 700 clamp(2.25rem, 7vw, 4rem) / 1 var(--fuente-titulos);
+  font-variant-numeric: tabular-nums;
+}

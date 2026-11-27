@@ -53,7 +53,7 @@
         @for (plaza of grupo[1]; track plaza.idPlaza) {
           <li [attr.data-estado]="plaza.estado">
             <h3>Plaza {{ plaza.numero }}</h3>
-            <p>{{ plaza.tipo }} · {{ estados[plaza.estado] }}</p>
+            <p>{{ plaza.tipo }} · <span class="estado">{{ estados[plaza.estado] }}</span></p>
             @if (plaza.estado !== 'OCUPADO') {
               <button type="button" class="boton secundaria" [disabled]="guardando() !== null"
                       [attr.aria-label]="(plaza.estado === 'LIBRE' ? 'Bloquear' : 'Desbloquear')

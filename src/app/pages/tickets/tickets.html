@@ -39,7 +39,7 @@
           <thead>
             <tr>
               <th scope="col">Ticket</th><th scope="col">Matrícula</th><th scope="col">Entrada</th>
-              <th scope="col">Estado</th><th scope="col">Importe</th><th scope="col">Detalle</th>
+              <th scope="col">Estado</th><th scope="col" class="numero">Importe</th><th scope="col">Detalle</th>
             </tr>
           </thead>
           <tbody>
@@ -49,7 +49,7 @@
                 <td>{{ ticket.matricula }}</td>
                 <td>{{ ticket.horaEntrada | date:'dd/MM/yyyy HH:mm' }}</td>
                 <td>{{ ticket.estado }}</td>
-                <td>{{ (ticket.importe | currency:'EUR') ?? 'Pendiente' }}</td>
+                <td class="numero">{{ (ticket.importe | currency:'EUR') ?? 'Pendiente' }}</td>
                 <td>
                   <button type="button" class="boton secundaria"
                           [attr.aria-label]="'Ver detalle del ticket ' + ticket.idTicket"

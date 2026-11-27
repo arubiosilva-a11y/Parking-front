@@ -22,10 +22,10 @@
         </p>
         <div class="tabla" role="region" aria-label="Recaudación por día" tabindex="0">
           <table>
-            <thead><tr><th scope="col">Fecha</th><th scope="col">Total</th></tr></thead>
+            <thead><tr><th scope="col">Fecha</th><th scope="col" class="numero">Total</th></tr></thead>
             <tbody>
               @for (dia of dias; track dia.fecha) {
-                <tr><td>{{ dia.fecha | date:'dd/MM/yyyy' }}</td><td>{{ dia.total | currency:'EUR' }}</td></tr>
+                <tr><td>{{ dia.fecha | date:'dd/MM/yyyy' }}</td><td class="numero">{{ dia.total | currency:'EUR' }}</td></tr>
               }
             </tbody>
           </table>
@@ -53,16 +53,18 @@
       <table>
         <thead>
           <tr>
-            <th scope="col">Planta</th><th scope="col">Total de plazas</th><th scope="col">Ocupadas</th>
-            <th scope="col">Ocupación</th><th scope="col">Estancia media</th>
+            <th scope="col">Planta</th><th scope="col" class="numero">Total de plazas</th>
+            <th scope="col" class="numero">Ocupadas</th><th scope="col" class="numero">Ocupación</th>
+            <th scope="col" class="numero">Estancia media</th>
           </tr>
         </thead>
         <tbody>
           @for (fila of ocupacion(); track fila.planta) {
             <tr>
-              <th scope="row">{{ fila.planta }}</th><td>{{ fila.totalPlazas }}</td><td>{{ fila.plazasOcupadas }}</td>
-              <td>{{ fila.porcentajeOcupacion | number:'1.0-2' }} %</td>
-              <td>{{ fila.estanciaMediaMinutos | number:'1.0-2' }} min</td>
+              <th scope="row">{{ fila.planta }}</th><td class="numero">{{ fila.totalPlazas }}</td>
+              <td class="numero">{{ fila.plazasOcupadas }}</td>
+              <td class="numero">{{ fila.porcentajeOcupacion | number:'1.0-2' }} %</td>
+              <td class="numero">{{ fila.estanciaMediaMinutos | number:'1.0-2' }} min</td>
             </tr>
           }
         </tbody>
