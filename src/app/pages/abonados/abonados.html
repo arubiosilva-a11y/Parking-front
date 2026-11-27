@@ -36,3 +36,32 @@
     </p>
   }
 </section>
+
+<section class="panel" aria-labelledby="titulo-activacion">
+  <h2 id="titulo-activacion">Activación de cuenta</h2>
+  <p>Entrega el código al titular del abono. Generar uno nuevo invalida el anterior.</p>
+  <form (ngSubmit)="emitirActivacion()">
+    <fieldset [disabled]="emitiendo()">
+      <label>
+        Número de abonado
+        <input type="number" name="idActivacion" min="1" step="1" [(ngModel)]="idActivacion" required>
+      </label>
+      <button type="submit">{{ emitiendo() ? 'Generando…' : 'Generar código' }}</button>
+    </fieldset>
+  </form>
+  @if (errorActivacion()) {
+    <p class="error" role="alert">{{ errorActivacion() }}</p>
+  }
+  @if (activacion(); as emitida) {
+    <div class="exito">
+      <p role="status">
+        Código generado para el abonado nº {{ emitida.idAbonado }}.
+        Caduca el {{ emitida.expiraEn | date:'dd/MM/yyyy HH:mm' }}.
+      </p>
+      <label>
+        Código de activación
+        <input name="codigoEmitido" type="text" readonly [value]="emitida.codigo">
+      </label>
+    </div>
+  }
+</section>

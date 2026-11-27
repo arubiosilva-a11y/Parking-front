@@ -51,4 +51,19 @@ describe('Abonados', () => {
     expect(pagina.querySelector('[role="alert"]')?.textContent).toContain('Ya existe un abonado');
     expect(pagina.querySelector<HTMLInputElement>('input[name="matricula"]')?.value).toBe('1234 bcd');
   });
+
+  it('emite un código de activación para el número de abonado solicitado', async () => {
+    const pagina: HTMLElement = fixture.nativeElement;
+    const abonado = pagina.querySelector<HTMLInputElement>('input[name="idActivacion"]')!;
+    abonado.value = '8';
+    abonado.dispatchEvent(new Event('input'));
+    abonado.form?.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+
+    const peticion = http.expectOne('/api/v1/abonados/8/activacion');
+    expect(peticion.request.method).toBe('POST');
+    const codigo = 'c'.repeat(43);
+    peticion.flush({ codigo, expiraEn: '2026-11-28T08:00:00Z' });
+    await fixture.whenStable();
+    expect(pagina.querySelector<HTMLInputElement>('input[name="codigoEmitido"]')?.value).toBe(codigo);
+  });
 });

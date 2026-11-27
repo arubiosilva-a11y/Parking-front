@@ -10,3 +10,8 @@ export interface Abonado {
 }
 
 export type AltaAbonado = Omit<Abonado, 'idAbonado'>;
+
+export interface ActivacionAbonado {
+  codigo: string;
+  expiraEn: string;
+}

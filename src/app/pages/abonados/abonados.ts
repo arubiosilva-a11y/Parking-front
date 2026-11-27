@@ -1,13 +1,14 @@
+import { DatePipe } from '@angular/common';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule, NgForm } from '@angular/forms';
-import { Abonado } from '../../models/abonado';
+import { Abonado, ActivacionAbonado } from '../../models/abonado';
 import { ServicioAbonados } from '../../services/abonado';
 import { mensajeApi } from '../../utils/error-api';
 import { validarMatricula } from '../../utils/matricula';
 
 @Component({
-  imports: [FormsModule],
+  imports: [DatePipe, FormsModule],
   selector: 'app-abonados',
   styleUrl: './abonados.css',
   templateUrl: './abonados.html',
@@ -21,9 +22,13 @@ export class Abonados {
   protected matricula = '';
   protected fechaIni = '';
   protected fechaFin = '';
+  protected idActivacion: number | null = null;
   protected readonly guardando = signal(false);
   protected readonly error = signal('');
   protected readonly creado = signal<Abonado | null>(null);
+  protected readonly emitiendo = signal(false);
+  protected readonly errorActivacion = signal('');
+  protected readonly activacion = signal<(ActivacionAbonado & { idAbonado: number }) | null>(null);
 
   protected guardar(formulario: NgForm): void {
     if (this.guardando()) {
@@ -54,12 +59,45 @@ export class Abonados {
       .subscribe({
         next: (abonado) => {
           this.creado.set(abonado);
+          if (!this.emitiendo()) {
+            this.idActivacion = abonado.idAbonado;
+            this.activacion.set(null);
+            this.errorActivacion.set('');
+          }
           formulario.resetForm({ nombre: '', email: '', matricula: '', fechaIni: '', fechaFin: '' });
           this.guardando.set(false);
         },
         error: (error: unknown) => {
           this.error.set(mensajeApi(error, 'No se pudo dar de alta al abonado.'));
           this.guardando.set(false);
+        },
+      });
+  }
+
+  protected emitirActivacion(): void {
+    if (this.emitiendo()) {
+      return;
+    }
+
+    this.activacion.set(null);
+    this.errorActivacion.set('');
+    const idAbonado = this.idActivacion;
+    if (idAbonado === null || !Number.isInteger(idAbonado) || idAbonado <= 0) {
+      this.errorActivacion.set('Introduce un número de abonado válido.');
+      return;
+    }
+
+    this.emitiendo.set(true);
+    this.servicio.emitirActivacion(idAbonado)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (activacion) => {
+          this.activacion.set({ ...activacion, idAbonado });
+          this.emitiendo.set(false);
+        },
+        error: (error: unknown) => {
+          this.errorActivacion.set(mensajeApi(error, 'No se pudo generar el código de activación.'));
+          this.emitiendo.set(false);
         },
       });
   }

@@ -1,1 +1,33 @@
-<p>registro works!</p>
+<h1>Activar cuenta de abonado</h1>
+<section class="panel">
+  @if (sesion(); as activa) {
+    <p role="status">Sesión iniciada como {{ activa.nombre }}.</p>
+  } @else {
+    <p>Usa el correo de tu ficha de abonado y el código de activación que te facilitó el aparcamiento.</p>
+    <form #formulario="ngForm" (ngSubmit)="registrar(formulario)">
+      <fieldset [disabled]="guardando()">
+        <label>
+          Correo electrónico
+          <input type="email" name="email" [(ngModel)]="email" autocomplete="username" maxlength="255" email required>
+        </label>
+        <label>
+          Código de activación
+          <input name="codigo" [(ngModel)]="codigo" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        </label>
+        <label>
+          Contraseña (mínimo 12 caracteres)
+          <input type="password" name="password" [(ngModel)]="password" autocomplete="new-password" required>
+        </label>
+        <label>
+          Repetir contraseña
+          <input type="password" name="confirmPassword" [(ngModel)]="confirmPassword" autocomplete="new-password" required>
+        </label>
+        <button type="submit">{{ guardando() ? 'Activando…' : 'Activar cuenta' }}</button>
+        <a class="boton secundaria" routerLink="/login">Volver a iniciar sesión</a>
+      </fieldset>
+    </form>
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+  }
+</section>
