@@ -1,1 +1,38 @@
-<p>abonados works!</p>
+<h1>Alta de abonado</h1>
+<section class="panel">
+  <form #formulario="ngForm" (ngSubmit)="guardar(formulario)">
+    <fieldset [disabled]="guardando()">
+      <label>
+        Nombre
+        <input name="nombre" autocomplete="name" [(ngModel)]="nombre" required>
+      </label>
+      <label>
+        Correo electrónico
+        <input type="email" name="email" autocomplete="email" [(ngModel)]="email" email required>
+      </label>
+      <label>
+        Matrícula
+        <input name="matricula" placeholder="1234BCD" autocapitalize="characters"
+               autocomplete="off" [(ngModel)]="matricula" required>
+      </label>
+      <label>
+        Inicio del abono
+        <input type="datetime-local" name="fechaIni" [(ngModel)]="fechaIni" required>
+      </label>
+      <label>
+        Fin del abono
+        <input type="datetime-local" name="fechaFin" [(ngModel)]="fechaFin" required>
+      </label>
+      <button type="submit">{{ guardando() ? 'Guardando…' : 'Dar de alta' }}</button>
+    </fieldset>
+  </form>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  @if (creado(); as abonado) {
+    <p class="exito" role="status">
+      Abono nº {{ abonado.idAbonado }} registrado para {{ abonado.nombre }} ({{ abonado.matricula }}).
+    </p>
+  }
+</section>

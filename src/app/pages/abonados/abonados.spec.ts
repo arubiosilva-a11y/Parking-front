@@ -1,21 +1,54 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Abonados } from './abonados';
 
 describe('Abonados', () => {
-  let component: Abonados;
   let fixture: ComponentFixture<Abonados>;
+  let http: HttpTestingController;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Abonados],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Abonados);
-    component = fixture.componentInstance;
+    http = TestBed.inject(HttpTestingController);
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  afterEach(() => http.verify());
+
+  it('valida el intervalo y conserva los datos si la API rechaza el alta', async () => {
+    const pagina: HTMLElement = fixture.nativeElement;
+    const cambiar = (nombre: string, valor: string) => {
+      const input = pagina.querySelector<HTMLInputElement>(`input[name="${nombre}"]`)!;
+      input.value = valor;
+      input.dispatchEvent(new Event('input'));
+    };
+    cambiar('nombre', '  Ana López  ');
+    cambiar('email', 'ana@example.com');
+    cambiar('matricula', '1234 bcd');
+    cambiar('fechaIni', '2026-11-28T08:00');
+    cambiar('fechaFin', '2026-11-27T08:00');
+    const boton = pagina.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    boton.click();
+    await fixture.whenStable();
+    http.expectNone('/api/v1/abonados');
+    expect(pagina.querySelector('[role="alert"]')?.textContent).toContain('posterior o igual');
+
+    cambiar('fechaFin', '2026-12-28T08:00');
+    boton.click();
+    const peticion = http.expectOne('/api/v1/abonados');
+    expect(peticion.request.method).toBe('POST');
+    expect(peticion.request.body).toEqual({
+      nombre: 'Ana López', email: 'ana@example.com', matricula: '1234BCD',
+      fechaIni: '2026-11-28T08:00', fechaFin: '2026-12-28T08:00',
+    });
+    peticion.flush({ detail: 'Ya existe un abonado con esa matrícula' }, { status: 409, statusText: 'Conflict' });
+    await fixture.whenStable();
+    expect(pagina.querySelector('[role="alert"]')?.textContent).toContain('Ya existe un abonado');
+    expect(pagina.querySelector<HTMLInputElement>('input[name="matricula"]')?.value).toBe('1234 bcd');
   });
 });

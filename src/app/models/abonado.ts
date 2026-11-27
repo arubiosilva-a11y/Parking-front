@@ -8,3 +8,5 @@ export interface Abonado {
   fechaFin: string;
 
 }
+
+export type AltaAbonado = Omit<Abonado, 'idAbonado'>;

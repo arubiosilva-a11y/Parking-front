@@ -1,0 +1,27 @@
+<h1>Nueva plaza</h1>
+<section class="panel">
+  <form #formulario="ngForm" (ngSubmit)="guardar(formulario)">
+    <fieldset [disabled]="guardando()">
+      <label>
+        Número de plaza
+        <input type="number" name="numero" min="1" step="1" [(ngModel)]="numero" required>
+      </label>
+      <label>
+        Planta
+        <input type="number" name="planta" step="1" [(ngModel)]="planta" required>
+      </label>
+      <label>
+        Tipo de plaza
+        <input name="tipo" autocomplete="off" [(ngModel)]="tipo" required>
+      </label>
+      <button type="submit">{{ guardando() ? 'Guardando…' : 'Crear plaza' }}</button>
+      <a class="boton secundaria" routerLink="/plazas">Ver mapa</a>
+    </fieldset>
+  </form>
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  @if (creada(); as plaza) {
+    <p class="exito" role="status">Plaza {{ plaza.numero }} creada en la planta {{ plaza.planta }}.</p>
+  }
+</section>

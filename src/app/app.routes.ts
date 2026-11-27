@@ -14,6 +14,7 @@ import { Plazas } from './pages/plazas/plazas';
 import { Tickets } from './pages/tickets/tickets';
 
 import { Tarifas } from './pages/tarifas/tarifas';
+import { AltaPlaza } from './pages/alta-plaza/alta-plaza';
 import { Abonados } from './pages/abonados/abonados';
 import { Informes } from './pages/informes/informes';
 
@@ -31,6 +32,7 @@ export const routes: Routes = [
   { path: 'entrada', component: Entrada },
   { path: 'importe-ticket', redirectTo: 'cobro', pathMatch: 'full' },
   { path: 'cobro', component: Cobro },
+  { path: 'plazas/nueva', component: AltaPlaza },
   { path: 'plazas', component: Plazas },
   { path: 'tickets', component: Tickets },
 
