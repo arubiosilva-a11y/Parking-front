@@ -7,3 +7,5 @@ export interface Tarifa {
   fechaAplicacion: string;
 
 }
+
+export type AltaTarifa = Omit<Tarifa, 'idTarifa'>;

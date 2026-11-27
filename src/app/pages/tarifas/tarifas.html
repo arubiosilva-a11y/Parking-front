@@ -1,1 +1,35 @@
-<p>tarifas works!</p>
+<h1>Nueva tarifa</h1>
+<section class="panel">
+  <form #formulario="ngForm" (ngSubmit)="guardar(formulario)">
+    <fieldset [disabled]="guardando()">
+      <label>
+        Precio por minuto (€)
+        <input type="number" name="precioMin" step="any" [(ngModel)]="precioMin" required>
+      </label>
+      <label>
+        Minutos de cortesía
+        <input type="number" name="minCortesia" min="0" step="1" [(ngModel)]="minCortesia" required>
+      </label>
+      <label>
+        Máximo de horas facturables cada 24 horas
+        <input type="number" name="horasMaximas" min="1" step="1" [(ngModel)]="horasMaximas" required>
+      </label>
+      <label>
+        Fecha y hora de aplicación
+        <input type="datetime-local" name="fechaAplicacion" [(ngModel)]="fechaAplicacion" required>
+      </label>
+      <button type="submit">{{ guardando() ? 'Guardando…' : 'Crear tarifa' }}</button>
+    </fieldset>
+  </form>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  @if (creada(); as tarifa) {
+    <p class="exito" role="status">
+      Tarifa nº {{ tarifa.idTarifa }} guardada.
+      {{ tarifa.precioMin | currency:'EUR':'symbol':'1.2-4' }} por minuto desde el
+      {{ tarifa.fechaAplicacion | date:'dd/MM/yyyy HH:mm' }}.
+    </p>
+  }
+</section>

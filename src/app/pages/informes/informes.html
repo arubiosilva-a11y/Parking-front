@@ -1,1 +1,74 @@
-<p>informes works!</p>
+<h1>Informes del aparcamiento</h1>
+
+<section class="panel" aria-labelledby="titulo-recaudacion">
+  <h2 id="titulo-recaudacion">Recaudación diaria</h2>
+  <form (ngSubmit)="cargarRecaudacion()">
+    <fieldset [disabled]="cargandoRecaudacion()">
+      <label>Desde <input type="date" name="desde" [(ngModel)]="desde" required></label>
+      <label>Hasta <input type="date" name="hasta" [(ngModel)]="hasta" required></label>
+      <button type="submit">Consultar recaudación</button>
+    </fieldset>
+  </form>
+  @if (cargandoRecaudacion()) {
+    <p role="status">Consultando la recaudación…</p>
+  } @else if (errorRecaudacion()) {
+    <p class="error" role="alert">{{ errorRecaudacion() }}</p>
+  } @else if (periodoConsultado(); as periodo) {
+    @if (recaudacion(); as dias) {
+      @if (dias.length) {
+        <p role="status">
+          Total del {{ periodo.desde | date:'dd/MM/yyyy' }} al {{ periodo.hasta | date:'dd/MM/yyyy' }}
+          <strong>{{ totalRecaudado() | currency:'EUR' }}</strong>
+        </p>
+        <div class="tabla" role="region" aria-label="Recaudación por día" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Fecha</th><th scope="col">Total</th></tr></thead>
+            <tbody>
+              @for (dia of dias; track dia.fecha) {
+                <tr><td>{{ dia.fecha | date:'dd/MM/yyyy' }}</td><td>{{ dia.total | currency:'EUR' }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p role="status">No hay cobros en el intervalo consultado.</p>
+      }
+    }
+  }
+</section>
+
+<section class="panel" aria-labelledby="titulo-ocupacion">
+  <div class="cabecera">
+    <h2 id="titulo-ocupacion">Ocupación por planta</h2>
+    <button type="button" class="boton secundaria" (click)="cargarOcupacion()" [disabled]="cargandoOcupacion()">
+      Actualizar ocupación
+    </button>
+  </div>
+  @if (cargandoOcupacion()) {
+    <p role="status">Consultando la ocupación…</p>
+  } @else if (errorOcupacion()) {
+    <p class="error" role="alert">{{ errorOcupacion() }}</p>
+  } @else if (ocupacion().length) {
+    <div class="tabla" role="region" aria-label="Datos de ocupación por planta" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Planta</th><th scope="col">Total de plazas</th><th scope="col">Ocupadas</th>
+            <th scope="col">Ocupación</th><th scope="col">Estancia media</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (fila of ocupacion(); track fila.planta) {
+            <tr>
+              <th scope="row">{{ fila.planta }}</th><td>{{ fila.totalPlazas }}</td><td>{{ fila.plazasOcupadas }}</td>
+              <td>{{ fila.porcentajeOcupacion | number:'1.0-2' }} %</td>
+              <td>{{ fila.estanciaMediaMinutos | number:'1.0-2' }} min</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p role="status">No hay datos de ocupación.</p>
+  }
+</section>

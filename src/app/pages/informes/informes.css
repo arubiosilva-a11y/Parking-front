@@ -1,0 +1,7 @@
+.panel + .panel { margin-top: 1rem; }
+h2 { margin: 0; }
+form, .cabecera { margin-block: 1rem; }
+.cabecera { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.tabla { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: .6rem; border-bottom: 1px solid var(--borde); white-space: nowrap; }
