@@ -55,7 +55,7 @@ describe('Tickets', () => {
 
     const valores = [...pagina.querySelectorAll('.detalle dd')].map((campo) => campo.textContent?.trim());
     expect(valores).toContain('26/11/2026 09:30');
-    expect(valores).toContain('30');
+    expect(valores).toContain('30 min');
     expect(valores).toContain('€0.00');
     expect(valores).not.toContain('Pendiente');
   });
@@ -72,13 +72,22 @@ describe('Tickets', () => {
       page: { size: 20, number: 0, totalElements: 21, totalPages: 2 },
     });
     await fixture.whenStable();
-    pagina.querySelector<HTMLButtonElement>('nav button:last-child')!.click();
+    pagina.querySelector<HTMLButtonElement>('app-paginador li:last-child button')!.click();
     http.expectOne('/api/v1/tickets?page=1&size=20&matricula=1234BCD').flush({
       content: [ticket],
       page: { size: 20, number: 1, totalElements: 21, totalPages: 2 },
     });
     await fixture.whenStable();
     expect(pagina.querySelector('nav')?.textContent).toContain('Página 2 de 2');
+
+    pagina.querySelector<HTMLButtonElement>('button[aria-label^="Quitar filtro Matrícula"]')!.click();
+    http.expectOne('/api/v1/tickets?page=0&size=20').flush({
+      content: [ticket, ticketPagado],
+      page: { size: 20, number: 0, totalElements: 21, totalPages: 2 },
+    });
+    await fixture.whenStable();
+    expect(pagina.querySelector('.filtros-activos')).toBeNull();
+    expect(matricula.value).toBe('');
   });
 
   it('consulta el detalle y muestra también los descuentos anteriores sin identificador', async () => {

@@ -42,4 +42,27 @@ describe('Plazas', () => {
     await fixture.whenStable();
     expect(pagina.querySelector('[data-estado="BLOQUEADA"]')?.textContent).toContain('Desbloquear');
   });
+
+  it('pagina las plazas en la interfaz y vuelve a la primera página al cambiar un filtro', async () => {
+    const pagina: HTMLElement = fixture.nativeElement;
+    [...pagina.querySelectorAll('button')].find((boton) => boton.textContent?.trim() === 'Actualizar')!.click();
+    http.expectOne('/api/v1/plazas').flush(Array.from({ length: 25 }, (_, indice) => ({
+      idPlaza: indice + 1, numero: indice + 1, planta: -1,
+      tipo: indice === 24 ? 'MOTO' : 'NORMAL', estado: 'LIBRE',
+    })));
+    await fixture.whenStable();
+    expect(pagina.querySelectorAll('.mapa li')).toHaveLength(24);
+
+    pagina.querySelector<HTMLButtonElement>('app-paginador li:last-child button')!.click();
+    await fixture.whenStable();
+    expect(pagina.querySelector('.mapa')?.textContent).toContain('Plaza 25');
+    expect(pagina.querySelectorAll('.mapa li')).toHaveLength(1);
+
+    const tipo = pagina.querySelectorAll('select')[1];
+    tipo.value = 'NORMAL';
+    tipo.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+    expect(pagina.querySelectorAll('.mapa li')).toHaveLength(24);
+    expect(pagina.querySelector('app-paginador nav')).toBeNull();
+  });
 });

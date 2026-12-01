@@ -1,0 +1,24 @@
+.pagination {
+  --bs-pagination-font-size: .95rem;
+  --bs-pagination-color: var(--texto);
+  --bs-pagination-bg: var(--fondo);
+  --bs-pagination-border-width: 1px;
+  --bs-pagination-border-color: var(--borde-control);
+  --bs-pagination-border-radius: var(--radio);
+  --bs-pagination-hover-color: var(--primario);
+  --bs-pagination-hover-bg: var(--superficie-elevada);
+  --bs-pagination-hover-border-color: var(--primario);
+  --bs-pagination-focus-color: var(--texto);
+  --bs-pagination-focus-bg: var(--superficie-elevada);
+  --bs-pagination-focus-box-shadow: none;
+  --bs-pagination-disabled-border-color: var(--borde-control);
+  --bs-pagination-disabled-color: var(--texto-secundario);
+  --bs-pagination-disabled-bg: var(--superficie);
+  flex-wrap: wrap;
+  row-gap: .35rem;
+  margin: 1rem 0 0;
+}
+
+.page-link { min-height: 2.75rem; align-content: center; }
+.estado-pagina { pointer-events: none; font-variant-numeric: tabular-nums; }
+button.page-link:focus-visible { outline: 2px solid var(--primario); outline-offset: 3px; }

@@ -1,5 +1,6 @@
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Paginador } from '../../components/paginador/paginador';
 import { EstadoPlaza, Plaza } from '../../models/plaza';
 import { ServicioPlazas } from '../../services/plaza';
 import { mensajeApi } from '../../utils/error-api';
@@ -9,9 +10,10 @@ const ESTADOS: Record<EstadoPlaza, string> = {
   OCUPADO: 'Ocupada',
   BLOQUEADA: 'Bloqueada',
 };
+const PLAZAS_POR_PAGINA = 24;
 
 @Component({
-  imports: [],
+  imports: [Paginador],
   selector: 'app-plazas',
   styleUrl: './plazas.css',
   templateUrl: './plazas.html',
@@ -26,6 +28,7 @@ export class Plazas implements OnInit {
   protected readonly planta = signal('');
   protected readonly tipo = signal('');
   protected readonly estado = signal('');
+  protected readonly paginaSolicitada = signal(0);
   protected readonly cargando = signal(false);
   protected readonly guardando = signal<number | null>(null);
   protected readonly errorCarga = signal('');
@@ -37,13 +40,23 @@ export class Plazas implements OnInit {
   protected readonly tipos = computed(() =>
     [...new Set(this.plazas().map((plaza) => plaza.tipo))].sort(),
   );
-  protected readonly mapa = computed(() => {
-    const grupos = new Map<number, Plaza[]>();
-    const plazas = this.plazas()
+  private readonly plazasFiltradas = computed(() =>
+    this.plazas()
       .filter((plaza) => !this.planta() || plaza.planta === Number(this.planta()))
       .filter((plaza) => !this.tipo() || plaza.tipo === this.tipo())
       .filter((plaza) => !this.estado() || plaza.estado === this.estado())
-      .sort((a, b) => b.planta - a.planta || a.numero - b.numero);
+      .sort((a, b) => b.planta - a.planta || a.numero - b.numero),
+  );
+  protected readonly totalPaginas = computed(() =>
+    Math.ceil(this.plazasFiltradas().length / PLAZAS_POR_PAGINA),
+  );
+  protected readonly paginaActual = computed(() =>
+    Math.min(this.paginaSolicitada(), Math.max(0, this.totalPaginas() - 1)),
+  );
+  protected readonly mapa = computed(() => {
+    const grupos = new Map<number, Plaza[]>();
+    const inicio = this.paginaActual() * PLAZAS_POR_PAGINA;
+    const plazas = this.plazasFiltradas().slice(inicio, inicio + PLAZAS_POR_PAGINA);
 
     for (const plaza of plazas) {
       const grupo = grupos.get(plaza.planta);
@@ -58,6 +71,11 @@ export class Plazas implements OnInit {
 
   ngOnInit(): void {
     this.cargar();
+  }
+
+  protected cambiarFiltro(filtro: 'planta' | 'tipo' | 'estado', valor: string): void {
+    this[filtro].set(valor);
+    this.paginaSolicitada.set(0);
   }
 
   protected cargar(): void {

@@ -10,7 +10,7 @@
     <div class="filtros">
       <label>
         Planta
-        <select #filtroPlanta (change)="planta.set(filtroPlanta.value)">
+        <select #filtroPlanta (change)="cambiarFiltro('planta', filtroPlanta.value)">
           <option value="" [selected]="planta() === ''">Todas</option>
           @for (opcion of plantas(); track opcion) {
             <option [value]="opcion" [selected]="planta() === opcion.toString()">{{ opcion }}</option>
@@ -19,7 +19,7 @@
       </label>
       <label>
         Tipo de plaza
-        <select #filtroTipo (change)="tipo.set(filtroTipo.value)">
+        <select #filtroTipo (change)="cambiarFiltro('tipo', filtroTipo.value)">
           <option value="" [selected]="tipo() === ''">Todos</option>
           @for (opcion of tipos(); track opcion) {
             <option [value]="opcion" [selected]="tipo() === opcion">{{ opcion }}</option>
@@ -28,7 +28,7 @@
       </label>
       <label>
         Estado
-        <select #filtroEstado (change)="estado.set(filtroEstado.value)">
+        <select #filtroEstado (change)="cambiarFiltro('estado', filtroEstado.value)">
           <option value="" [selected]="estado() === ''">Todos</option>
           @for (opcion of opcionesEstado; track opcion[0]) {
             <option [value]="opcion[0]" [selected]="estado() === opcion[0]">{{ opcion[1] }}</option>
@@ -72,5 +72,8 @@
     } @empty {
       <p class="vacio" role="status">No hay plazas para esta selección.</p>
     }
+
+    <app-paginador etiqueta="Paginación del mapa de plazas" [pagina]="paginaActual()"
+                    [totalPaginas]="totalPaginas()" (paginaCambiada)="paginaSolicitada.set($event)" />
   }
 </section>

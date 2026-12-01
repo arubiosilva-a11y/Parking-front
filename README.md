@@ -1,63 +1,43 @@
 # ParkControl
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+Frontend Angular del aparcamiento SafaReyes. Permite consultar la disponibilidad y la tarifa vigente, operar la barrera y el cajero, gestionar el aparcamiento y consultar las estancias de un abonado.
 
-## Development server
+## Arranque local
 
-Inicia el backend local de ProyectoParking en el puerto 8084. Después, ejecuta:
+1. Prepara PostgreSQL y el backend ProyectoParking. En una base vacía, aplica `sql/parking.sql` del backend y configura `DB_URL`, `DB_USER`, `DB_PASSWORD`, `DB_SCHEMA` y `JWT_SECRETO`. Spring Boot debe escuchar en el puerto `8084`.
+2. Usa Node 24.15 o posterior de la serie 24. Instala las dependencias con `npm ci`.
+3. Ejecuta `npm start` y abre `http://localhost:4200/`. El proxy de desarrollo reenvía `/api/v1` al backend local.
+4. En producción, sirve la API bajo el prefijo `/api/v1` del mismo origen que el frontend.
 
-```bash
-npm start
-```
+## Acceso por rol
 
-Abre `http://localhost:4200/`. El servidor de Angular envía las peticiones de `/api/v1` al backend mediante `proxy.conf.json`. En producción, sirve la API bajo ese mismo prefijo en el origen del frontend.
+| Rol | Vistas principales |
+| --- | --- |
+| Público | Inicio, disponibilidad, tarifa vigente, login y activación de cuenta. |
+| Abonado | Mis estancias, con listado y detalle de los tickets de la cuenta. |
+| Operador | Barrera de entrada, mapa de plazas, tickets y cajero con promociones y refresco cada 15 segundos. |
+| Administrador | Operación, alta de plazas, tarifas y abonados, códigos de activación e informes. |
 
-Entra en `/login` con una cuenta de Spring Boot. El menú muestra las pantallas del rol de esa cuenta. Para activar una cuenta de abonado, un administrador genera el código desde `/abonados`; el titular lo usa en `/registro` junto con el correo de su ficha.
+Para activar una cuenta de abonado, el administrador genera el código desde `/abonados`. El titular usa el código y el correo de su ficha en `/registro`.
 
-La sesión se guarda en `sessionStorage` de la pestaña y se elimina al cerrar sesión, al caducar o si la API rechaza el token. Angular controla la navegación y Spring Boot valida el rol y la propiedad de los tickets.
+La sesión se guarda en `sessionStorage` y se elimina al cerrar sesión, al caducar o si la API devuelve un `401` al validar el token. Angular controla la navegación y Spring Boot valida el rol y la propiedad de los tickets.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Compilación y pruebas
 
 ```bash
-ng generate --help
+npm run build
+npm test -- --watch=false
 ```
 
-## Building
+Vitest usa respuestas HTTP de prueba con `HttpTestingController`. Las pantallas de la aplicación usan la API real de Spring Boot.
 
-To build the project run:
+## Contrato de la API
 
-```bash
-ng build
-```
+ParkControl usa los 16 flujos de negocio de la ficha de DWES. El catálogo, los importes, los descuentos y los cobros se resuelven en Spring Boot. El cliente valida los formularios y muestra la respuesta del servidor.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- Los tickets se filtran y paginan en el servidor. `GET /api/v1/plazas` devuelve un array completo, que Angular filtra, ordena y pagina para el mapa.
+- El backend actual usa `GET /api/v1/tickets/importe?matricula=…` y `POST /api/v1/tickets/pago`. La ficha de DWES muestra `GET /api/v1/tickets/{matricula}/importe` y `POST /api/v1/tickets/pagar`.
+- El contrato de ParkControl ofrece `GET`, `POST` y `PATCH`. La edición implementada cambia el estado de una plaza con `PATCH`.
+- El cajero acepta el campo opcional `codigoCine`. El canje está pendiente en Spring Boot. Las promociones manuales usan el catálogo propio de ParkControl.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Los listados comparten un paginador Angular. `src/bootstrap.css` contiene las reglas precompiladas de paginación y etiquetas de Bootstrap 5.3.8, con su licencia MIT. Los estilos de ParkControl aplican la paleta de la aplicación.

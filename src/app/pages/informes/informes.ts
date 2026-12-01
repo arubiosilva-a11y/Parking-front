@@ -4,6 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { OcupacionPlanta, RecaudacionDia } from '../../models/informe';
 import { ServicioInformes } from '../../services/informe';
+import { formatearDuracion } from '../../utils/duracion';
 import { mensajeApi } from '../../utils/error-api';
 
 @Component({
@@ -18,6 +19,7 @@ export class Informes implements OnInit {
 
   protected desde = '';
   protected hasta = '';
+  protected readonly formatearDuracion = formatearDuracion;
   protected readonly recaudacion = signal<RecaudacionDia[] | null>(null);
   protected readonly periodoConsultado = signal<{ desde: string; hasta: string } | null>(null);
   protected readonly totalRecaudado = computed(() =>

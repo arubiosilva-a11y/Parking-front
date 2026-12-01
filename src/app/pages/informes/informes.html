@@ -64,7 +64,7 @@
               <th scope="row">{{ fila.planta }}</th><td class="numero">{{ fila.totalPlazas }}</td>
               <td class="numero">{{ fila.plazasOcupadas }}</td>
               <td class="numero">{{ fila.porcentajeOcupacion | number:'1.0-2' }} %</td>
-              <td class="numero">{{ fila.estanciaMediaMinutos | number:'1.0-2' }} min</td>
+              <td class="numero">{{ formatearDuracion(fila.estanciaMediaMinutos) }}</td>
             </tr>
           }
         </tbody>

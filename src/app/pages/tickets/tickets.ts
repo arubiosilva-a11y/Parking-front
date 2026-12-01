@@ -1,18 +1,27 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import {
-  afterNextRender, Component, DestroyRef, ElementRef, inject, Injector, input, OnInit, signal, viewChild,
+  afterNextRender, Component, computed, DestroyRef, ElementRef, inject, Injector, input, OnInit, signal, viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
+import { Paginador } from '../../components/paginador/paginador';
 import { DetalleEstancia, Estancia } from '../../models/estancia';
 import { FiltrosTicket, PaginaTickets } from '../../models/ticket';
 import { ServicioTickets } from '../../services/ticket';
+import { formatearDuracion } from '../../utils/duracion';
 import { mensajeApi } from '../../utils/error-api';
 import { validarMatricula } from '../../utils/matricula';
 
+const ETIQUETAS_FILTROS: Record<keyof FiltrosTicket, string> = {
+  matricula: 'Matrícula',
+  estado: 'Estado',
+  desde: 'Desde',
+  hasta: 'Hasta',
+};
+
 @Component({
-  imports: [CurrencyPipe, DatePipe, FormsModule],
+  imports: [CurrencyPipe, DatePipe, FormsModule, Paginador],
   selector: 'app-tickets',
   styleUrl: './tickets.css',
   templateUrl: './tickets.html',
@@ -22,7 +31,7 @@ export class Tickets implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly tituloDetalle = viewChild<ElementRef<HTMLHeadingElement>>('tituloDetalle');
-  private filtrosAplicados: FiltrosTicket = {};
+  private readonly filtrosAplicados = signal<FiltrosTicket>({});
   private consultaDetalle?: Subscription;
 
   readonly soloPropios = input(false);
@@ -39,6 +48,14 @@ export class Tickets implements OnInit {
   protected readonly errorFiltros = signal('');
   protected readonly errorCarga = signal('');
   protected readonly errorDetalle = signal('');
+  protected readonly formatearDuracion = formatearDuracion;
+  protected readonly filtrosActivos = computed(() => {
+    const campos = Object.keys(ETIQUETAS_FILTROS) as (keyof FiltrosTicket)[];
+    return campos.flatMap((campo) => {
+      const valor = this.filtrosAplicados()[campo];
+      return valor ? [{ campo, etiqueta: ETIQUETAS_FILTROS[campo], valor }] : [];
+    });
+  });
 
   ngOnInit(): void {
     this.cargarPagina(0);
@@ -58,7 +75,19 @@ export class Tickets implements OnInit {
       this.errorFiltros.set('La fecha inicial debe ser anterior o igual a la fecha final.');
       return;
     }
-    this.filtrosAplicados = { matricula, estado: this.estado, desde: this.desde, hasta: this.hasta };
+    this.filtrosAplicados.set({ matricula, estado: this.estado, desde: this.desde, hasta: this.hasta });
+    this.cargarPagina(0);
+  }
+
+  protected quitarFiltro(campo: keyof FiltrosTicket): void {
+    if (this.cargando()) {
+      return;
+    }
+    this[campo] = '';
+    this.errorFiltros.set('');
+    this.filtrosAplicados.update((filtros) =>
+      Object.fromEntries(Object.entries(filtros).filter(([clave]) => clave !== campo)),
+    );
     this.cargarPagina(0);
   }
 
@@ -70,7 +99,7 @@ export class Tickets implements OnInit {
     this.paginaSolicitada = numero;
     this.cargando.set(true);
     this.errorCarga.set('');
-    this.servicio.listarEstancias(this.filtrosAplicados, numero).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+    this.servicio.listarEstancias(this.filtrosAplicados(), numero).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (pagina) => {
         this.pagina.set(pagina);
         this.cargando.set(false);

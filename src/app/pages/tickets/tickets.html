@@ -24,6 +24,20 @@
     </fieldset>
   </form>
 
+  @if (filtrosActivos().length) {
+    <ul class="filtros-activos" aria-label="Filtros activos">
+      @for (filtro of filtrosActivos(); track filtro.campo) {
+        <li>
+          <button type="button" class="badge" [disabled]="cargando()"
+                  [attr.aria-label]="'Quitar filtro ' + filtro.etiqueta + ' ' + filtro.valor"
+                  (click)="quitarFiltro(filtro.campo)">
+            {{ filtro.etiqueta }} · {{ filtro.valor }} <span aria-hidden="true">×</span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+
   @if (errorFiltros()) {
     <p class="error" role="alert">{{ errorFiltros() }}</p>
   }
@@ -64,16 +78,11 @@
     } @else {
       <p role="status">No hay tickets para esta página.</p>
     }
-    @if (resultado.page.totalPages > 1 || resultado.page.number > 0) {
-      <nav class="acciones" aria-label="Paginación de tickets">
-        <button type="button" class="boton secundaria" [disabled]="resultado.page.number === 0"
-                (click)="cargarPagina(resultado.page.number - 1)">Anterior</button>
-        <span>Página {{ resultado.page.number + 1 }} de {{ resultado.page.totalPages }}</span>
-        <button type="button" class="boton secundaria"
-                [disabled]="resultado.page.number + 1 >= resultado.page.totalPages"
-                (click)="cargarPagina(resultado.page.number + 1)">Siguiente</button>
-      </nav>
-    }
+    <app-paginador
+      etiqueta="Paginación de tickets"
+      [pagina]="resultado.page.number"
+      [totalPaginas]="resultado.page.totalPages"
+      (paginaCambiada)="cargarPagina($event)" />
   }
 </section>
 
@@ -97,7 +106,8 @@
         <div><dt>Entrada</dt><dd>{{ estancia.horaEntrada | date:'dd/MM/yyyy HH:mm' }}</dd></div>
         <div><dt>Salida</dt><dd>{{ (cierre?.horaSalida | date:'dd/MM/yyyy HH:mm') ?? 'Pendiente' }}</dd></div>
         <div><dt>Plaza</dt><dd>ID {{ estancia.idPlaza }}</dd></div>
-        <div><dt>Duración (min)</dt><dd>{{ cierre?.minutos ?? 'Pendiente' }}</dd></div>
+        @let minutos = cierre?.minutos;
+        <div><dt>Duración</dt><dd>{{ minutos != null ? formatearDuracion(minutos) : 'Pendiente' }}</dd></div>
         <div><dt>Importe final</dt><dd>{{ (cierre?.importe | currency:'EUR') ?? 'Pendiente' }}</dd></div>
       </dl>
       <h3>Descuentos aplicados</h3>

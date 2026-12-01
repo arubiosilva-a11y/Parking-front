@@ -2,7 +2,28 @@ form, .tabla { margin-bottom: 1rem; }
 table { min-width: 35rem; }
 th, td { white-space: nowrap; }
 tbody th, td:nth-child(3) { font-variant-numeric: tabular-nums; }
-.acciones { align-items: center; }
+.filtros-activos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.filtros-activos button.badge {
+  --bs-badge-font-size: .9rem;
+  --bs-badge-font-weight: 600;
+  --bs-badge-border-radius: var(--radio);
+  --bs-badge-color: var(--texto);
+  border-color: var(--borde-control);
+  background: var(--superficie-elevada);
+}
+
+.filtros-activos button.badge:hover:not(:disabled) {
+  border-color: var(--primario);
+  color: var(--primario);
+}
 .detalle { margin-top: 1rem; }
 .cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
 .cabecera h2 { margin: 0; }
