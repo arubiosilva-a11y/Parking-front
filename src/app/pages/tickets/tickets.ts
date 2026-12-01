@@ -5,7 +5,8 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
-import { DetalleTicket, FiltrosTicket, PaginaTickets } from '../../models/ticket';
+import { DetalleEstancia, Estancia } from '../../models/estancia';
+import { FiltrosTicket, PaginaTickets } from '../../models/ticket';
 import { ServicioTickets } from '../../services/ticket';
 import { mensajeApi } from '../../utils/error-api';
 import { validarMatricula } from '../../utils/matricula';
@@ -30,8 +31,8 @@ export class Tickets implements OnInit {
   protected desde = '';
   protected hasta = '';
   protected paginaSolicitada = 0;
-  protected readonly pagina = signal<PaginaTickets | null>(null);
-  protected readonly detalle = signal<DetalleTicket | null>(null);
+  protected readonly pagina = signal<PaginaTickets<Estancia> | null>(null);
+  protected readonly detalle = signal<DetalleEstancia | null>(null);
   protected readonly idSeleccionado = signal<number | null>(null);
   protected readonly cargando = signal(false);
   protected readonly cargandoDetalle = signal(false);
@@ -69,7 +70,7 @@ export class Tickets implements OnInit {
     this.paginaSolicitada = numero;
     this.cargando.set(true);
     this.errorCarga.set('');
-    this.servicio.listar(this.filtrosAplicados, numero).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+    this.servicio.listarEstancias(this.filtrosAplicados, numero).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (pagina) => {
         this.pagina.set(pagina);
         this.cargando.set(false);
@@ -90,7 +91,7 @@ export class Tickets implements OnInit {
         this.tituloDetalle()?.nativeElement.focus();
       }
     }, { injector: this.injector });
-    this.consultaDetalle = this.servicio.consultarDetalle(id)
+    this.consultaDetalle = this.servicio.consultarEstancia(id)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (detalle) => {

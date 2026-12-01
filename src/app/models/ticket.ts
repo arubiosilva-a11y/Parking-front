@@ -27,8 +27,8 @@ export interface FiltrosTicket {
   hasta?: string;
 }
 
-export interface PaginaTickets {
-  content: Ticket[];
+export interface PaginaTickets<T = Ticket> {
+  content: T[];
   page: {
     size: number;
     number: number;

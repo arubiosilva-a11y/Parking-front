@@ -39,22 +39,22 @@
           <thead>
             <tr>
               <th scope="col">Ticket</th><th scope="col">Matrícula</th><th scope="col">Entrada</th>
-              <th scope="col">Estado</th><th scope="col" class="numero">Importe</th><th scope="col">Detalle</th>
+              <th scope="col">Estado</th><th scope="col" class="numero">Importe final</th><th scope="col">Detalle</th>
             </tr>
           </thead>
           <tbody>
-            @for (ticket of resultado.content; track ticket.idTicket) {
+            @for (estancia of resultado.content; track estancia.idTicket) {
               <tr>
-                <th scope="row">{{ ticket.idTicket }}</th>
-                <td>{{ ticket.matricula }}</td>
-                <td>{{ ticket.horaEntrada | date:'dd/MM/yyyy HH:mm' }}</td>
-                <td>{{ ticket.estado }}</td>
-                <td class="numero">{{ (ticket.importe | currency:'EUR') ?? 'Pendiente' }}</td>
+                <th scope="row">{{ estancia.idTicket }}</th>
+                <td>{{ estancia.matricula }}</td>
+                <td>{{ estancia.horaEntrada | date:'dd/MM/yyyy HH:mm' }}</td>
+                <td>{{ estancia.estado }}</td>
+                <td class="numero">{{ (estancia.datosCierre()?.importe | currency:'EUR') ?? 'Pendiente' }}</td>
                 <td>
                   <button type="button" class="boton secundaria"
-                          [attr.aria-label]="'Ver detalle del ticket ' + ticket.idTicket"
-                          [attr.aria-expanded]="idSeleccionado() === ticket.idTicket"
-                          (click)="abrirDetalle(ticket.idTicket)">Ver</button>
+                          [attr.aria-label]="'Ver detalle del ticket ' + estancia.idTicket"
+                          [attr.aria-expanded]="idSeleccionado() === estancia.idTicket"
+                          (click)="abrirDetalle(estancia.idTicket)">Ver</button>
                 </td>
               </tr>
             }
@@ -88,18 +88,20 @@
     } @else if (errorDetalle()) {
       <p class="error" role="alert">{{ errorDetalle() }}</p>
       <button type="button" (click)="abrirDetalle(id)">Reintentar</button>
-    } @else if (detalle(); as ticket) {
+    } @else if (detalle(); as datos) {
+      @let estancia = datos.estancia;
+      @let cierre = estancia.datosCierre();
       <dl>
-        <div><dt>Matrícula</dt><dd>{{ ticket.matricula }}</dd></div>
-        <div><dt>Estado</dt><dd>{{ ticket.estado }}</dd></div>
-        <div><dt>Entrada</dt><dd>{{ ticket.horaEntrada | date:'dd/MM/yyyy HH:mm' }}</dd></div>
-        <div><dt>Salida</dt><dd>{{ (ticket.horaSalida | date:'dd/MM/yyyy HH:mm') ?? 'Pendiente' }}</dd></div>
-        <div><dt>Plaza</dt><dd>ID {{ ticket.idPlaza }}</dd></div>
-        <div><dt>Duración (min)</dt><dd>{{ ticket.minutos ?? 'Pendiente' }}</dd></div>
-        <div><dt>Importe</dt><dd>{{ (ticket.importe | currency:'EUR') ?? 'Pendiente' }}</dd></div>
+        <div><dt>Matrícula</dt><dd>{{ estancia.matricula }}</dd></div>
+        <div><dt>Estado</dt><dd>{{ estancia.estado }}</dd></div>
+        <div><dt>Entrada</dt><dd>{{ estancia.horaEntrada | date:'dd/MM/yyyy HH:mm' }}</dd></div>
+        <div><dt>Salida</dt><dd>{{ (cierre?.horaSalida | date:'dd/MM/yyyy HH:mm') ?? 'Pendiente' }}</dd></div>
+        <div><dt>Plaza</dt><dd>ID {{ estancia.idPlaza }}</dd></div>
+        <div><dt>Duración (min)</dt><dd>{{ cierre?.minutos ?? 'Pendiente' }}</dd></div>
+        <div><dt>Importe final</dt><dd>{{ (cierre?.importe | currency:'EUR') ?? 'Pendiente' }}</dd></div>
       </dl>
       <h3>Descuentos aplicados</h3>
-      @for (descuento of ticket.descuentos; track descuento.idDescuento ?? $index) {
+      @for (descuento of datos.descuentos; track descuento.idDescuento ?? $index) {
         <p>
           Promoción {{ descuento.idPromocion }} · {{ descuento.minutos }} min
           @if (descuento.aplicadoEn) {

@@ -1,7 +1,8 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { DetalleEstancia, Estancia } from '../models/estancia';
 import {
   DescuentoTicket, DetalleTicket, FiltrosTicket, ImporteActual, PaginaTickets, Ticket,
 } from '../models/ticket';
@@ -35,6 +36,18 @@ export class ServicioTickets {
 
   consultarDetalle(id: number): Observable<DetalleTicket> {
     return this.http.get<DetalleTicket>(this.url + '/' + id);
+  }
+
+  listarEstancias(filtros: FiltrosTicket, pagina: number): Observable<PaginaTickets<Estancia>> {
+    return this.listar(filtros, pagina).pipe(
+      map(({ content, page }) => ({ content: content.map(Estancia.desdeTicket), page })),
+    );
+  }
+
+  consultarEstancia(id: number): Observable<DetalleEstancia> {
+    return this.consultarDetalle(id).pipe(
+      map(({ descuentos, ...ticket }) => ({ estancia: Estancia.desdeTicket(ticket), descuentos })),
+    );
   }
 
   aplicarDescuento(idTicket: number, idPromocion: number): Observable<DescuentoTicket> {
