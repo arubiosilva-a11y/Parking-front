@@ -1,0 +1,6 @@
+.error-campo {
+  margin: -.65rem 0 0;
+  color: var(--error);
+}
+
+input[aria-invalid='true'] { border-color: var(--error); }

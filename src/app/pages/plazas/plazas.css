@@ -23,4 +23,10 @@
 .estado { color: var(--estado); font-weight: 600; }
 .filtros { margin-bottom: 1.25rem; }
 .filtros label { flex: 0 1 11rem; }
+.filtros button[aria-disabled='true'] { opacity: .55; cursor: default; }
+.filtros button[aria-disabled='true']:hover {
+  border-color: var(--borde-control);
+  background: transparent;
+  color: var(--texto);
+}
 .vacio { margin-top: 1rem; }

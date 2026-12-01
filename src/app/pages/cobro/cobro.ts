@@ -31,7 +31,6 @@ export class Cobro {
   private readonly ticketPromocion = signal<DetalleTicket | null>(null);
 
   protected matricula = '';
-  protected codigoCine = '';
   protected idPromocion: number | null = null;
   protected readonly importe = signal<number | null>(null);
   protected readonly recibo = signal<Ticket | null>(null);
@@ -62,7 +61,6 @@ export class Cobro {
     this.recibo.set(null);
     this.errorConsulta.set('');
     this.errorCobro.set('');
-    this.codigoCine = '';
   }
 
   protected consultar(): void {
@@ -90,12 +88,11 @@ export class Cobro {
     this.importe.set(null);
     this.errorCobro.set('');
     this.cobrando.set(true);
-    this.servicio.pagar(matricula, this.codigoCine.trim())
+    this.servicio.pagar(matricula)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (ticket) => {
           this.recibo.set(ticket);
-          this.codigoCine = '';
           this.cobrando.set(false);
         },
         error: (error: unknown) => {

@@ -30,3 +30,10 @@ tbody th, td:nth-child(3) { font-variant-numeric: tabular-nums; }
 dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 1rem; }
 dt { color: var(--texto-secundario); font-weight: 600; }
 dd { margin: 0; }
+
+@media (max-width: 40rem) {
+  table { min-width: 0; }
+  th, td { padding-inline: .5rem; }
+  .columna-amplia { display: none; }
+  td:last-child .boton { padding-inline: .75rem; }
+}

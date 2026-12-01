@@ -1,13 +1,8 @@
 <h1>Mapa de plazas</h1>
 
 <section class="panel" aria-label="Plazas del aparcamiento">
-  @if (cargando()) {
-    <p role="status">Cargando las plazas…</p>
-  } @else if (errorCarga()) {
-    <p class="error" role="alert">{{ errorCarga() }}</p>
-    <button type="button" (click)="cargar()">Reintentar</button>
-  } @else {
-    <div class="filtros">
+  <div class="filtros">
+    @if (cargadas()) {
       <label>
         Planta
         <select #filtroPlanta (change)="cambiarFiltro('planta', filtroPlanta.value)">
@@ -35,10 +30,19 @@
           }
         </select>
       </label>
-      <button type="button" class="boton secundaria" [disabled]="guardando() !== null" (click)="cargar()">
-        Actualizar
-      </button>
-    </div>
+    }
+    <button type="button" class="boton secundaria"
+            [attr.aria-disabled]="cargando() || guardando() !== null" (click)="cargar()">
+      {{ errorCarga() ? 'Reintentar' : 'Actualizar' }}
+    </button>
+  </div>
+
+  @if (cargando()) {
+    <p role="status">Cargando las plazas…</p>
+  }
+  @if (errorCarga()) {
+    <p class="error" role="alert">{{ errorCarga() }}</p>
+  } @else if (cargadas()) {
 
     @if (errorEstado()) {
       <p class="error" role="alert">{{ errorEstado() }}</p>
@@ -55,7 +59,7 @@
             <h3>Plaza {{ plaza.numero }}</h3>
             <p>{{ plaza.tipo }} · <span class="estado">{{ estados[plaza.estado] }}</span></p>
             @if (plaza.estado !== 'OCUPADO') {
-              <button type="button" class="boton secundaria" [disabled]="guardando() !== null"
+              <button type="button" class="boton secundaria" [disabled]="cargando() || guardando() !== null"
                       [attr.aria-label]="(plaza.estado === 'LIBRE' ? 'Bloquear' : 'Desbloquear')
                         + ' plaza ' + plaza.numero + ', planta ' + plaza.planta"
                       (click)="cambiarEstado(plaza)">

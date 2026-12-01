@@ -52,23 +52,24 @@
         <table>
           <thead>
             <tr>
-              <th scope="col">Ticket</th><th scope="col">Matrícula</th><th scope="col">Entrada</th>
-              <th scope="col">Estado</th><th scope="col" class="numero">Importe final</th><th scope="col">Detalle</th>
+              <th scope="col" class="columna-amplia">Ticket</th><th scope="col">Matrícula</th>
+              <th scope="col" class="columna-amplia">Entrada</th><th scope="col">Estado</th>
+              <th scope="col" class="numero columna-amplia">Importe final</th><th scope="col">Detalle</th>
             </tr>
           </thead>
           <tbody>
             @for (estancia of resultado.content; track estancia.idTicket) {
               <tr>
-                <th scope="row">{{ estancia.idTicket }}</th>
+                <th scope="row" class="columna-amplia">{{ estancia.idTicket }}</th>
                 <td>{{ estancia.matricula }}</td>
-                <td>{{ estancia.horaEntrada | date:'dd/MM/yyyy HH:mm' }}</td>
+                <td class="columna-amplia">{{ estancia.horaEntrada | date:'dd/MM/yyyy HH:mm' }}</td>
                 <td>{{ estancia.estado }}</td>
-                <td class="numero">{{ (estancia.datosCierre()?.importe | currency:'EUR') ?? 'Pendiente' }}</td>
+                <td class="numero columna-amplia">{{ (estancia.datosCierre()?.importe | currency:'EUR') ?? 'Pendiente' }}</td>
                 <td>
-                  <button type="button" class="boton secundaria"
+                  <button #botonDetalle type="button" class="boton secundaria"
                           [attr.aria-label]="'Ver detalle del ticket ' + estancia.idTicket"
                           [attr.aria-expanded]="idSeleccionado() === estancia.idTicket"
-                          (click)="abrirDetalle(estancia.idTicket)">Ver</button>
+                          (click)="abrirDetalle(estancia.idTicket, botonDetalle)">Ver</button>
                 </td>
               </tr>
             }
@@ -93,7 +94,7 @@
   <section class="panel detalle" aria-labelledby="titulo-detalle">
     <div class="cabecera">
       <h2 #tituloDetalle id="titulo-detalle" tabindex="-1">Detalle del ticket {{ id }}</h2>
-      <button type="button" class="boton secundaria" (click)="cerrarDetalle()">Cerrar detalle</button>
+      <button type="button" class="boton secundaria" (click)="cerrarDetalleYRestaurarFoco()">Cerrar detalle</button>
     </div>
     @if (cargandoDetalle()) {
       <p role="status">Consultando el ticket…</p>

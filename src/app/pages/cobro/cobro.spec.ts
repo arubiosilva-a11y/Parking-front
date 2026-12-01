@@ -97,7 +97,9 @@ describe('Cobro', () => {
       expect(selector.textContent).not.toContain('Anterior');
       selector.value = opcion.value;
       selector.dispatchEvent(new Event('change'));
-      const cobro = pagina.querySelector<HTMLInputElement>('input[name="codigoCine"]')!.form!;
+      const botonCobro = [...pagina.querySelectorAll<HTMLButtonElement>('button[type="submit"]')]
+        .find((boton) => boton.textContent.trim() === 'Confirmar cobro')!;
+      const cobro = botonCobro.form!;
       selector.form!.dispatchEvent(new Event('submit', { cancelable: true }));
       selector.form!.dispatchEvent(new Event('submit', { cancelable: true }));
       cobro.dispatchEvent(new Event('submit', { cancelable: true }));
@@ -110,7 +112,7 @@ describe('Cobro', () => {
       http.expectNone(urlImporte);
       peticion.flush({ idDescuento: 2, idPromocion: 4, minutos: 30 }, { status: 201, statusText: 'Created' });
       fixture.detectChanges();
-      expect(pagina.querySelector('input[name="codigoCine"]')).toBeNull();
+      expect(pagina.contains(botonCobro)).toBe(false);
 
       await vi.advanceTimersByTimeAsync(0);
       http.expectOne(urlImporte).flush({ importe: 5.5 });
@@ -118,7 +120,9 @@ describe('Cobro', () => {
       expect(pagina.querySelector('app-importe-ticket')?.textContent).toContain('5.50');
       expect(pagina.textContent).toContain('Comercio aplicada');
       expect(pagina.textContent).toContain('No hay más promociones disponibles');
-      expect(pagina.querySelector('input[name="codigoCine"]')).toBeTruthy();
+      expect(pagina.textContent).toContain('Confirmar cobro');
+      expect(pagina.textContent).toContain('El canje de códigos de cine no está disponible.');
+      expect(pagina.querySelector('input[name="codigoCine"]')).toBeNull();
       http.verify();
     } finally {
       fixture.destroy();

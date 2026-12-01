@@ -2,3 +2,4 @@
 form + p { margin-top: 1rem; }
 .promociones { margin-block: 1.25rem; }
 #promociones-ticket { margin-block-start: .9rem; }
+.aviso-cine { color: var(--texto-secundario); }

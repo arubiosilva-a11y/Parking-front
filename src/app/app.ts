@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { afterNextRender, Component, ElementRef, inject, Injector, viewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
 import { Navbar } from './components/navbar/navbar';
 
 @Component({
@@ -9,5 +11,27 @@ import { Navbar } from './components/navbar/navbar';
   styleUrl: './app.css'
 })
 export class App {
+  private readonly contenido = viewChild.required<ElementRef<HTMLElement>>('contenido');
 
+  constructor() {
+    const router = inject(Router);
+    const injector = inject(Injector);
+    router.events.pipe(
+      filter((evento) => evento instanceof NavigationEnd),
+      takeUntilDestroyed(),
+    ).subscribe(({ id }) => {
+      if (!router.lastSuccessfulNavigation()?.previousNavigation) {
+        return;
+      }
+
+      afterNextRender(() => {
+        if (router.lastSuccessfulNavigation()?.id !== id) {
+          return;
+        }
+        const titulo = this.contenido().nativeElement.querySelector('h1');
+        titulo?.setAttribute('tabindex', '-1');
+        titulo?.focus();
+      }, { injector });
+    });
+  }
 }

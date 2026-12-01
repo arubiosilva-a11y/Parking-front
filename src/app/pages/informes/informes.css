@@ -3,3 +3,8 @@ h2 { margin: 0; }
 form, .cabecera { margin-block: 1rem; }
 .cabecera { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 th, td { white-space: nowrap; }
+.aviso-tabla { display: none; }
+
+@media (max-width: 36rem) {
+  .aviso-tabla { display: block; color: var(--texto-secundario); }
+}

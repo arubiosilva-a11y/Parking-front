@@ -73,11 +73,8 @@
 
   @if (valor !== null) {
     <form (ngSubmit)="cobrar()">
+      <p class="aviso-cine">El canje de códigos de cine no está disponible.</p>
       <fieldset [disabled]="cobrando() || aplicandoPromocion()">
-        <label>
-          Código de cine (opcional)
-          <input name="codigoCine" [(ngModel)]="codigoCine" autocomplete="off">
-        </label>
         <button type="submit">Confirmar cobro</button>
       </fieldset>
     </form>

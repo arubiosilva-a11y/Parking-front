@@ -30,6 +30,7 @@ export class Plazas implements OnInit {
   protected readonly estado = signal('');
   protected readonly paginaSolicitada = signal(0);
   protected readonly cargando = signal(false);
+  protected readonly cargadas = signal(false);
   protected readonly guardando = signal<number | null>(null);
   protected readonly errorCarga = signal('');
   protected readonly errorEstado = signal('');
@@ -89,6 +90,7 @@ export class Plazas implements OnInit {
     this.servicio.obtenerPlazas().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (plazas) => {
         this.plazas.set(plazas);
+        this.cargadas.set(true);
         if (this.planta() && !this.plantas().includes(Number(this.planta()))) {
           this.planta.set('');
         }

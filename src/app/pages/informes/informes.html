@@ -49,6 +49,7 @@
   } @else if (errorOcupacion()) {
     <p class="error" role="alert">{{ errorOcupacion() }}</p>
   } @else if (ocupacion().length) {
+    <p class="aviso-tabla">Desplaza la tabla horizontalmente para ver todos los datos.</p>
     <div class="tabla" role="region" aria-label="Datos de ocupación por planta" tabindex="0">
       <table>
         <thead>

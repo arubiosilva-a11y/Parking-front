@@ -7,29 +7,51 @@
       <p>Usa el correo de tu ficha de abonado y el código de activación que te facilitó el aparcamiento.</p>
       <form #formulario="ngForm" (ngSubmit)="registrar(formulario)">
         <fieldset [disabled]="guardando()">
+          @let campo = campoError();
           <label>
             Correo electrónico
-            <input type="email" name="email" [(ngModel)]="email" autocomplete="username" maxlength="255" email required>
+            <input type="email" name="email" [(ngModel)]="email" autocomplete="username" maxlength="255" email required
+                   [attr.aria-invalid]="campo === 'email' ? 'true' : null"
+                   [attr.aria-describedby]="campo === 'email' ? 'error-registro' : null" (input)="limpiarError('email')">
           </label>
+          @if (campo === 'email') {
+            <p class="error-campo" id="error-registro" role="alert">{{ error() }}</p>
+          }
           <label>
             Código de activación
-            <input name="codigo" [(ngModel)]="codigo" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+            <input name="codigo" [(ngModel)]="codigo" autocomplete="off" autocapitalize="none" spellcheck="false" required
+                   [attr.aria-invalid]="campo === 'codigo' ? 'true' : null"
+                   [attr.aria-describedby]="campo === 'codigo' ? 'error-registro' : null" (input)="limpiarError('codigo')">
           </label>
+          @if (campo === 'codigo') {
+            <p class="error-campo" id="error-registro" role="alert">{{ error() }}</p>
+          }
           <label>
             Contraseña (mínimo 12 caracteres)
-            <input type="password" name="password" [(ngModel)]="password" autocomplete="new-password" required>
+            <input type="password" name="password" [(ngModel)]="password" autocomplete="new-password" required
+                   [attr.aria-invalid]="campo === 'password' ? 'true' : null"
+                   [attr.aria-describedby]="campo === 'password' ? 'error-registro' : null" (input)="limpiarError('password')">
           </label>
+          @if (campo === 'password') {
+            <p class="error-campo" id="error-registro" role="alert">{{ error() }}</p>
+          }
           <label>
             Repetir contraseña
-            <input type="password" name="confirmPassword" [(ngModel)]="confirmPassword" autocomplete="new-password" required>
+            <input type="password" name="confirmPassword" [(ngModel)]="confirmPassword" autocomplete="new-password" required
+                   [attr.aria-invalid]="campo === 'confirmPassword' ? 'true' : null"
+                   [attr.aria-describedby]="campo === 'confirmPassword' ? 'error-registro' : null"
+                   (input)="limpiarError('confirmPassword')">
           </label>
+          @if (campo === 'confirmPassword') {
+            <p class="error-campo" id="error-registro" role="alert">{{ error() }}</p>
+          }
           <div class="acciones">
             <button type="submit">{{ guardando() ? 'Activando…' : 'Activar cuenta' }}</button>
             <a class="boton secundaria" routerLink="/login">Volver a iniciar sesión</a>
           </div>
         </fieldset>
       </form>
-      @if (error()) {
+      @if (!campoError() && error()) {
         <p class="error" role="alert">{{ error() }}</p>
       }
     }

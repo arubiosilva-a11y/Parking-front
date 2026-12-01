@@ -20,8 +20,8 @@ export class ServicioTickets {
     return this.http.get<ImporteActual>(this.url + '/importe', { params: { matricula } });
   }
 
-  pagar(matricula: string, codigoCine: string): Observable<Ticket> {
-    return this.http.post<Ticket>(this.url + '/pago', { matricula, codigoCine: codigoCine || null });
+  pagar(matricula: string): Observable<Ticket> {
+    return this.http.post<Ticket>(this.url + '/pago', { matricula, codigoCine: null });
   }
 
   listar(filtros: FiltrosTicket, pagina: number): Observable<PaginaTickets> {

@@ -33,6 +33,7 @@ export class Tickets implements OnInit {
   private readonly tituloDetalle = viewChild<ElementRef<HTMLHeadingElement>>('tituloDetalle');
   private readonly filtrosAplicados = signal<FiltrosTicket>({});
   private consultaDetalle?: Subscription;
+  private botonDetalle?: HTMLButtonElement;
 
   readonly soloPropios = input(false);
   protected matricula = '';
@@ -111,8 +112,9 @@ export class Tickets implements OnInit {
     });
   }
 
-  protected abrirDetalle(id: number): void {
+  protected abrirDetalle(id: number, boton = this.botonDetalle): void {
     this.cerrarDetalle();
+    this.botonDetalle = boton;
     this.idSeleccionado.set(id);
     this.cargandoDetalle.set(true);
     afterNextRender(() => {
@@ -134,7 +136,14 @@ export class Tickets implements OnInit {
       });
   }
 
-  protected cerrarDetalle(): void {
+  protected cerrarDetalleYRestaurarFoco(): void {
+    const boton = this.botonDetalle;
+    this.cerrarDetalle();
+    boton?.focus();
+  }
+
+  private cerrarDetalle(): void {
+    this.botonDetalle = undefined;
     this.consultaDetalle?.unsubscribe();
     this.consultaDetalle = undefined;
     this.idSeleccionado.set(null);

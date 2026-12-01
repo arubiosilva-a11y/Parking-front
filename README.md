@@ -38,6 +38,6 @@ ParkControl usa los 16 flujos de negocio de la ficha de DWES. El catálogo, los 
 - Los tickets se filtran y paginan en el servidor. `GET /api/v1/plazas` devuelve un array completo, que Angular filtra, ordena y pagina para el mapa.
 - El backend actual usa `GET /api/v1/tickets/importe?matricula=…` y `POST /api/v1/tickets/pago`. La ficha de DWES muestra `GET /api/v1/tickets/{matricula}/importe` y `POST /api/v1/tickets/pagar`.
 - El contrato de ParkControl ofrece `GET`, `POST` y `PATCH`. La edición implementada cambia el estado de una plaza con `PATCH`.
-- El cajero acepta el campo opcional `codigoCine`. El canje está pendiente en Spring Boot. Las promociones manuales usan el catálogo propio de ParkControl.
+- El canje de códigos de cine está pendiente en Spring Boot y el cajero avisa de que no está disponible. Las promociones manuales usan el catálogo propio de ParkControl.
 
 Los listados comparten un paginador Angular. `src/bootstrap.css` contiene las reglas precompiladas de paginación y etiquetas de Bootstrap 5.3.8, con su licencia MIT. Los estilos de ParkControl aplican la paleta de la aplicación.
