@@ -1,19 +1,32 @@
-@if (totalPaginas() > 1 || pagina() > 0) {
-  <nav [attr.aria-label]="etiqueta()">
+@if (totalPaginas() > 1 && pagina() < totalPaginas()) {
+  <nav [attr.aria-label]="etiqueta()" class="paginador">
     <ul class="pagination">
       <li class="page-item">
-        <button type="button" class="page-link" [disabled]="pagina() === 0"
-                (click)="paginaCambiada.emit(pagina() - 1)">Anterior</button>
+        <button type="button" class="page-link flecha anterior" aria-label="Página anterior"
+                [disabled]="pagina() === 0" (click)="irA(pagina() - 1)"></button>
       </li>
+      @for (indice of paginasVisibles(); track indice) {
+        @if (typeof indice === 'number') {
+          <li class="page-item" [class.solo-escritorio]="indice < pagina() - 1 || indice > pagina() + 1">
+            <button type="button" class="page-link" [class.pagina-actual]="indice === pagina()"
+                    [attr.aria-current]="indice === pagina() ? 'page' : null"
+                    [attr.aria-label]="'Página ' + (indice + 1) + ' de ' + totalPaginas()"
+                    (click)="irA(indice)">{{ indice + 1 }}</button>
+          </li>
+        } @else {
+          <li class="salto solo-escritorio" aria-hidden="true">…</li>
+        }
+      }
       <li class="page-item">
-        <span class="page-link estado-pagina">
-          Página {{ pagina() + 1 }} de {{ totalPaginas() }}
-        </span>
-      </li>
-      <li class="page-item">
-        <button type="button" class="page-link" [disabled]="pagina() + 1 >= totalPaginas()"
-                (click)="paginaCambiada.emit(pagina() + 1)">Siguiente</button>
+        <button type="button" class="page-link flecha siguiente" aria-label="Página siguiente"
+                [disabled]="pagina() + 1 >= totalPaginas()" (click)="irA(pagina() + 1)"></button>
       </li>
     </ul>
+  </nav>
+} @else if (pagina() > 0) {
+  <nav [attr.aria-label]="etiqueta()" class="paginador">
+    <button type="button" class="boton secundaria" (click)="paginaCambiada.emit(0)">
+      Volver a la primera página
+    </button>
   </nav>
 }

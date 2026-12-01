@@ -72,13 +72,17 @@ describe('Tickets', () => {
       page: { size: 20, number: 0, totalElements: 21, totalPages: 2 },
     });
     await fixture.whenStable();
-    pagina.querySelector<HTMLButtonElement>('app-paginador li:last-child button')!.click();
+    const segundaPagina = pagina.querySelector<HTMLButtonElement>('app-paginador button[aria-label="Página 2 de 2"]')!;
+    segundaPagina.focus();
+    segundaPagina.click();
+    fixture.detectChanges();
+    expect(document.activeElement).toBe(segundaPagina);
     http.expectOne('/api/v1/tickets?page=1&size=20&matricula=1234BCD').flush({
       content: [ticket],
       page: { size: 20, number: 1, totalElements: 21, totalPages: 2 },
     });
     await fixture.whenStable();
-    expect(pagina.querySelector('nav')?.textContent).toContain('Página 2 de 2');
+    expect(pagina.querySelector('app-paginador [aria-current="page"]')).toBe(segundaPagina);
 
     pagina.querySelector<HTMLButtonElement>('button[aria-label^="Quitar filtro Matrícula"]')!.click();
     http.expectOne('/api/v1/tickets?page=0&size=20').flush({

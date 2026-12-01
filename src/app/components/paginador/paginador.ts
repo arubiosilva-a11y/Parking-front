@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 
 @Component({
   selector: 'app-paginador',
@@ -10,4 +10,33 @@ export class Paginador {
   readonly totalPaginas = input.required<number>();
   readonly etiqueta = input.required<string>();
   readonly paginaCambiada = output<number>();
+
+  protected readonly paginasVisibles = computed(() => {
+    const total = this.totalPaginas();
+    if (total <= 5) {
+      return Array.from({ length: total }, (_, pagina) => pagina);
+    }
+
+    const inicio = Math.max(0, Math.min(this.pagina() - 1, total - 3));
+    const indices = [...new Set([0, inicio, inicio + 1, inicio + 2, total - 1])];
+    const visibles: (number | string)[] = [indices[0]];
+
+    for (let posicion = 1; posicion < indices.length; posicion++) {
+      const anterior = indices[posicion - 1];
+      const pagina = indices[posicion];
+      if (pagina - anterior === 2) {
+        visibles.push(anterior + 1);
+      } else if (pagina - anterior > 2) {
+        visibles.push(`salto-${anterior}`);
+      }
+      visibles.push(pagina);
+    }
+    return visibles;
+  });
+
+  protected irA(pagina: number): void {
+    if (pagina >= 0 && pagina < this.totalPaginas() && pagina !== this.pagina()) {
+      this.paginaCambiada.emit(pagina);
+    }
+  }
 }

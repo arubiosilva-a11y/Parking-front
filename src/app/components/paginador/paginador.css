@@ -1,24 +1,76 @@
-.pagination {
-  --bs-pagination-font-size: .95rem;
-  --bs-pagination-color: var(--texto);
-  --bs-pagination-bg: var(--fondo);
-  --bs-pagination-border-width: 1px;
-  --bs-pagination-border-color: var(--borde-control);
-  --bs-pagination-border-radius: var(--radio);
-  --bs-pagination-hover-color: var(--primario);
-  --bs-pagination-hover-bg: var(--superficie-elevada);
-  --bs-pagination-hover-border-color: var(--primario);
-  --bs-pagination-focus-color: var(--texto);
-  --bs-pagination-focus-bg: var(--superficie-elevada);
-  --bs-pagination-focus-box-shadow: none;
-  --bs-pagination-disabled-border-color: var(--borde-control);
-  --bs-pagination-disabled-color: var(--texto-secundario);
-  --bs-pagination-disabled-bg: var(--superficie);
-  flex-wrap: wrap;
-  row-gap: .35rem;
-  margin: 1rem 0 0;
+:host { display: block; }
+
+.paginador {
+  margin-block-start: 1.25rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--borde);
+  text-align: center;
 }
 
-.page-link { min-height: 2.75rem; align-content: center; }
-.estado-pagina { pointer-events: none; font-variant-numeric: tabular-nums; }
-button.page-link:focus-visible { outline: 2px solid var(--primario); outline-offset: 3px; }
+.pagination {
+  --bs-pagination-focus-box-shadow: none;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(.3rem, 1vw, .5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagination .page-item .page-link {
+  display: grid;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--borde);
+  border-radius: .4rem;
+  background: var(--fondo);
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.pagination .page-item .page-link:not(.pagina-actual):hover:not(:disabled) {
+  border-color: var(--primario);
+  background: var(--superficie-elevada);
+  color: var(--primario);
+}
+
+.pagination .page-item .pagina-actual {
+  border-color: var(--primario);
+  background: var(--primario);
+  color: var(--fondo);
+  cursor: default;
+}
+
+.pagination .page-item .page-link:focus-visible {
+  z-index: 3;
+  outline: 2px solid var(--primario);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.flecha::before {
+  inline-size: .5rem;
+  block-size: .5rem;
+  border-block-start: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  content: '';
+}
+
+.anterior::before { transform: rotate(-135deg); }
+.siguiente::before { transform: rotate(45deg); }
+
+.salto {
+  min-inline-size: 1.25rem;
+  color: var(--texto-secundario);
+  text-align: center;
+}
+
+@media (max-width: 35rem) {
+  .solo-escritorio { display: none; }
+}

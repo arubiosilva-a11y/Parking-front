@@ -78,10 +78,13 @@
     } @else {
       <p role="status">No hay tickets para esta página.</p>
     }
+  }
+  @if (!errorCarga() && pagina(); as resultado) {
     <app-paginador
       etiqueta="Paginación de tickets"
       [pagina]="resultado.page.number"
       [totalPaginas]="resultado.page.totalPages"
+      [attr.aria-busy]="cargando()"
       (paginaCambiada)="cargarPagina($event)" />
   }
 </section>
