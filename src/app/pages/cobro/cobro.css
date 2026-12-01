@@ -1,2 +1,4 @@
 :host .panel { max-width: 54rem; }
 form + p { margin-top: 1rem; }
+.promociones { margin-block: 1.25rem; }
+#promociones-ticket { margin-block-start: .9rem; }

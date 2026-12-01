@@ -2,7 +2,9 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { DetalleTicket, FiltrosTicket, ImporteActual, PaginaTickets, Ticket } from '../models/ticket';
+import {
+  DescuentoTicket, DetalleTicket, FiltrosTicket, ImporteActual, PaginaTickets, Ticket,
+} from '../models/ticket';
 
 @Injectable({ providedIn: 'root' })
 export class ServicioTickets {
@@ -33,5 +35,9 @@ export class ServicioTickets {
 
   consultarDetalle(id: number): Observable<DetalleTicket> {
     return this.http.get<DetalleTicket>(this.url + '/' + id);
+  }
+
+  aplicarDescuento(idTicket: number, idPromocion: number): Observable<DescuentoTicket> {
+    return this.http.post<DescuentoTicket>(this.url + '/' + idTicket + '/descuentos', { idPromocion });
   }
 }

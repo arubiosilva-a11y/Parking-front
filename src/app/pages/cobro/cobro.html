@@ -1,7 +1,7 @@
 <h1>Cajero</h1>
 <section class="panel">
   <form (ngSubmit)="consultar()">
-    <fieldset [disabled]="cobrando()">
+    <fieldset [disabled]="cobrando() || aplicandoPromocion()">
       <label>
         Matrícula
         <input name="matricula" [ngModel]="matricula" (ngModelChange)="cambiarMatricula($event)"
@@ -24,8 +24,56 @@
   @let valor = importe();
   @if (valor !== null) {
     <app-importe-ticket [importe]="valor" />
+  }
+
+  @if (valor !== null || promocionesAbiertas()) {
+    <div class="promociones">
+      <button class="boton secundaria" type="button" [attr.aria-expanded]="promocionesAbiertas()"
+              aria-controls="promociones-ticket" [disabled]="aplicandoPromocion()"
+              (click)="promocionesAbiertas() ? cerrarPromociones() : cargarPromociones()">
+        {{ promocionesAbiertas() ? 'Ocultar promociones' : 'Ver promociones' }}
+      </button>
+      <div id="promociones-ticket" [hidden]="!promocionesAbiertas()">
+        @if (errorPromocion()) {
+          <p class="error" role="alert">{{ errorPromocion() }}</p>
+        }
+        @if (promocionAplicada(); as aplicada) {
+          <p class="exito" role="status">{{ aplicada.nombre }} aplicada: {{ aplicada.minutos | number }} min de descuento.</p>
+        }
+        @if (cargandoPromociones()) {
+          <p role="status">Cargando promociones…</p>
+        } @else if (errorCargaPromociones()) {
+          <p class="error" role="alert">{{ errorCargaPromociones() }}</p>
+          <button type="button" class="boton secundaria" (click)="cargarPromociones()">Reintentar carga</button>
+        } @else if (promocionesDisponibles().length) {
+          <form (ngSubmit)="aplicarPromocion()">
+            <fieldset [disabled]="aplicandoPromocion() || valor === null">
+              <label>
+                Promoción
+                <select name="idPromocion" [(ngModel)]="idPromocion" required>
+                  <option [ngValue]="null" disabled>Selecciona una promoción</option>
+                  @for (promocion of promocionesDisponibles(); track promocion.idPromocion) {
+                    <option [ngValue]="promocion.idPromocion">
+                      {{ promocion.nombre }} · {{ promocion.minDescuento | number }} min
+                    </option>
+                  }
+                </select>
+              </label>
+              <button type="submit" [disabled]="idPromocion === null">
+                {{ aplicandoPromocion() ? 'Aplicando…' : 'Aplicar promoción' }}
+              </button>
+            </fieldset>
+          </form>
+        } @else {
+          <p role="status">No hay más promociones disponibles para este ticket.</p>
+        }
+      </div>
+    </div>
+  }
+
+  @if (valor !== null) {
     <form (ngSubmit)="cobrar()">
-      <fieldset [disabled]="cobrando()">
+      <fieldset [disabled]="cobrando() || aplicandoPromocion()">
         <label>
           Código de cine (opcional)
           <input name="codigoCine" [(ngModel)]="codigoCine" autocomplete="off">
