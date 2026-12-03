@@ -22,7 +22,7 @@ tbody th, td:nth-child(3) { font-variant-numeric: tabular-nums; }
 
 .filtros-activos button.badge:hover:not(:disabled) {
   border-color: var(--primario);
-  color: var(--primario);
+  color: var(--primario-hover);
 }
 .detalle { margin-top: 1rem; }
 .cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }

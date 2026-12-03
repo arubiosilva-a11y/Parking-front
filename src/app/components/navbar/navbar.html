@@ -6,12 +6,12 @@
 </ng-template>
 
 @if (sesion(); as activa) {
-  <div class="zona-privada" [class.contraida]="contraida()" (keydown.escape)="menuAbierto.set(false)">
+  <div class="zona-privada" [class.contraida]="contraida()" (keydown.escape)="cerrarMenu(controlMovil)">
     <header class="barra-superior">
       <button class="boton secundaria control-escritorio" type="button" aria-controls="menu-privado"
               [attr.aria-expanded]="!contraida()" [attr.aria-label]="contraida() ? 'Ampliar menú' : 'Contraer menú'"
               (click)="contraida.update(invertir)"><app-icono nombre="menu" /></button>
-      <button class="boton secundaria control-movil" type="button" aria-controls="menu-privado"
+      <button #controlMovil class="boton secundaria control-movil" type="button" aria-controls="menu-privado"
               [attr.aria-expanded]="menuAbierto()" [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú'"
               (click)="menuAbierto.update(invertir)"><app-icono nombre="menu" /></button>
       <span class="seccion">{{ seccion() }}</span>

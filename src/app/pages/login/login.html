@@ -10,19 +10,34 @@
       }
       <form #formulario="ngForm" (ngSubmit)="entrar(formulario)">
         <fieldset [disabled]="guardando()">
-          <label>
-            Correo electrónico
-            <input type="email" name="email" [(ngModel)]="email" autocomplete="username" maxlength="255" email required>
-          </label>
-          <div class="campo-contrasena">
+          @let errorCorreo = campoCorreo.invalid && (campoCorreo.touched || formulario.submitted);
+          <div class="campo">
+            <label for="correo-acceso">Correo electrónico</label>
+            <input id="correo-acceso" #campoCorreo="ngModel" type="email" name="email" [(ngModel)]="email"
+                   autocomplete="username" maxlength="255" email required
+                   [attr.aria-invalid]="errorCorreo ? 'true' : null"
+                   [attr.aria-describedby]="errorCorreo ? 'error-correo-acceso' : null">
+            @if (errorCorreo) {
+              <p class="error-campo" id="error-correo-acceso" role="alert">
+                {{ campoCorreo.hasError('required') ? 'Introduce tu correo electrónico.' : 'Introduce un correo electrónico válido.' }}
+              </p>
+            }
+          </div>
+          @let errorContrasena = campoContrasena.invalid && (campoContrasena.touched || formulario.submitted);
+          <div class="campo">
             <label for="contrasena">Contraseña</label>
             <div class="control-contrasena">
-              <input id="contrasena" [type]="mostrarContrasena() ? 'text' : 'password'" name="password"
-                     [(ngModel)]="password" autocomplete="current-password" required>
+              <input id="contrasena" #campoContrasena="ngModel" [type]="mostrarContrasena() ? 'text' : 'password'" name="password"
+                     [(ngModel)]="password" autocomplete="current-password" required
+                     [attr.aria-invalid]="errorContrasena ? 'true' : null"
+                     [attr.aria-describedby]="errorContrasena ? 'error-contrasena-acceso' : null">
               <button type="button" class="boton secundaria" aria-controls="contrasena"
                       [attr.aria-label]="mostrarContrasena() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
                       (click)="mostrarContrasena.set(!mostrarContrasena())">{{ mostrarContrasena() ? 'Ocultar' : 'Mostrar' }}</button>
             </div>
+            @if (errorContrasena) {
+              <p class="error-campo" id="error-contrasena-acceso" role="alert">Introduce tu contraseña.</p>
+            }
           </div>
           <div class="acciones">
             <button type="submit">{{ guardando() ? 'Entrando…' : 'Entrar' }}</button>

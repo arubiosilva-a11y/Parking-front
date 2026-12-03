@@ -43,7 +43,7 @@
 .pagination .page-item .page-link:not(.pagina-actual):hover:not(:disabled) {
   border-color: var(--primario);
   background: var(--superficie-elevada);
-  color: var(--primario);
+  color: var(--primario-hover);
 }
 
 .pagination .page-item .pagina-actual {
@@ -55,7 +55,7 @@
 
 .pagination .page-item .page-link:focus-visible {
   z-index: 3;
-  outline: 2px solid var(--primario);
+  outline: 2px solid var(--foco);
   outline-offset: 3px;
   box-shadow: none;
 }

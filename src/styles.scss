@@ -108,7 +108,7 @@ button:disabled { opacity: .55; cursor: default; }
 .boton.secundaria:hover:not(:disabled) {
   border-color: var(--primario);
   background: var(--superficie-elevada);
-  color: var(--primario);
+  color: var(--primario-hover);
 }
 
 :focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; }
@@ -132,7 +132,7 @@ button:disabled { opacity: .55; cursor: default; }
 }
 
 table { width: 100%; border-collapse: collapse; text-align: start; }
-thead { background: var(--superficie-elevada); color: var(--texto-secundario); }
+thead { background: var(--superficie-elevada); color: var(--texto); }
 th, td { padding: .65rem .8rem; border-block-end: 1px solid var(--borde); }
 th { font-weight: 600; text-align: inherit; }
 tbody tr:last-child > * { border-block-end: 0; }

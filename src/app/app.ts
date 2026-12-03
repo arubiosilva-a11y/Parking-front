@@ -13,6 +13,11 @@ import { Navbar } from './components/navbar/navbar';
 export class App {
   private readonly contenido = viewChild.required<ElementRef<HTMLElement>>('contenido');
 
+  protected saltarAlContenido(evento: MouseEvent): void {
+    evento.preventDefault();
+    this.contenido().nativeElement.focus();
+  }
+
   constructor() {
     const router = inject(Router);
     const injector = inject(Injector);

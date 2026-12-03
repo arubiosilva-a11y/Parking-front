@@ -53,6 +53,13 @@ export class Navbar {
 
   protected readonly invertir = (valor: boolean): boolean => !valor;
 
+  protected cerrarMenu(control: HTMLButtonElement): void {
+    if (this.menuAbierto() && control.getClientRects().length) {
+      this.menuAbierto.set(false);
+      control.focus();
+    }
+  }
+
   protected alternarContraste(): void {
     this.altoContraste.update(this.invertir);
     try {

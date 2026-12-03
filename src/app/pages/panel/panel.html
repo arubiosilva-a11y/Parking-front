@@ -2,7 +2,7 @@
 <p class="descripcion">{{ sesion()?.rol === 'ABONADO' ? 'Consulta la actividad reciente de tu cuenta.' : 'Consulta la ocupación y la actividad reciente del aparcamiento SafaReyes.' }}</p>
 
 @if (sesion()?.rol !== 'ABONADO') {
-  <div class="indicadores" aria-label="Indicadores del aparcamiento">
+  <div class="indicadores" role="group" aria-label="Indicadores del aparcamiento">
     @let datos = resumen();
     <div class="panel indicador" data-estado="LIBRE">
       <span class="etiqueta"><app-icono nombre="plazas" /> Plazas libres</span><strong>{{ datos?.libres ?? '—' }}</strong>

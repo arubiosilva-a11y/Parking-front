@@ -4,3 +4,6 @@
 .control-contrasena button { padding-inline: .55rem; }
 .acciones { display: grid; gap: .55rem; }
 .acceso .acciones .boton { text-align: center; }
+.campo { display: grid; gap: .35rem; min-width: 0; }
+.campo .control-contrasena { margin-top: 0; }
+.error-campo { margin: 0; color: var(--error); }
