@@ -1,5 +1,6 @@
-:host { display: block; min-height: 100dvh; }
+:host { display: block; min-height: 100dvh; --ancho-publico: 72rem; }
 main { min-width: 0; padding-block: clamp(1.4rem, 3vw, 2.5rem); }
+:host:has(.barra-publica) main { max-width: var(--ancho-publico); }
 
 @media (min-width: 64rem) {
   :host:has(app-navbar .zona-privada) { padding-inline-start: 14rem; }

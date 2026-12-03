@@ -83,7 +83,10 @@
       <div class="enlaces-publicos">
         @for (enlace of publicos; track enlace.ruta) {
           <a [routerLink]="enlace.ruta" routerLinkActive="activa" ariaCurrentWhenActive="page"
-             [routerLinkActiveOptions]="{ exact: true }">{{ enlace.texto }}</a>
+             [routerLinkActiveOptions]="{ exact: true }">
+            <span>{{ enlace.texto }}</span>
+            <span class="reserva-enlace" aria-hidden="true">{{ enlace.texto }}</span>
+          </a>
         }
       </div>
       <div class="controles-superiores">

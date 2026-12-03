@@ -1,12 +1,18 @@
 <h1>Disponibilidad de plazas</h1>
-<p class="descripcion">Consulta las plazas libres por planta y tipo.</p>
-<section class="panel">
+<section>
   @if (cargando()) {
     <p role="status">Consultando plazas libres…</p>
   } @else if (error()) {
     <p class="error" role="alert">{{ error() }}</p>
     <button type="button" (click)="cargar()">Reintentar</button>
   } @else {
+    <p class="resumen" role="status">
+      @if (resultados().length) {
+        <strong>{{ total() }}</strong> {{ total() === 1 ? 'plaza libre' : 'plazas libres' }}
+      } @else {
+        No hay plazas libres para esta selección.
+      }
+    </p>
     <div class="filtros">
       <label>
         Planta
@@ -28,7 +34,6 @@
       </label>
     </div>
     @if (resultados().length) {
-      <p role="status">{{ total() }} {{ total() === 1 ? 'plaza libre' : 'plazas libres' }}</p>
       <div class="tabla" role="region" aria-label="Plazas libres por planta y tipo" tabindex="0">
         <table>
           <thead>
@@ -41,8 +46,6 @@
           </tbody>
         </table>
       </div>
-    } @else {
-      <p role="status">No hay plazas libres para esta selección.</p>
     }
   }
 </section>

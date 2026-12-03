@@ -1,22 +1,20 @@
-.portada {
-  min-height: clamp(19rem, 54vh, 30rem);
-  display: grid;
-  align-items: center;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .6fr);
-  gap: 1.5rem;
-  padding: clamp(1.3rem, 6vw, 5rem);
-  border-radius: 12px;
-  background: var(--menu);
-  color: white;
+.portada { padding-block-start: clamp(1.5rem, 7vw, 6rem); }
+
+.portada h1 {
+  max-inline-size: 15ch;
+  margin-block-end: var(--paso-4);
+  font-size: clamp(2.2rem, 5.2vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -.035em;
 }
-.portada h1 { font-size: clamp(2rem, 6vw, 4.25rem); margin-bottom: .8rem; }
-.portada h1 span { color: #a7f3d0; }
-.portada p { color: #d3deec; max-width: 45ch; font-size: 1rem; margin-bottom: 1.4rem; }
-.portada .secundaria { color: white; border-color: #64748b; }
-.portada .secundaria:hover { color: var(--exito); }
-.portada-senal { display: grid; align-items: center; width: min(100%, 15rem); aspect-ratio: 1; justify-self: center; padding: 1rem; }
-.portada-senal svg { width: 100%; height: auto; }
-@media (max-width: 43rem) {
-  .portada { grid-template-columns: 1fr; min-height: 0; padding-block: 2rem; }
-  .portada-senal { display: none; }
+
+.portada p {
+  max-inline-size: 43ch;
+  margin-block-end: var(--paso-6);
+  color: var(--texto-secundario);
+  font-size: 1rem;
 }
+
+.acciones { align-items: center; gap: var(--paso-2) var(--paso-6); }
+.acciones a { display: inline-flex; align-items: center; min-height: 44px; }
+.enlace-tarifa { font-weight: 600; }
