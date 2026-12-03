@@ -1,45 +1,82 @@
-<nav class="container cabecera" aria-label="Navegación principal">
-  <a class="marca" routerLink="/">
-    <span class="senal-marca" aria-hidden="true">P</span>
-    ParkControl
-  </a>
-
-  <div class="enlaces enlaces-publicos">
-    <a routerLink="/" routerLinkActive="activa" [routerLinkActiveOptions]="{ exact: true }"
-       ariaCurrentWhenActive="page">Inicio</a>
-    <a routerLink="/disponibilidad" routerLinkActive="activa" ariaCurrentWhenActive="page">Disponibilidad</a>
-    <a routerLink="/tarifa-vigente" routerLinkActive="activa" ariaCurrentWhenActive="page">Tarifa vigente</a>
-  </div>
-
-  <div class="cuenta">
-    @if (sesion()) {
-      <button class="boton secundaria" type="button" (click)="salir()">Cerrar sesión</button>
-    } @else {
-      <a class="boton secundaria" routerLink="/login" routerLinkActive="activa"
-         ariaCurrentWhenActive="page">Iniciar sesión</a>
-    }
-  </div>
-</nav>
-
 @if (sesion(); as activa) {
-  <div class="barra-operacion">
-    <nav class="container enlaces" aria-label="Navegación de la sesión">
-      @if (activa.rol === 'ABONADO') {
-        <a routerLink="/mis-estancias" routerLinkActive="activa" ariaCurrentWhenActive="page">Mis estancias</a>
-      } @else {
-        <a routerLink="/entrada" routerLinkActive="activa" ariaCurrentWhenActive="page">Entrada</a>
-        <a routerLink="/cobro" routerLinkActive="activa" ariaCurrentWhenActive="page">Cajero</a>
-        <a routerLink="/plazas" routerLinkActive="activa" [routerLinkActiveOptions]="{ exact: true }"
-           ariaCurrentWhenActive="page">Mapa de plazas</a>
-        <a routerLink="/tickets" routerLinkActive="activa" ariaCurrentWhenActive="page">Tickets</a>
+  <div class="zona-privada" [class.contraida]="contraida()" (keydown.escape)="menuAbierto.set(false)">
+    <header class="barra-superior">
+      <button class="boton secundaria control-escritorio" type="button" aria-controls="menu-privado"
+              [attr.aria-expanded]="!contraida()" [attr.aria-label]="contraida() ? 'Ampliar menú' : 'Contraer menú'"
+              (click)="contraida.update(invertir)"><app-icono nombre="menu" /></button>
+      <button class="boton secundaria control-movil" type="button" aria-controls="menu-privado"
+              [attr.aria-expanded]="menuAbierto()" [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú'"
+              (click)="menuAbierto.update(invertir)"><app-icono nombre="menu" /></button>
+      <span class="seccion">{{ seccion() }}</span>
+      <span class="usuario-superior"><span class="avatar" aria-hidden="true">{{ inicial() }}</span>{{ activa.nombre }}</span>
+    </header>
 
+    <nav id="menu-privado" class="lateral" [class.abierto]="menuAbierto()" aria-label="Navegación principal">
+      <a class="marca" routerLink="/" title="ParkControl" aria-label="ParkControl, inicio">
+        <span class="senal-marca" aria-hidden="true">P</span><span class="texto-menu">ParkControl</span>
+      </a>
+      <div class="grupos">
+        <div class="grupo">
+          <span class="grupo-titulo">{{ activa.rol === 'ABONADO' ? 'Mi cuenta' : 'Operación' }}</span>
+          @if (activa.rol === 'ABONADO') {
+            <a routerLink="/panel" routerLinkActive="activa" ariaCurrentWhenActive="page" title="Resumen">
+              <app-icono nombre="resumen" /><span class="texto-menu">Resumen</span>
+            </a>
+            <a routerLink="/mis-estancias" routerLinkActive="activa" ariaCurrentWhenActive="page" title="Mis estancias">
+              <app-icono nombre="tickets" /><span class="texto-menu">Mis estancias</span>
+            </a>
+          } @else {
+            @for (enlace of operaciones; track enlace.ruta) {
+              <a [routerLink]="enlace.ruta" routerLinkActive="activa" ariaCurrentWhenActive="page"
+                 [routerLinkActiveOptions]="{ exact: true }" [title]="enlace.texto" [attr.aria-label]="enlace.texto">
+                <app-icono [nombre]="enlace.icono" /><span class="texto-menu">{{ enlace.texto }}</span>
+              </a>
+            }
+          }
+        </div>
         @if (activa.rol === 'ADMIN') {
-          <a routerLink="/plazas/nueva" routerLinkActive="activa" ariaCurrentWhenActive="page">Nueva plaza</a>
-          <a routerLink="/tarifas" routerLinkActive="activa" ariaCurrentWhenActive="page">Tarifas</a>
-          <a routerLink="/abonados" routerLinkActive="activa" ariaCurrentWhenActive="page">Abonados</a>
-          <a routerLink="/informes" routerLinkActive="activa" ariaCurrentWhenActive="page">Informes</a>
+          <div class="grupo">
+            <span class="grupo-titulo">Administración</span>
+            @for (enlace of administracion; track enlace.ruta) {
+              <a [routerLink]="enlace.ruta" routerLinkActive="activa" ariaCurrentWhenActive="page"
+                 [title]="enlace.texto" [attr.aria-label]="enlace.texto">
+                <app-icono [nombre]="enlace.icono" /><span class="texto-menu">{{ enlace.texto }}</span>
+              </a>
+            }
+          </div>
         }
-      }
+        <div class="grupo">
+          <span class="grupo-titulo">Web pública</span>
+          @for (enlace of publicos; track enlace.ruta) {
+            <a [routerLink]="enlace.ruta" routerLinkActive="activa" ariaCurrentWhenActive="page"
+               [routerLinkActiveOptions]="{ exact: true }" [title]="enlace.texto" [attr.aria-label]="enlace.texto">
+              <app-icono [nombre]="enlace.icono" /><span class="texto-menu">{{ enlace.texto }}</span>
+            </a>
+          }
+        </div>
+      </div>
+      <div class="cuenta">
+        <div class="identidad">
+          <span class="avatar" aria-hidden="true">{{ inicial() }}</span>
+          <span class="texto-menu"><strong>{{ activa.nombre }}</strong><small>{{ activa.rol }}</small></span>
+        </div>
+        <button type="button" (click)="salir()" aria-label="Cerrar sesión" title="Cerrar sesión">
+          <app-icono nombre="salir" /><span class="texto-menu">Cerrar sesión</span>
+        </button>
+      </div>
     </nav>
   </div>
+} @else {
+  <header class="barra-publica">
+    <nav class="container publica" aria-label="Navegación principal">
+      <a class="marca" routerLink="/"><span class="senal-marca" aria-hidden="true">P</span> ParkControl</a>
+      <div class="enlaces-publicos">
+        @for (enlace of publicos; track enlace.ruta) {
+          <a [routerLink]="enlace.ruta" routerLinkActive="activa" ariaCurrentWhenActive="page"
+             [routerLinkActiveOptions]="{ exact: true }">{{ enlace.texto }}</a>
+        }
+      </div>
+      <a class="boton secundaria" routerLink="/login" routerLinkActive="activa" ariaCurrentWhenActive="page">Iniciar sesión</a>
+    </nav>
+  </header>
 }

@@ -1,4 +1,6 @@
 <h1>Informes del aparcamiento</h1>
+<p class="descripcion">Analiza la recaudación por fechas y el uso de cada planta.</p>
+<div class="informes">
 
 <section class="panel" aria-labelledby="titulo-recaudacion">
   <h2 id="titulo-recaudacion">Recaudación diaria</h2>
@@ -18,14 +20,22 @@
       @if (dias.length) {
         <p role="status">
           Total del {{ periodo.desde | date:'dd/MM/yyyy' }} al {{ periodo.hasta | date:'dd/MM/yyyy' }}
-          <strong>{{ totalRecaudado() | currency:'EUR' }}</strong>
+          <strong class="total">{{ totalRecaudado() | currency:'EUR' }}</strong>
         </p>
         <div class="tabla" role="region" aria-label="Recaudación por día" tabindex="0">
           <table>
             <thead><tr><th scope="col">Fecha</th><th scope="col" class="numero">Total</th></tr></thead>
             <tbody>
               @for (dia of dias; track dia.fecha) {
-                <tr><td>{{ dia.fecha | date:'dd/MM/yyyy' }}</td><td class="numero">{{ dia.total | currency:'EUR' }}</td></tr>
+                <tr>
+                  <td>{{ dia.fecha | date:'dd/MM/yyyy' }}</td>
+                  <td class="numero">
+                    <div class="valor-grafico">
+                      <span class="barra" aria-hidden="true"><span [style.width.%]="dia.total / maximoRecaudado() * 100"></span></span>
+                      {{ dia.total | currency:'EUR' }}
+                    </div>
+                  </td>
+                </tr>
               }
             </tbody>
           </table>
@@ -49,7 +59,6 @@
   } @else if (errorOcupacion()) {
     <p class="error" role="alert">{{ errorOcupacion() }}</p>
   } @else if (ocupacion().length) {
-    <p class="aviso-tabla">Desplaza la tabla horizontalmente para ver todos los datos.</p>
     <div class="tabla" role="region" aria-label="Datos de ocupación por planta" tabindex="0">
       <table>
         <thead>
@@ -64,7 +73,12 @@
             <tr>
               <th scope="row">{{ fila.planta }}</th><td class="numero">{{ fila.totalPlazas }}</td>
               <td class="numero">{{ fila.plazasOcupadas }}</td>
-              <td class="numero">{{ fila.porcentajeOcupacion | number:'1.0-2' }} %</td>
+              <td class="numero">
+                <div class="valor-grafico">
+                  <span class="barra" aria-hidden="true"><span [style.width.%]="fila.porcentajeOcupacion"></span></span>
+                  {{ fila.porcentajeOcupacion | number:'1.0-2' }} %
+                </div>
+              </td>
               <td class="numero">{{ formatearDuracion(fila.estanciaMediaMinutos) }}</td>
             </tr>
           }
@@ -75,3 +89,4 @@
     <p role="status">No hay datos de ocupación.</p>
   }
 </section>
+</div>

@@ -1,60 +1,22 @@
 .portada {
+  min-height: clamp(19rem, 54vh, 30rem);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .75fr);
-  align-items: stretch;
-  min-height: clamp(24rem, 55vh, 37rem);
-  border-block: 1px solid var(--borde);
-  background: var(--superficie);
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .6fr);
+  gap: 1.5rem;
+  padding: clamp(1.3rem, 6vw, 5rem);
+  border-radius: 12px;
+  background: var(--menu);
+  color: white;
 }
-
-.portada-contenido {
-  align-self: center;
-  padding: clamp(1.25rem, 5vw, 4.5rem);
-  container-type: inline-size;
-}
-
-.portada h1 {
-  margin-bottom: 1.25rem;
-  font-size: clamp(2.9rem, 16cqi, 7.5rem);
-  letter-spacing: -.025em;
-  line-height: .88;
-}
-
-.portada h1 span { display: block; color: var(--primario); }
-.portada p { max-width: 32ch; margin-bottom: 2rem; color: var(--texto-secundario); font-size: 1.125rem; }
-.portada .acciones { gap: .75rem; }
-
-.portada-senal {
-  position: relative;
-  min-width: 0;
-  overflow: hidden;
-  background: #20242a;
-}
-
-.portada-senal::before {
-  position: absolute;
-  inset: -18% -35% -18% 18%;
-  border-inline: clamp(.4rem, 1vw, .85rem) solid var(--primario);
-  background: repeating-linear-gradient(to bottom,
-    #292e35 0 22%, transparent 22% 38%);
-  transform: skewX(-27deg);
-  content: '';
-}
-
-.portada-senal::after {
-  position: absolute;
-  top: 48%;
-  left: 20%;
-  width: 64%;
-  height: 32%;
-  background: var(--primario);
-  clip-path: polygon(0 39%, 62% 39%, 62% 0, 100% 50%, 62% 100%, 62% 61%, 0 61%);
-  transform: rotate(-27deg);
-  content: '';
-}
-
-@media (max-width: 49rem) {
-  .portada { grid-template-columns: minmax(0, 1fr); min-height: auto; }
-  .portada-senal { min-height: 8rem; }
-  .portada-senal::after { width: max(32%, 6rem); height: 46%; left: 52%; top: 27%; }
+.portada h1 { font-size: clamp(2rem, 6vw, 4.25rem); margin-bottom: .8rem; }
+.portada h1 span { color: #a7f3d0; }
+.portada p { color: #d3deec; max-width: 45ch; font-size: 1rem; margin-bottom: 1.4rem; }
+.portada .secundaria { color: white; border-color: #64748b; }
+.portada .secundaria:hover { color: var(--exito); }
+.portada-senal { display: grid; align-items: center; width: min(100%, 15rem); aspect-ratio: 1; justify-self: center; padding: 1rem; }
+.portada-senal svg { width: 100%; height: auto; }
+@media (max-width: 43rem) {
+  .portada { grid-template-columns: 1fr; min-height: 0; padding-block: 2rem; }
+  .portada-senal { display: none; }
 }

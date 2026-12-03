@@ -1,5 +1,5 @@
 <h1>Tarifa vigente</h1>
-<section class="panel">
+<section class="panel" [class.vigente]="!!tarifa()">
   @if (cargando()) {
     <p role="status">Consultando la tarifa…</p>
   } @else if (error()) {
@@ -10,6 +10,9 @@
       <div><dt>Precio por minuto</dt><dd>{{ vigente.precioMin | currency:'EUR':'symbol':'1.2-4' }}</dd></div>
       <div><dt>Minutos de cortesía</dt><dd>{{ vigente.minCortesia }} min</dd></div>
       <div><dt>Máximo facturable cada 24 horas</dt><dd>{{ vigente.horasMaximas }} h</dd></div>
+      @if (vigente.fechaAplicacion) {
+        <div><dt>En vigor desde</dt><dd class="fecha">{{ vigente.fechaAplicacion | date:'dd/MM/yyyy HH:mm' }}</dd></div>
+      }
     </dl>
   } @else {
     <p role="status">No hay una tarifa vigente.</p>

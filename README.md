@@ -11,6 +11,20 @@ Frontend Angular del aparcamiento SafaReyes. Permite consultar la disponibilidad
 
 ## Acceso por rol
 
+### Cuentas de demostración
+
+Estas cuentas están preparadas en la base de datos local para la entrega de clase. Úsalas únicamente en el entorno de demostración.
+
+| Rol | Correo electrónico | Contraseña |
+| --- | --- | --- |
+| Administrador | `admin@example.com` | `ParkingLuna27!` |
+| Operador | `operador@example.com` | `ParkingTurno27!` |
+| Abonado | `abonado@example.com` | `ParkingAbono27!` |
+
+El abonado de demostración ya tiene una ficha vinculada y puede iniciar sesión directamente. Una base iniciada desde cero requiere crear las cuentas.
+
+### Vistas disponibles
+
 | Rol | Vistas principales |
 | --- | --- |
 | Público | Inicio, disponibilidad, tarifa vigente, login y activación de cuenta. |

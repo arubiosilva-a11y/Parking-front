@@ -1,4 +1,4 @@
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -7,7 +7,7 @@ import { ServicioTarifas } from '../../services/tarifa';
 import { mensajeApi } from '../../utils/error-api';
 
 @Component({
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, DatePipe],
   selector: 'app-tarifa-vigente',
   styleUrl: './tarifa-vigente.css',
   templateUrl: './tarifa-vigente.html',

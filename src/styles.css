@@ -1,47 +1,36 @@
 @font-face {
-  font-family: Barlow;
-  src: url('/fonts/Barlow-Regular.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Barlow;
-  src: url('/fonts/Barlow-SemiBold.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Barlow Condensed';
-  src: url('/fonts/BarlowCondensed-Bold.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 700;
+  font-family: Inter;
+  src: url('/fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
   font-display: swap;
 }
 
 :root {
-  color-scheme: dark;
-  --fondo: #111316;
-  --superficie: #1a1e23;
-  --superficie-elevada: #23282e;
-  --texto: #f2efe8;
-  --texto-secundario: #b9bfc7;
-  --primario: #ffc857;
-  --primario-hover: #ffda86;
-  --borde: #373d45;
-  --borde-control: #707987;
-  --error: #ffb6ab;
-  --fondo-error: #382322;
-  --exito: #a7e1bd;
-  --fondo-exito: #21352c;
-  --radio: 4px;
-  --fuente-titulos: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
-  background: var(--fondo);
+  color-scheme: light;
+  --fondo: #f8fafc;
+  --superficie: #fff;
+  --superficie-elevada: #f1f5f9;
+  --menu: #0f172a;
+  --texto: #0f172a;
+  --texto-secundario: #64748b;
+  --primario: #059669;
+  --primario-hover: #047857;
+  --borde: #e2e8f0;
+  --borde-control: #a0aec0;
+  --error: #dc2626;
+  --aviso: #d97706;
+  --informacion: #2563eb;
+  --fondo-error: #fef2f2;
+  --fondo-aviso: #fffbeb;
+  --exito: #065f46;
+  --fondo-exito: #d1fae5;
+  --radio: 10px;
+  --sombra: 0 2px 6px #0f172a08;
+  --transicion: 180ms ease;
+  --fuente-titulos: Inter, system-ui, sans-serif;
+  background: var(--superficie);
   color: var(--texto);
-  font: 400 1rem / 1.5 Barlow, system-ui, sans-serif;
+  font: 400 .875rem / 1.55 Inter, system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -49,31 +38,33 @@ body { margin: 0; }
 h1, h2, h3 {
   font-family: var(--fuente-titulos);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: 1.2;
+  letter-spacing: -.025em;
 }
 
-h1 { margin: 0 0 1.4rem; font-size: clamp(2.5rem, 6vw, 4.5rem); }
-h2 { margin-block: 0 1rem; font-size: clamp(1.55rem, 3vw, 2rem); }
-h3 { margin-block: 1.25rem .65rem; font-size: 1.35rem; }
+h1 { margin: 0 0 1.4rem; font-size: clamp(1.75rem, 3vw, 2.25rem); }
+h2 { margin-block: 0 1rem; font-size: 1.2rem; }
+h3 { margin-block: 1.25rem .65rem; font-size: 1rem; }
 p { margin: 0 0 1rem; }
 p:last-child { margin-bottom: 0; }
 strong { font-weight: 600; }
 
 .container {
-  width: min(100% - 2rem, 74rem);
+  width: min(100% - 2rem, 100rem);
   margin-inline: auto;
 }
 
 @media (min-width: 48rem) {
-  .container { width: min(100% - 4rem, 74rem); }
+  .container { width: min(100% - 4rem, 100rem); }
 }
 
 .panel {
   min-width: 0;
-  padding: clamp(1rem, 3.5vw, 2rem);
+  padding: clamp(.875rem, 2vw, 1.4rem);
   border: 1px solid var(--borde);
   border-radius: var(--radio);
   background: var(--superficie);
+  box-shadow: var(--sombra);
 }
 
 .acciones, .filtros, fieldset {
@@ -84,30 +75,33 @@ strong { font-weight: 600; }
 }
 
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-label { display: grid; gap: .35rem; min-width: 0; max-width: 100%; font-weight: 600; }
+label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; min-width: 0; max-width: 100%; font-weight: 600; }
 input, select, button, .boton { font: inherit; }
 input, select {
   width: 100%;
-  min-height: 2.75rem;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.5rem;
   padding: .55rem .75rem;
   border: 1px solid var(--borde-control);
   border-radius: var(--radio);
-  background: var(--fondo);
+  background: var(--superficie);
   color: var(--texto);
   font-variant-numeric: tabular-nums;
 }
 
-input::placeholder { color: #a1a9b3; }
+input::placeholder { color: var(--texto-secundario); }
 input:disabled, select:disabled { color: var(--texto-secundario); }
 
 button, .boton {
   display: inline-block;
-  min-height: 2.75rem;
+  min-height: 2.5rem;
   padding: .55rem 1rem;
   border: 1px solid var(--primario);
   border-radius: var(--radio);
-  background: var(--primario);
-  color: var(--fondo);
+  background: var(--primario-hover);
+  color: white;
+  transition: background-color var(--transicion), border-color var(--transicion);
   font-weight: 600;
   text-align: center;
   text-decoration: none;
@@ -116,7 +110,7 @@ button, .boton {
 
 button:hover:not(:disabled), .boton:hover {
   border-color: var(--primario-hover);
-  background: var(--primario-hover);
+  background: var(--exito);
 }
 
 button:disabled { opacity: .55; cursor: default; }
@@ -138,12 +132,12 @@ button:disabled { opacity: .55; cursor: default; }
 .error, .exito {
   margin-top: 1rem;
   padding: .75rem 1rem;
-  border-inline-start: 3px solid currentColor;
+  border: 1px solid currentColor;
   border-radius: var(--radio);
   overflow-wrap: anywhere;
 }
 
-.error { background: var(--fondo-error); color: var(--error); }
+.error { background: var(--fondo-error); color: #991b1b; }
 .exito { background: var(--fondo-exito); color: var(--exito); }
 
 .tabla {
@@ -155,16 +149,72 @@ button:disabled { opacity: .55; cursor: default; }
 
 table { width: 100%; border-collapse: collapse; text-align: start; }
 thead { background: var(--superficie-elevada); color: var(--texto-secundario); }
-th, td { padding: .75rem; border-block-end: 1px solid var(--borde); }
+th, td { padding: .65rem .8rem; border-block-end: 1px solid var(--borde); }
 th { font-weight: 600; text-align: inherit; }
 tbody tr:last-child > * { border-block-end: 0; }
 .numero { text-align: end; font-variant-numeric: tabular-nums; }
 
 .acceso {
-  max-width: 33rem;
+  max-width: 28rem;
   margin-inline: auto;
 }
 
 .acceso fieldset { display: grid; align-items: start; }
 .acceso .acciones { align-items: center; }
 .acceso .acciones .boton { text-align: start; }
+
+a { color: var(--primario-hover); text-underline-offset: .18em; }
+::selection { background: var(--fondo-exito); color: var(--texto); }
+input { caret-color: var(--primario-hover); }
+.panel + .panel { margin-block-start: 1rem; }
+h1 + .descripcion { margin-top: -.85rem; margin-bottom: 1.4rem; color: var(--texto-secundario); }
+fieldset > label { flex: 1 1 10rem; }
+form [aria-invalid='true'], form .ng-invalid.ng-touched { border-color: var(--error); }
+form + [role='status'], .filtros + [role='status'] { margin-block-start: 1rem; }
+tbody tr:hover { background: var(--fondo); }
+.tabla { scrollbar-color: var(--borde-control) var(--fondo); }
+.etiqueta {
+  display: inline-flex;
+  gap: .35rem;
+  align-items: center;
+  padding: .18rem .5rem;
+  border-radius: 8px;
+  background: var(--tono-fondo, var(--superficie-elevada));
+  color: var(--tono-texto, var(--texto));
+  font-size: .75rem;
+  font-weight: 650;
+}
+:is([data-estado='LIBRE'], [data-leyenda='LIBRE']), [data-estado='PAGADO'] { --tono-fondo: var(--fondo-exito); --tono-texto: var(--exito); }
+:is([data-estado='OCUPADO'], [data-leyenda='OCUPADO']) { --tono-fondo: var(--fondo-error); --tono-texto: #991b1b; }
+:is([data-estado='BLOQUEADA'], [data-leyenda='BLOQUEADA']) { --tono-fondo: var(--fondo-aviso); --tono-texto: #92400e; }
+[data-estado='ACTIVO'] { --tono-fondo: #eff6ff; --tono-texto: #1e40af; }
+.matricula {
+  display: inline-block;
+  padding: .13rem .38rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--fondo);
+  font-weight: 700;
+  letter-spacing: .045em;
+  font-variant-numeric: tabular-nums;
+}
+.senal-marca {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 2.1rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9px;
+  background: var(--primario-hover);
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 750;
+}
+.icono { width: 1.125rem; height: 1.125rem; flex: 0 0 auto; vertical-align: middle; }
+.pista { color: var(--texto-secundario); }
+progress { accent-color: var(--primario-hover); width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+}
+.acceso .senal-marca { margin-bottom: .85rem; }
+.acceso h1 { margin-bottom: 1.25rem; }

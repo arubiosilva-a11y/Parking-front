@@ -25,6 +25,9 @@ export class Informes implements OnInit {
   protected readonly totalRecaudado = computed(() =>
     this.recaudacion()?.reduce((total, dia) => total + dia.total, 0) ?? 0,
   );
+  protected readonly maximoRecaudado = computed(() =>
+    this.recaudacion()?.reduce((maximo, dia) => Math.max(maximo, dia.total), 0) || 1,
+  );
   protected readonly ocupacion = signal<OcupacionPlanta[]>([]);
   protected readonly cargandoRecaudacion = signal(false);
   protected readonly cargandoOcupacion = signal(false);

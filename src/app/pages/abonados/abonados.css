@@ -1,2 +1,8 @@
 .panel + .panel { margin-top: 1rem; }
 h2 { margin-top: 0; }
+.alta-abonado fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.alta-abonado button { justify-self: start; }
+.abono-creado { margin-block-start: 1rem; }
+.abono-creado dl { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin-bottom: 0; }
+.abono-creado dt { color: var(--texto-secundario); }
+.abono-creado dd { margin: 0; font-weight: 650; }

@@ -1,3 +1,5 @@
+<div class="pie-paginador">
+  @if (rango(); as texto) { <p class="rango" aria-live="polite">{{ texto }}</p> }
 @if (totalPaginas() > 1 && pagina() < totalPaginas()) {
   <nav [attr.aria-label]="etiqueta()" class="paginador">
     <ul class="pagination">
@@ -30,3 +32,4 @@
     </button>
   </nav>
 }
+</div>

@@ -19,6 +19,7 @@ export class Login {
 
   protected email = '';
   protected password = '';
+  protected readonly mostrarContrasena = signal(false);
   protected readonly sesion = this.auth.sesion;
   protected readonly guardando = signal(false);
   protected readonly error = signal('');

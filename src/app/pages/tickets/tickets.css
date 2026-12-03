@@ -1,5 +1,5 @@
-form, .tabla { margin-bottom: 1rem; }
-table { min-width: 35rem; }
+form { margin-bottom: 1rem; }
+table { min-width: 38rem; }
 th, td { white-space: nowrap; }
 tbody th, td:nth-child(3) { font-variant-numeric: tabular-nums; }
 .filtros-activos {
@@ -31,9 +31,8 @@ dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9re
 dt { color: var(--texto-secundario); font-weight: 600; }
 dd { margin: 0; }
 
-@media (max-width: 40rem) {
-  table { min-width: 0; }
-  th, td { padding-inline: .5rem; }
-  .columna-amplia { display: none; }
-  td:last-child .boton { padding-inline: .75rem; }
-}
+
+td:last-child .boton { padding: .3rem .55rem; min-height: 2rem; }
+.detalle dl > div { background: var(--fondo); padding: .65rem; border-radius: 8px; }
+.detalle .importe-final { background: var(--fondo-exito); color: var(--exito); }
+.importe-final dd { font-size: 1.15rem; font-weight: 750; }

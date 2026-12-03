@@ -9,6 +9,19 @@ export class Paginador {
   readonly pagina = input.required<number>();
   readonly totalPaginas = input.required<number>();
   readonly etiqueta = input.required<string>();
+  readonly totalResultados = input<number>();
+  readonly tamanoPagina = input<number>();
+  readonly resultadosEnPagina = input<number>();
+  protected readonly rango = computed(() => {
+    const total = this.totalResultados();
+    const tamano = this.tamanoPagina();
+    const cantidad = this.resultadosEnPagina();
+    if (total === undefined || tamano === undefined || cantidad === undefined) return '';
+    if (!total) return '0 resultados';
+    const desplazamiento = this.pagina() * tamano;
+    return cantidad ? `${desplazamiento + 1}–${desplazamiento + cantidad} de ${total} resultados` : `${total} resultados`;
+  });
+
   readonly paginaCambiada = output<number>();
 
   protected readonly paginasVisibles = computed(() => {

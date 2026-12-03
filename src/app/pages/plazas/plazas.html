@@ -1,4 +1,5 @@
 <h1>Mapa de plazas</h1>
+<p class="descripcion">Consulta el estado de las plazas por planta y tipo de vehículo.</p>
 
 <section class="panel" aria-label="Plazas del aparcamiento">
   <div class="filtros">
@@ -51,28 +52,66 @@
       <p class="exito" role="status">{{ confirmacion() }}</p>
     }
 
-    @for (grupo of mapa(); track grupo[0]) {
-      <h2>Planta {{ grupo[0] }}</h2>
-      <ul class="mapa" [attr.aria-label]="'Plazas de la planta ' + grupo[0]">
-        @for (plaza of grupo[1]; track plaza.idPlaza) {
-          <li [attr.data-estado]="plaza.estado">
-            <h3>Plaza {{ plaza.numero }}</h3>
-            <p>{{ plaza.tipo }} · <span class="estado">{{ estados[plaza.estado] }}</span></p>
-            @if (plaza.estado !== 'OCUPADO') {
-              <button type="button" class="boton secundaria" [disabled]="cargando() || guardando() !== null"
-                      [attr.aria-label]="(plaza.estado === 'LIBRE' ? 'Bloquear' : 'Desbloquear')
-                        + ' plaza ' + plaza.numero + ', planta ' + plaza.planta"
-                      (click)="cambiarEstado(plaza)">
-                @if (guardando() === plaza.idPlaza) {
-                  Actualizando…
-                } @else {
-                  {{ plaza.estado === 'LIBRE' ? 'Bloquear' : 'Desbloquear' }}
-                }
-              </button>
-            }
-          </li>
+    <div class="controles-vista">
+      <ul class="leyenda" aria-label="Estados de las plazas">
+        @for (opcion of opcionesEstado; track opcion[0]) {
+          <li class="etiqueta" [attr.data-leyenda]="opcion[0]">{{ opcion[1] }}</li>
         }
       </ul>
+      <div class="selector-vista" role="group" aria-label="Vista de plazas">
+        <button type="button" class="boton secundaria" [attr.aria-pressed]="vista() === 'cuadricula'"
+                (click)="vista.set('cuadricula')"><app-icono nombre="resumen" /> Cuadrícula</button>
+        <button type="button" class="boton secundaria" [attr.aria-pressed]="vista() === 'tabla'"
+                (click)="vista.set('tabla')"><app-icono nombre="tabla" /> Tabla</button>
+      </div>
+    </div>
+
+    <ng-template #accionPlaza let-plaza>
+    @if (plaza.estado !== 'OCUPADO') {
+      <button type="button" class="boton secundaria" [disabled]="cargando() || guardando() !== null"
+              [attr.aria-label]="(plaza.estado === 'LIBRE' ? 'Bloquear' : 'Desbloquear')
+                + ' plaza ' + plaza.numero + ', planta ' + plaza.planta"
+              (click)="cambiarEstado(plaza)">
+        @if (guardando() === plaza.idPlaza) {
+          Actualizando…
+        } @else {
+          {{ plaza.estado === 'LIBRE' ? 'Bloquear' : 'Desbloquear' }}
+        }
+      </button>
+    }
+    </ng-template>
+
+    @for (grupo of mapa(); track grupo[0]) {
+      <div class="cabecera-planta"><h2>Planta {{ grupo[0] }}</h2></div>
+      @if (vista() === 'cuadricula') {
+        <ul class="mapa" [attr.aria-label]="'Plazas de la planta ' + grupo[0]">
+          @for (plaza of grupo[1]; track plaza.idPlaza) {
+            <li [attr.data-estado]="plaza.estado">
+              <h3><app-icono [nombre]="iconoTipo(plaza.tipo)" /> Plaza {{ plaza.numero }}</h3>
+              <p>{{ plaza.tipo }} <span class="etiqueta">{{ estados[plaza.estado] }}</span></p>
+              <ng-container [ngTemplateOutlet]="accionPlaza" [ngTemplateOutletContext]="{ $implicit: plaza }" />
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="tabla tabla-plazas" role="region" [attr.aria-label]="'Plazas de la planta ' + grupo[0]" tabindex="0">
+          <table>
+            <thead>
+              <tr><th scope="col">Plaza</th><th scope="col">Tipo</th><th scope="col">Estado</th><th scope="col">Acción</th></tr>
+            </thead>
+            <tbody>
+              @for (plaza of grupo[1]; track plaza.idPlaza) {
+                <tr [attr.data-estado]="plaza.estado">
+                  <th scope="row">{{ plaza.numero }}</th>
+                  <td><app-icono [nombre]="iconoTipo(plaza.tipo)" /> {{ plaza.tipo }}</td>
+                  <td><span class="etiqueta">{{ estados[plaza.estado] }}</span></td>
+                  <td><ng-container [ngTemplateOutlet]="accionPlaza" [ngTemplateOutletContext]="{ $implicit: plaza }" /></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
     } @empty {
       <p class="vacio" role="status">No hay plazas para esta selección.</p>
     }

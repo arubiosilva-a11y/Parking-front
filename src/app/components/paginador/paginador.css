@@ -1,17 +1,22 @@
 :host { display: block; }
 
-.paginador {
+.pie-paginador:not(:empty) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem;
   margin-block-start: 1.25rem;
   padding-block-start: 1rem;
   border-block-start: 1px solid var(--borde);
-  text-align: center;
+  text-align: start;
 }
 
 .pagination {
   --bs-pagination-focus-box-shadow: none;
   display: flex;
   flex-flow: row wrap;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: clamp(.3rem, 1vw, .5rem);
   margin: 0;
@@ -22,8 +27,9 @@
 
 .pagination .page-item .page-link {
   display: grid;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
+  inline-size: 2rem;
+  block-size: 2rem;
+  min-height: 2rem;
   place-items: center;
   margin: 0;
   padding: 0;
@@ -42,8 +48,8 @@
 
 .pagination .page-item .pagina-actual {
   border-color: var(--primario);
-  background: var(--primario);
-  color: var(--fondo);
+  background: var(--fondo-exito);
+  color: var(--exito);
   cursor: default;
 }
 
@@ -74,3 +80,5 @@
 @media (max-width: 35rem) {
   .solo-escritorio { display: none; }
 }
+
+.rango { margin: 0; color: var(--texto-secundario); font-variant-numeric: tabular-nums; }

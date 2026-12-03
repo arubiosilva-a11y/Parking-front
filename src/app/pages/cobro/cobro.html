@@ -1,4 +1,5 @@
 <h1>Cajero</h1>
+<p class="descripcion">Consulta el importe de una estancia, aplica promociones y registra el cobro.</p>
 <section class="panel">
   <form (ngSubmit)="consultar()">
     <fieldset [disabled]="cobrando() || aplicandoPromocion()">
@@ -46,6 +47,15 @@
           <p class="error" role="alert">{{ errorCargaPromociones() }}</p>
           <button type="button" class="boton secundaria" (click)="cargarPromociones()">Reintentar carga</button>
         } @else if (promocionesDisponibles().length) {
+          <ul class="catalogo-promociones" aria-label="Promociones disponibles">
+            @for (promocion of promocionesDisponibles(); track promocion.idPromocion) {
+              <li>
+                <span class="etiqueta" [attr.data-tipo]="promocion.tipo">{{ promocion.tipo }}</span>
+                <strong>{{ promocion.nombre }}</strong>
+                <span class="pista">{{ promocion.minDescuento | number }} min de descuento</span>
+              </li>
+            }
+          </ul>
           <form (ngSubmit)="aplicarPromocion()">
             <fieldset [disabled]="aplicandoPromocion() || valor === null">
               <label>

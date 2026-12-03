@@ -1,0 +1,16 @@
+.indicadores, .resumen { display: grid; gap: .85rem; }
+.indicadores { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); margin-bottom: 1rem; }
+.resumen { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+.indicador.panel, .resumen .panel { margin: 0; }
+.indicador > strong { display: block; font-size: clamp(1.45rem, 3vw, 2rem); margin-block-start: .45rem; font-variant-numeric: tabular-nums; }
+.cabecera-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem; margin-bottom: .85rem; }
+.cabecera-panel h2 { margin: 0; }
+.planta { display: grid; grid-template-columns: 5rem minmax(2rem, 1fr) max-content; gap: .65rem; align-items: center; padding-block: .6rem; }
+.planta + .planta { border-top: 1px solid var(--borde); }
+.planta strong { font-variant-numeric: tabular-nums; }
+.accesos { display: grid; gap: .35rem; }
+.accesos a { display: flex; align-items: center; gap: .6rem; padding: .5rem; border-radius: 8px; text-decoration: none; font-weight: 600; }
+.accesos a:hover { background: var(--fondo-exito); }
+.movimientos { margin-top: 1rem; }
+.movimientos td { white-space: nowrap; }
+@media (max-width: 46rem) { .resumen { grid-template-columns: 1fr; } }

@@ -1,0 +1,90 @@
+<h1>Resumen</h1>
+<p class="descripcion">{{ sesion()?.rol === 'ABONADO' ? 'Consulta la actividad reciente de tu cuenta.' : 'Consulta la ocupación y la actividad reciente del aparcamiento SafaReyes.' }}</p>
+
+@if (sesion()?.rol !== 'ABONADO') {
+  <div class="indicadores" aria-label="Indicadores del aparcamiento">
+    @let datos = resumen();
+    <div class="panel indicador" data-estado="LIBRE">
+      <span class="etiqueta"><app-icono nombre="plazas" /> Plazas libres</span><strong>{{ datos?.libres ?? '—' }}</strong>
+    </div>
+    <div class="panel indicador" data-estado="OCUPADO">
+      <span class="etiqueta"><app-icono nombre="coche" /> Ocupadas</span><strong>{{ datos?.ocupadas ?? '—' }}</strong>
+    </div>
+    <div class="panel indicador" data-estado="BLOQUEADA">
+      <span class="etiqueta"><app-icono nombre="plazas" /> Bloqueadas</span><strong>{{ datos?.bloqueadas ?? '—' }}</strong>
+    </div>
+    <div class="panel indicador" data-estado="ACTIVO">
+      <span class="etiqueta"><app-icono nombre="tickets" /> Tickets activos</span><strong>{{ ticketsActivos() ?? '—' }}</strong>
+    </div>
+    @if (sesion()?.rol === 'ADMIN') {
+      <div class="panel indicador">
+        <span class="etiqueta"><app-icono nombre="cajero" /> Recaudación de hoy</span>
+        <strong>{{ (recaudacion() | currency:'EUR':'symbol':'1.2-2') ?? '—' }}</strong>
+      </div>
+    }
+  </div>
+
+  @for (clave of ['plazas', 'tickets', 'recaudacion']; track clave) {
+    @if (errores()[clave]; as error) { <p class="error" role="alert">{{ error }}</p> }
+  }
+
+  <div class="resumen">
+    <section class="panel">
+      <div class="cabecera-panel">
+        <h2>Ocupación por planta</h2>
+        @if (datos?.porcentaje != null) {
+          <strong>{{ datos?.porcentaje | number:'1.0-1' }} % total</strong>
+        }
+      </div>
+      @if (datos) {
+        @for (fila of datos.plantas; track fila.planta) {
+          <div class="planta">
+            <span>Planta {{ fila.planta }}</span>
+            <progress [attr.aria-label]="'Ocupación de la planta ' + fila.planta" [max]="fila.total" [value]="fila.ocupadas"></progress>
+            <strong>{{ fila.ocupadas }} / {{ fila.total }}</strong>
+          </div>
+        } @empty { <p class="pista">No hay plazas registradas.</p> }
+      } @else if (!errores()['plazas']) {
+        <p role="status">Consultando la ocupación…</p>
+      }
+    </section>
+    <section class="panel">
+      <h2>Accesos rápidos</h2>
+      <div class="accesos">
+        <a routerLink="/entrada"><app-icono nombre="entrada" /> Registrar entrada</a>
+        <a routerLink="/cobro"><app-icono nombre="cajero" /> Consultar importe y cobrar</a>
+        <a routerLink="/plazas"><app-icono nombre="plazas" /> Abrir mapa de plazas</a>
+        @if (sesion()?.rol === 'ADMIN') {
+          <a routerLink="/informes"><app-icono nombre="informes" /> Consultar informes</a>
+        }
+      </div>
+    </section>
+  </div>
+}
+
+<section class="panel movimientos">
+  <div class="cabecera-panel">
+    <h2>Últimas estancias</h2>
+    <a class="boton secundaria" [routerLink]="sesion()?.rol === 'ABONADO' ? '/mis-estancias' : '/tickets'">Ver listado</a>
+  </div>
+  @if (errores()['movimientos']; as error) {
+    <p class="error" role="alert">{{ error }}</p>
+  } @else if (movimientos(); as entradas) {
+    @if (entradas.length) {
+      <div class="tabla" role="region" aria-label="Últimas estancias" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Matrícula</th><th scope="col">Entrada</th><th scope="col">Estado</th></tr></thead>
+          <tbody>
+            @for (ticket of entradas; track ticket.idTicket) {
+              <tr>
+                <th scope="row"><span class="matricula">{{ ticket.matricula }}</span></th>
+                <td>{{ ticket.horaEntrada | date:'dd/MM/yyyy HH:mm' }}</td>
+                <td><span class="etiqueta" [attr.data-estado]="ticket.estado">{{ ticket.estado }}</span></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else { <p class="pista" role="status">No hay estancias registradas.</p> }
+  } @else { <p role="status">Consultando las últimas estancias…</p> }
+</section>

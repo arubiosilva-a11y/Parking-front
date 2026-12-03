@@ -17,6 +17,10 @@ export const routes: Routes = [
   { path: 'registro', component: Registro, title: 'Activar cuenta de abonado · ParkControl' },
 
   {
+    path: 'panel', title: 'Resumen · ParkControl', ...acceso('ADMIN', 'OPERADOR', 'ABONADO'),
+    loadComponent: () => import('./pages/panel/panel').then((m) => m.Panel),
+  },
+  {
     path: 'mis-estancias', title: 'Mis estancias · ParkControl', ...acceso('ABONADO'),
     loadComponent: () => import('./pages/mis-estancias/mis-estancias').then((m) => m.MisEstancias),
   },

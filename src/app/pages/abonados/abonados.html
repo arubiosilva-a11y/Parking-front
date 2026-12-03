@@ -1,5 +1,6 @@
 <h1>Alta de abonado</h1>
-<section class="panel">
+<p class="descripcion">Registra el abono y genera el código de activación de la cuenta.</p>
+<section class="panel alta-abonado">
   <form #formulario="ngForm" (ngSubmit)="guardar(formulario)">
     <fieldset [disabled]="guardando()">
       <label>
@@ -31,9 +32,14 @@
     <p class="error" role="alert">{{ error() }}</p>
   }
   @if (creado(); as abonado) {
-    <p class="exito" role="status">
-      Abono nº {{ abonado.idAbonado }} registrado para {{ abonado.nombre }} ({{ abonado.matricula }}).
-    </p>
+    <div class="exito abono-creado">
+      <p role="status">Abono nº {{ abonado.idAbonado }} registrado para {{ abonado.nombre }}.</p>
+      <dl>
+        <div><dt>Matrícula</dt><dd><span class="matricula">{{ abonado.matricula }}</span></dd></div>
+        <div><dt>Inicio del abono</dt><dd>{{ abonado.fechaIni | date:'dd/MM/yyyy HH:mm' }}</dd></div>
+        <div><dt>Fin del abono</dt><dd>{{ abonado.fechaFin | date:'dd/MM/yyyy HH:mm' }}</dd></div>
+      </dl>
+    </div>
   }
 </section>
 

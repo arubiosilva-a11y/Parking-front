@@ -1,4 +1,5 @@
 <h1>{{ soloPropios() ? 'Mis estancias' : 'Tickets' }}</h1>
+<p class="descripcion">{{ soloPropios() ? 'Consulta tus entradas, salidas e importes.' : 'Busca estancias por matrícula, estado o fechas y consulta su detalle.' }}</p>
 
 <section class="panel" aria-label="Historial de tickets">
   <form (ngSubmit)="aplicarFiltros()">
@@ -61,15 +62,15 @@
             @for (estancia of resultado.content; track estancia.idTicket) {
               <tr>
                 <th scope="row" class="columna-amplia">{{ estancia.idTicket }}</th>
-                <td>{{ estancia.matricula }}</td>
+                <td><span class="matricula">{{ estancia.matricula }}</span></td>
                 <td class="columna-amplia">{{ estancia.horaEntrada | date:'dd/MM/yyyy HH:mm' }}</td>
-                <td>{{ estancia.estado }}</td>
+                <td><span class="etiqueta" [attr.data-estado]="estancia.estado">{{ estancia.estado }}</span></td>
                 <td class="numero columna-amplia">{{ (estancia.datosCierre()?.importe | currency:'EUR') ?? 'Pendiente' }}</td>
                 <td>
                   <button #botonDetalle type="button" class="boton secundaria"
                           [attr.aria-label]="'Ver detalle del ticket ' + estancia.idTicket"
                           [attr.aria-expanded]="idSeleccionado() === estancia.idTicket"
-                          (click)="abrirDetalle(estancia.idTicket, botonDetalle)">Ver</button>
+                          (click)="abrirDetalle(estancia.idTicket, botonDetalle)"><app-icono nombre="detalle" /></button>
                 </td>
               </tr>
             }
@@ -85,6 +86,9 @@
       etiqueta="Paginación de tickets"
       [pagina]="resultado.page.number"
       [totalPaginas]="resultado.page.totalPages"
+      [totalResultados]="resultado.page.totalElements"
+      [tamanoPagina]="resultado.page.size"
+      [resultadosEnPagina]="resultado.content.length"
       [attr.aria-busy]="cargando()"
       (paginaCambiada)="cargarPagina($event)" />
   }
@@ -105,14 +109,14 @@
       @let estancia = datos.estancia;
       @let cierre = estancia.datosCierre();
       <dl>
-        <div><dt>Matrícula</dt><dd>{{ estancia.matricula }}</dd></div>
-        <div><dt>Estado</dt><dd>{{ estancia.estado }}</dd></div>
+        <div><dt>Matrícula</dt><dd><span class="matricula">{{ estancia.matricula }}</span></dd></div>
+        <div><dt>Estado</dt><dd><span class="etiqueta" [attr.data-estado]="estancia.estado">{{ estancia.estado }}</span></dd></div>
         <div><dt>Entrada</dt><dd>{{ estancia.horaEntrada | date:'dd/MM/yyyy HH:mm' }}</dd></div>
         <div><dt>Salida</dt><dd>{{ (cierre?.horaSalida | date:'dd/MM/yyyy HH:mm') ?? 'Pendiente' }}</dd></div>
         <div><dt>Plaza</dt><dd>ID {{ estancia.idPlaza }}</dd></div>
         @let minutos = cierre?.minutos;
         <div><dt>Duración</dt><dd>{{ minutos != null ? formatearDuracion(minutos) : 'Pendiente' }}</dd></div>
-        <div><dt>Importe final</dt><dd>{{ (cierre?.importe | currency:'EUR') ?? 'Pendiente' }}</dd></div>
+        <div class="importe-final"><dt>Importe final</dt><dd>{{ (cierre?.importe | currency:'EUR') ?? 'Pendiente' }}</dd></div>
       </dl>
       <h3>Descuentos aplicados</h3>
       @for (descuento of datos.descuentos; track descuento.idDescuento ?? $index) {

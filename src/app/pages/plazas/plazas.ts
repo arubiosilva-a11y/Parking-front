@@ -1,3 +1,5 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { Icono } from '../../components/icono/icono';
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Paginador } from '../../components/paginador/paginador';
@@ -13,7 +15,7 @@ const ESTADOS: Record<EstadoPlaza, string> = {
 const PLAZAS_POR_PAGINA = 24;
 
 @Component({
-  imports: [Paginador],
+  imports: [Paginador, NgTemplateOutlet, Icono],
   selector: 'app-plazas',
   styleUrl: './plazas.css',
   templateUrl: './plazas.html',
@@ -23,6 +25,7 @@ export class Plazas implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly plazas = signal<Plaza[]>([]);
 
+  protected readonly vista = signal<'cuadricula' | 'tabla'>('cuadricula');
   protected readonly estados = ESTADOS;
   protected readonly opcionesEstado = Object.entries(ESTADOS);
   protected readonly planta = signal('');
@@ -72,6 +75,17 @@ export class Plazas implements OnInit {
 
   ngOnInit(): void {
     this.cargar();
+  }
+
+  protected iconoTipo(tipo: string): 'moto' | 'accesible' | 'coche' | 'plazas' {
+    switch (tipo.trim().toUpperCase()) {
+      case 'MOTO': return 'moto';
+      case 'PMR':
+      case 'MINUSVALIDO':
+      case 'ACCESIBLE': return 'accesible';
+      case 'NORMAL': return 'coche';
+      default: return 'plazas';
+    }
   }
 
   protected cambiarFiltro(filtro: 'planta' | 'tipo' | 'estado', valor: string): void {

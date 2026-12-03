@@ -1,20 +1,15 @@
+.vigente { border-color: #a7f3d0; background: #f0fdf7; }
 .datos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: 1rem 2rem;
   margin: 0;
 }
-
-.datos > div {
-  border-inline-start: 2px solid var(--borde-control);
-  padding-inline-start: .9rem;
-}
-
 dt { color: var(--texto-secundario); }
 dd {
   margin: .3rem 0 0;
-  font: 700 clamp(1.9rem, 5vw, 3rem) / 1 var(--fuente-titulos);
+  font: 700 clamp(1.3rem, 3vw, 2rem) / 1.15 var(--fuente-titulos);
   font-variant-numeric: tabular-nums;
 }
-
-.datos > :first-child dd { color: var(--primario); }
+.datos > :first-child dd { color: var(--exito); }
+dd.fecha { font-size: 1.15rem; line-height: 1.3; }

@@ -5,6 +5,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
+import { Icono } from '../../components/icono/icono';
 import { Paginador } from '../../components/paginador/paginador';
 import { DetalleEstancia, Estancia } from '../../models/estancia';
 import { FiltrosTicket, PaginaTickets } from '../../models/ticket';
@@ -21,7 +22,7 @@ const ETIQUETAS_FILTROS: Record<keyof FiltrosTicket, string> = {
 };
 
 @Component({
-  imports: [CurrencyPipe, DatePipe, FormsModule, Paginador],
+  imports: [CurrencyPipe, DatePipe, FormsModule, Paginador, Icono],
   selector: 'app-tickets',
   styleUrl: './tickets.css',
   templateUrl: './tickets.html',
