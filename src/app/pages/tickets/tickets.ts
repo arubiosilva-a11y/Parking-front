@@ -24,7 +24,7 @@ const ETIQUETAS_FILTROS: Record<keyof FiltrosTicket, string> = {
 @Component({
   imports: [CurrencyPipe, DatePipe, FormsModule, Paginador, Icono],
   selector: 'app-tickets',
-  styleUrl: './tickets.css',
+  styleUrl: './tickets.scss',
   templateUrl: './tickets.html',
 })
 export class Tickets implements OnInit {

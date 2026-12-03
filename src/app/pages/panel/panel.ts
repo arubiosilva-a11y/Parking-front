@@ -15,7 +15,7 @@ import { mensajeApi } from '../../utils/error-api';
   selector: 'app-panel',
   imports: [RouterLink, CurrencyPipe, DatePipe, DecimalPipe, Icono],
   templateUrl: './panel.html',
-  styleUrl: './panel.css',
+  styleUrl: './panel.scss',
 })
 export class Panel implements OnInit {
   private readonly servicioPlazas = inject(ServicioPlazas);

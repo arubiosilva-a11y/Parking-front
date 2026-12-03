@@ -27,6 +27,7 @@ export class Icono {
     moto: 'M8 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M22 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M12 16l4-9h-3 M5 16l4-5h5',
     accesible: 'M13 4a1 1 0 1 0-2 0 1 1 0 0 0 2 0z M12 7v7h5l3 5 M12 10h5 M9 10a5 5 0 1 0 6 8',
     tabla: 'M3 4h18v16H3z M3 9h18 M3 14h18 M9 9v11',
+    contraste: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 3v18 M8 8v8 M16 8v8',
     detalle: 'M4 3h12l4 4v14H4z M8 11h8 M8 15h6',
   } as const;
   readonly nombre = input.required<keyof typeof this.trazos>();

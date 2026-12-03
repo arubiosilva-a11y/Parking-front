@@ -9,7 +9,7 @@ import { mensajeApi } from '../../utils/error-api';
 @Component({
   imports: [CurrencyPipe, DatePipe],
   selector: 'app-tarifa-vigente',
-  styleUrl: './tarifa-vigente.css',
+  styleUrl: './tarifa-vigente.scss',
   templateUrl: './tarifa-vigente.html',
 })
 export class TarifaVigente implements OnInit {

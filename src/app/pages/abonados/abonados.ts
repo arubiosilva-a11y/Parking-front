@@ -10,7 +10,7 @@ import { validarMatricula } from '../../utils/matricula';
 @Component({
   imports: [DatePipe, FormsModule],
   selector: 'app-abonados',
-  styleUrl: './abonados.css',
+  styleUrl: './abonados.scss',
   templateUrl: './abonados.html',
 })
 export class Abonados {

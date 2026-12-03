@@ -10,7 +10,7 @@ type CampoRegistro = 'email' | 'codigo' | 'password' | 'confirmPassword';
 @Component({
   imports: [FormsModule, RouterLink],
   selector: 'app-registro',
-  styleUrl: './registro.css',
+  styleUrl: './registro.scss',
   templateUrl: './registro.html',
 })
 export class Registro {

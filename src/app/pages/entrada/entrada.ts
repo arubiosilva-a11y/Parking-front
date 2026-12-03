@@ -11,7 +11,7 @@ import { validarMatricula } from '../../utils/matricula';
 @Component({
   imports: [FormsModule],
   selector: 'app-entrada',
-  styleUrl: './entrada.css',
+  styleUrl: './entrada.scss',
   templateUrl: './entrada.html',
 })
 export class Entrada implements OnInit {

@@ -39,3 +39,23 @@
   .enlaces-publicos { order: 3; width: 100%; }
   .usuario-superior { font-size: .75rem; }
 }
+.controles-superiores {
+  display: flex;
+  align-items: center;
+  gap: var(--paso-2);
+  margin-inline-start: auto;
+  min-width: 0;
+}
+.control-contraste { padding-inline: .55rem; }
+.control-contraste[aria-pressed='true'] {
+  background: var(--fondo-exito);
+  color: var(--exito);
+  border-color: var(--exito);
+}
+.lateral :focus-visible { outline-color: #a7f3d0; }
+
+@media (max-width: 32rem) {
+  .barra-superior { flex-wrap: wrap; }
+  .usuario-superior { max-width: 10ch; }
+  .usuario-superior .avatar { display: none; }
+}

@@ -17,7 +17,7 @@ const PLAZAS_POR_PAGINA = 24;
 @Component({
   imports: [Paginador, NgTemplateOutlet, Icono],
   selector: 'app-plazas',
-  styleUrl: './plazas.css',
+  styleUrl: './plazas.scss',
   templateUrl: './plazas.html',
 })
 export class Plazas implements OnInit {

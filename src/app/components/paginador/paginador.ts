@@ -3,7 +3,7 @@ import { Component, computed, input, output } from '@angular/core';
 @Component({
   selector: 'app-paginador',
   templateUrl: './paginador.html',
-  styleUrl: './paginador.css',
+  styleUrl: './paginador.scss',
 })
 export class Paginador {
   readonly pagina = input.required<number>();

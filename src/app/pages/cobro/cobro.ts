@@ -17,7 +17,7 @@ const INTERVALO_CONSULTA_MS = 15_000;
 @Component({
   imports: [CurrencyPipe, DecimalPipe, FormsModule, ImporteTicket],
   selector: 'app-cobro',
-  styleUrl: './cobro.css',
+  styleUrl: './cobro.scss',
   templateUrl: './cobro.html',
 })
 export class Cobro {

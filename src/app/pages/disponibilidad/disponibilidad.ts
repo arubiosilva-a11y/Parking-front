@@ -7,7 +7,7 @@ import { mensajeApi } from '../../utils/error-api';
 @Component({
   imports: [],
   selector: 'app-disponibilidad',
-  styleUrl: './disponibilidad.css',
+  styleUrl: './disponibilidad.scss',
   templateUrl: './disponibilidad.html',
 })
 export class Disponibilidad implements OnInit {

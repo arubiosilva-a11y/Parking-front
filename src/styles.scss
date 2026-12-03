@@ -1,3 +1,5 @@
+@use "estilos/tema";
+
 @font-face {
   font-family: Inter;
   src: url('/fonts/InterVariable.woff2') format('woff2');
@@ -7,31 +9,13 @@
 
 :root {
   color-scheme: light;
-  --fondo: #f8fafc;
-  --superficie: #fff;
-  --superficie-elevada: #f1f5f9;
-  --menu: #0f172a;
-  --texto: #0f172a;
-  --texto-secundario: #64748b;
-  --primario: #059669;
-  --primario-hover: #047857;
-  --borde: #e2e8f0;
-  --borde-control: #a0aec0;
-  --error: #dc2626;
-  --aviso: #d97706;
-  --informacion: #2563eb;
-  --fondo-error: #fef2f2;
-  --fondo-aviso: #fffbeb;
-  --exito: #065f46;
-  --fondo-exito: #d1fae5;
-  --radio: 10px;
-  --sombra: 0 2px 6px #0f172a08;
-  --transicion: 180ms ease;
-  --fuente-titulos: Inter, system-ui, sans-serif;
+  @include tema.base;
   background: var(--superficie);
   color: var(--texto);
   font: 400 .875rem / 1.55 Inter, system-ui, sans-serif;
 }
+
+html:has(app-navbar.tema-contraste) { @include tema.contraste; }
 
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -70,7 +54,7 @@ strong { font-weight: 600; }
 .acciones, .filtros, fieldset {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: var(--paso-4);
   align-items: end;
 }
 
@@ -127,7 +111,7 @@ button:disabled { opacity: .55; cursor: default; }
   color: var(--primario);
 }
 
-:focus-visible { outline: 2px solid var(--primario); outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; }
 
 .error, .exito {
   margin-top: 1rem;

@@ -8,7 +8,7 @@ import { mensajeApi } from '../../utils/error-api';
 @Component({
   imports: [FormsModule, RouterLink],
   selector: 'app-login',
-  styleUrl: './login.css',
+  styleUrl: './login.scss',
   templateUrl: './login.html',
 })
 export class Login {

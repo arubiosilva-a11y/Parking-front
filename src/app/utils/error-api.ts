@@ -6,5 +6,14 @@ export function mensajeApi(error: unknown, alternativa: string): string {
   }
 
   const detalle = error.error?.detail;
-  return typeof detalle === 'string' && detalle.trim() ? detalle : alternativa;
+  if (typeof detalle === 'string' && detalle.trim()) {
+    return detalle;
+  }
+  if (error.status === 403) {
+    return 'Tu cuenta no tiene permiso para realizar esta acción.';
+  }
+  if (error.status === 503) {
+    return `${alternativa} El servicio no está disponible en este momento. Inténtalo más tarde.`;
+  }
+  return alternativa;
 }

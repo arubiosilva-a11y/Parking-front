@@ -1,0 +1,19 @@
+:host { display: block; min-height: 100dvh; }
+main { min-width: 0; padding-block: clamp(1.4rem, 3vw, 2.5rem); }
+
+@media (min-width: 64rem) {
+  :host:has(app-navbar .zona-privada) { padding-inline-start: 14rem; }
+  :host:has(app-navbar .zona-privada.contraida) { padding-inline-start: 4.25rem; }
+}
+
+.saltar-navegacion {
+  position: fixed;
+  inset-block-start: var(--paso-2);
+  inset-inline-start: var(--paso-2);
+  z-index: 4;
+  padding: var(--paso-2) var(--paso-4);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  transform: translateY(-150%);
+}
+.saltar-navegacion:focus { transform: none; }

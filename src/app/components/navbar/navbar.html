@@ -1,3 +1,10 @@
+<ng-template #controlContraste>
+  <button type="button" class="boton secundaria control-contraste" aria-label="Alto contraste"
+          title="Alto contraste" [attr.aria-pressed]="altoContraste()" (click)="alternarContraste()">
+    <app-icono nombre="contraste" />
+  </button>
+</ng-template>
+
 @if (sesion(); as activa) {
   <div class="zona-privada" [class.contraida]="contraida()" (keydown.escape)="menuAbierto.set(false)">
     <header class="barra-superior">
@@ -8,7 +15,10 @@
               [attr.aria-expanded]="menuAbierto()" [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú'"
               (click)="menuAbierto.update(invertir)"><app-icono nombre="menu" /></button>
       <span class="seccion">{{ seccion() }}</span>
-      <span class="usuario-superior"><span class="avatar" aria-hidden="true">{{ inicial() }}</span>{{ activa.nombre }}</span>
+      <div class="controles-superiores">
+        <ng-container [ngTemplateOutlet]="controlContraste" />
+        <span class="usuario-superior"><span class="avatar" aria-hidden="true">{{ inicial() }}</span>{{ activa.nombre }}</span>
+      </div>
     </header>
 
     <nav id="menu-privado" class="lateral" [class.abierto]="menuAbierto()" aria-label="Navegación principal">
@@ -76,7 +86,10 @@
              [routerLinkActiveOptions]="{ exact: true }">{{ enlace.texto }}</a>
         }
       </div>
-      <a class="boton secundaria" routerLink="/login" routerLinkActive="activa" ariaCurrentWhenActive="page">Iniciar sesión</a>
+      <div class="controles-superiores">
+        <ng-container [ngTemplateOutlet]="controlContraste" />
+        <a class="boton secundaria" routerLink="/login" routerLinkActive="activa" ariaCurrentWhenActive="page">Iniciar sesión</a>
+      </div>
     </nav>
   </header>
 }

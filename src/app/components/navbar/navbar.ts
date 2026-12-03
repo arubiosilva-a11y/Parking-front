@@ -1,3 +1,4 @@
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
@@ -6,14 +7,18 @@ import { Icono } from '../icono/icono';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink, RouterLinkActive, Icono],
+  imports: [RouterLink, RouterLinkActive, Icono, NgTemplateOutlet],
+  host: { '[class.tema-contraste]': 'altoContraste()' },
   templateUrl: './navbar.html',
-  styleUrl: './navbar.css'
+  styleUrl: './navbar.scss'
 })
 export class Navbar {
+  private readonly documento = inject(DOCUMENT);
+  private readonly claveContraste = 'parkcontrol.altoContraste';
   private readonly auth = inject(Auth);
   private readonly router = inject(Router);
   protected readonly sesion = this.auth.sesion;
+  protected readonly altoContraste = signal(this.leerContraste());
   protected readonly contraida = signal(false);
   protected readonly menuAbierto = signal(false);
   protected readonly seccion = signal('Inicio');
@@ -47,6 +52,26 @@ export class Navbar {
   }
 
   protected readonly invertir = (valor: boolean): boolean => !valor;
+
+  protected alternarContraste(): void {
+    this.altoContraste.update(this.invertir);
+    try {
+      this.documento.defaultView?.localStorage.setItem(this.claveContraste, String(this.altoContraste()));
+    } catch {
+      // La preferencia sigue activa durante esta visita.
+    }
+  }
+
+  private leerContraste(): boolean {
+    try {
+      const ventana = this.documento.defaultView;
+      const preferencia = ventana?.localStorage.getItem(this.claveContraste);
+      return preferencia == null ? ventana?.matchMedia?.('(prefers-contrast: more)').matches ?? false
+        : preferencia === 'true';
+    } catch {
+      return false;
+    }
+  }
 
   protected salir(): void {
     this.menuAbierto.set(false);

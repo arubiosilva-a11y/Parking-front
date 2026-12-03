@@ -9,7 +9,7 @@ import { mensajeApi } from '../../utils/error-api';
 @Component({
   imports: [CurrencyPipe, DatePipe, FormsModule],
   selector: 'app-tarifas',
-  styleUrl: './tarifas.css',
+  styleUrl: './tarifas.scss',
   templateUrl: './tarifas.html',
 })
 export class Tarifas {

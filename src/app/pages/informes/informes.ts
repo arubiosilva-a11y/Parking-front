@@ -10,7 +10,7 @@ import { mensajeApi } from '../../utils/error-api';
 @Component({
   imports: [CurrencyPipe, DatePipe, DecimalPipe, FormsModule],
   selector: 'app-informes',
-  styleUrl: './informes.css',
+  styleUrl: './informes.scss',
   templateUrl: './informes.html',
 })
 export class Informes implements OnInit {
