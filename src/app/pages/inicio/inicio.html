@@ -1,8 +1,51 @@
-<section class="portada">
+<div class="portada">
   <h1>Aparcamiento SafaReyes</h1>
-  <p>Consulta las plazas libres y el precio por minuto antes de aparcar.</p>
-  <div class="acciones">
-    <a class="boton" routerLink="/disponibilidad">Ver plazas libres</a>
-    <a class="enlace-tarifa" routerLink="/tarifa-vigente">Consultar tarifa</a>
-  </div>
+
+  <section class="panel resumen" aria-labelledby="antes-de-aparcar">
+    <h2 id="antes-de-aparcar">Antes de aparcar</h2>
+    <div class="estado" role="status">
+      @let total = totalPlazasLibres();
+      @if (errorDisponibilidad()) {
+        <p class="error">{{ errorDisponibilidad() }}</p>
+      } @else if (total === undefined) {
+        <p>Consultando las plazas libres…</p>
+      } @else {
+        <p class="disponibilidad"><strong>{{ total }}</strong> {{ total === 1 ? 'plaza libre' : 'plazas libres' }}</p>
+      }
+    </div>
+    <div class="estado" role="status">
+      @let vigente = tarifa();
+      @if (errorTarifa()) {
+        <p class="error">{{ errorTarifa() }}</p>
+      } @else if (vigente === undefined) {
+        <p>Consultando la tarifa…</p>
+      } @else if (vigente) {
+        <dl class="datos-tarifa">
+          <div>
+            <dt>Precio por minuto</dt>
+            <dd>{{ vigente.precioMin | currency:'EUR':'symbol':'1.2-4' }}</dd>
+          </div>
+          <div>
+            <dt>Minutos de cortesía</dt>
+            <dd>{{ vigente.minCortesia }} min</dd>
+          </div>
+        </dl>
+      } @else {
+        <p>No hay una tarifa vigente.</p>
+      }
+    </div>
+    <div class="acciones">
+      <a class="boton" routerLink="/disponibilidad">Ver plazas libres</a>
+      <a routerLink="/tarifa-vigente">Consultar tarifa</a>
+    </div>
+  </section>
+</div>
+
+<section class="ubicacion" aria-labelledby="como-llegar">
+  <h2 id="como-llegar">Cómo llegar</h2>
+  <p><strong>Calle Calatrava, 12, Sevilla</strong></p>
+  <p class="pista">El número 12 es una referencia de ejemplo. El acceso exacto está pendiente de confirmar.</p>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Calatrava%2C+Sevilla">
+    Ver Calle Calatrava en el mapa
+  </a>
 </section>

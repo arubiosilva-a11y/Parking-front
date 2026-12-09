@@ -10,7 +10,7 @@
 .planta strong { font-variant-numeric: tabular-nums; }
 .accesos { display: grid; gap: .35rem; }
 .accesos a { display: flex; align-items: center; gap: .6rem; padding: .5rem; border-radius: 8px; text-decoration: none; font-weight: 600; }
-.accesos a:hover { background: var(--fondo-exito); }
+.accesos a:hover { background: var(--fondo-primario); }
 .movimientos { margin-top: 1rem; }
 .movimientos td { white-space: nowrap; }
 @media (max-width: 46rem) { .resumen { grid-template-columns: 1fr; } }

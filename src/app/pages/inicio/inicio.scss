@@ -1,20 +1,64 @@
-.portada { padding-block-start: clamp(1.5rem, 7vw, 6rem); }
+.portada {
+  display: grid;
+  gap: var(--paso-6);
+  padding-block-start: clamp(1.5rem, 5vw, 4rem);
+}
 
 .portada h1 {
   max-inline-size: 15ch;
-  margin-block-end: var(--paso-4);
+  margin: 0;
   font-size: clamp(2.2rem, 5.2vw, 4.5rem);
   line-height: 1.06;
   letter-spacing: -.035em;
 }
 
-.portada p {
-  max-inline-size: 43ch;
-  margin-block-end: var(--paso-6);
-  color: var(--texto-secundario);
-  font-size: 1rem;
+.resumen {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  background: var(--fondo-primario);
 }
 
+.resumen h2, .ubicacion h2 { margin-block-end: var(--paso-3); }
+.estado + .estado {
+  margin-block-start: var(--paso-3);
+  padding-block-start: var(--paso-3);
+  border-block-start: 1px solid var(--borde);
+}
+
+.estado .error { margin: 0; }
+.disponibilidad { font-size: 1.125rem; }
+.disponibilidad strong { font-size: 1.5rem; }
+
+.datos-tarifa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--paso-2) var(--paso-6);
+  margin: 0;
+}
+
+.datos-tarifa dd { margin: 0; font-size: 1.125rem; font-weight: 600; }
+.disponibilidad, .datos-tarifa dd { font-variant-numeric: tabular-nums; }
+
 .acciones { align-items: center; gap: var(--paso-2) var(--paso-6); }
-.acciones a { display: inline-flex; align-items: center; min-height: 44px; }
-.enlace-tarifa { font-weight: 600; }
+.resumen .acciones { margin-block-start: var(--paso-4); }
+.acciones a, .ubicacion a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.ubicacion {
+  margin-block-start: clamp(1.5rem, 4vw, 3rem);
+  padding-block-start: var(--paso-6);
+  border-block-start: 1px solid var(--borde);
+}
+
+.ubicacion p { margin-block-end: var(--paso-1); }
+
+@media (min-width: 48rem) {
+  .portada {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+}

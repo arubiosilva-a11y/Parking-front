@@ -4,9 +4,10 @@
 .barra-superior { min-height: 3.75rem; padding: .5rem clamp(1rem, 3vw, 2rem); }
 .seccion { font-weight: 650; }
 .usuario-superior { margin-inline-start: auto; min-width: 0; overflow-wrap: anywhere; }
-.avatar { display: grid; place-items: center; flex: 0 0 1.8rem; height: 1.8rem; width: 1.8rem; border-radius: 8px; background: var(--fondo-exito); color: var(--exito); font-weight: 750; }
+.avatar { display: grid; place-items: center; flex: 0 0 1.8rem; height: 1.8rem; width: 1.8rem; border-radius: 8px; background: var(--fondo-primario); color: var(--primario-hover); font-weight: 750; }
 .marca { font-weight: 750; font-size: 1.06rem; color: inherit; text-decoration: none; }
 .publica { max-width: var(--ancho-publico); min-height: 4rem; flex-wrap: wrap; justify-content: space-between; padding-block: .6rem; }
+.publica > .boton { margin-inline-start: auto; }
 .enlaces-publicos { display: flex; flex-wrap: wrap; gap: .35rem; }
 .enlaces-publicos a {
   display: grid;
@@ -19,24 +20,24 @@
 }
 .enlaces-publicos a span { grid-area: 1 / 1; }
 .reserva-enlace { visibility: hidden; font-weight: 700; }
-.enlaces-publicos a.activa { font-weight: 700; }
+.enlaces-publicos a.activa { color: var(--primario-hover); font-weight: 700; }
 @media (hover: hover) and (pointer: fine) {
   .enlaces-publicos a:hover { text-decoration: underline; }
 }
-.lateral { display: none; background: var(--menu); color: #e2e8f0; padding: .85rem; }
+.lateral { display: none; background: var(--menu); color: var(--menu-texto); padding: .85rem; }
 .lateral.abierto { display: flex; flex-direction: column; }
 .lateral .marca { padding: .35rem .25rem .9rem; color: white; }
 .grupos { display: grid; gap: 1rem; }
 .grupo { display: grid; gap: .16rem; }
-.grupo-titulo { padding: .2rem .55rem; font-size: .72rem; color: #a9bad3; font-weight: 650; }
-.grupo a, .cuenta button { display: flex; align-items: center; gap: .65rem; min-height: 2.2rem; padding: .35rem .55rem; border-radius: 8px; color: #d5deeb; text-decoration: none; white-space: nowrap; transition: background-color var(--transicion); }
-.grupo a:hover, .cuenta button:hover { background: #24334d; color: white; }
-.grupo a.activa { background: #064e3b; color: #d1fae5; font-weight: 650; }
+.grupo-titulo { padding: .2rem .55rem; font-size: .72rem; color: var(--menu-texto-secundario); font-weight: 650; }
+.grupo a, .cuenta button { display: flex; align-items: center; gap: .65rem; min-height: 2.2rem; padding: .35rem .55rem; border-radius: 8px; color: var(--menu-texto); text-decoration: none; white-space: nowrap; transition: background-color var(--transicion); }
+.grupo a:hover, .cuenta button:hover { background: var(--menu-hover); color: white; }
+.grupo a.activa { background: var(--menu-activo); color: var(--menu-acento); font-weight: 650; }
 .cuenta { margin-top: auto; padding-top: 1rem; }
-.identidad { padding: .6rem .25rem; border-top: 1px solid #334155; }
+.identidad { padding: .6rem .25rem; border-top: 1px solid var(--menu-borde); }
 .identidad .texto-menu { min-width: 0; }
 .identidad strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.identidad small { display: block; color: #a9bad3; }
+.identidad small { display: block; color: var(--menu-texto-secundario); }
 .cuenta button { width: 100%; background: transparent; border: 0; text-align: start; }
 .control-escritorio, .control-movil { padding-inline: .55rem; }
 .control-escritorio { display: none; }
@@ -53,20 +54,7 @@
   .enlaces-publicos a { padding-inline: .5rem; }
   .usuario-superior { font-size: .75rem; }
 }
-.controles-superiores {
-  display: flex;
-  align-items: center;
-  gap: var(--paso-2);
-  margin-inline-start: auto;
-  min-width: 0;
-}
-.control-contraste { padding-inline: .55rem; }
-.control-contraste[aria-pressed='true'] {
-  background: var(--fondo-exito);
-  color: var(--exito);
-  border-color: var(--exito);
-}
-.lateral :focus-visible { outline-color: #a7f3d0; }
+.lateral :focus-visible { outline-color: var(--menu-acento); }
 
 @media (max-width: 32rem) {
   .barra-superior { flex-wrap: wrap; }

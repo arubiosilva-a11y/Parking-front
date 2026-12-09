@@ -34,5 +34,5 @@ dd { margin: 0; }
 
 td:last-child .boton { padding: .3rem .55rem; min-height: 2rem; }
 .detalle dl > div { background: var(--fondo); padding: .65rem; border-radius: 8px; }
-.detalle .importe-final { background: var(--fondo-exito); color: var(--exito); }
+.detalle .importe-final { background: var(--fondo-primario); color: var(--primario-hover); }
 .importe-final dd { font-size: 1.15rem; font-weight: 750; }

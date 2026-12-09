@@ -10,12 +10,10 @@
 :root {
   color-scheme: light;
   @include tema.base;
-  background: var(--superficie);
+  background: var(--fondo);
   color: var(--texto);
   font: 400 .875rem / 1.55 Inter, system-ui, sans-serif;
 }
-
-html:has(app-navbar.tema-contraste) { @include tema.contraste; }
 
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -83,7 +81,7 @@ button, .boton {
   padding: .55rem 1rem;
   border: 1px solid var(--primario);
   border-radius: var(--radio);
-  background: var(--primario-hover);
+  background: var(--primario);
   color: white;
   transition: background-color var(--transicion), border-color var(--transicion);
   font-weight: 600;
@@ -94,7 +92,7 @@ button, .boton {
 
 button:hover:not(:disabled), .boton:hover {
   border-color: var(--primario-hover);
-  background: var(--exito);
+  background: var(--primario-hover);
 }
 
 button:disabled { opacity: .55; cursor: default; }
@@ -148,7 +146,7 @@ tbody tr:last-child > * { border-block-end: 0; }
 .acceso .acciones .boton { text-align: start; }
 
 a { color: var(--primario-hover); text-underline-offset: .18em; }
-::selection { background: var(--fondo-exito); color: var(--texto); }
+::selection { background: var(--fondo-primario); color: var(--texto); }
 input { caret-color: var(--primario-hover); }
 .panel + .panel { margin-block-start: 1rem; }
 h1 + .descripcion { margin-top: -.85rem; margin-bottom: 1.4rem; color: var(--texto-secundario); }
@@ -183,20 +181,14 @@ tbody tr:hover { background: var(--fondo); }
   font-variant-numeric: tabular-nums;
 }
 .senal-marca {
-  display: inline-grid;
-  place-items: center;
+  display: block;
   flex: 0 0 2.1rem;
   width: 2.1rem;
   height: 2.1rem;
-  border-radius: 9px;
-  background: var(--primario-hover);
-  color: white;
-  font-size: 1.2rem;
-  font-weight: 750;
 }
 .icono { width: 1.125rem; height: 1.125rem; flex: 0 0 auto; vertical-align: middle; }
 .pista { color: var(--texto-secundario); }
-progress { accent-color: var(--primario-hover); width: 100%; }
+progress { accent-color: var(--primario); width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; }
 }

@@ -5,6 +5,6 @@ form + p { margin-top: 1rem; }
 .aviso-cine { color: var(--texto-secundario); }
 .catalogo-promociones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .65rem; list-style: none; padding: 0; }
 .catalogo-promociones li { display: grid; justify-items: start; gap: .3rem; padding: .65rem; border: 1px solid var(--borde); border-radius: 8px; }
-.catalogo-promociones [data-tipo='MANUAL'] { background: var(--fondo-exito); color: var(--exito); }
+.catalogo-promociones [data-tipo='MANUAL'] { background: var(--superficie-elevada); color: var(--texto); }
 .catalogo-promociones [data-tipo='GIMNASIO'] { background: #eff6ff; color: #1e40af; }
 .catalogo-promociones [data-tipo='CINE'] { background: var(--fondo-aviso); color: #92400e; }

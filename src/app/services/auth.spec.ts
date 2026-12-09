@@ -57,6 +57,11 @@ describe('Auth', () => {
 
     await harness.navigateByUrl('/informes');
     expect(router.url).toBe('/');
+    http.expectOne('/api/v1/plazas/disponibilidad').flush([]);
+    const tarifaPublica = http.expectOne('/api/v1/tarifas/vigente');
+    expect(tarifaPublica.request.headers.has('Authorization')).toBe(false);
+    tarifaPublica.flush(null, { status: 204, statusText: 'No Content' });
+
     await harness.navigateByUrl('/entrada');
     http.expectOne('/api/v1/plazas/disponibilidad').flush([]);
 

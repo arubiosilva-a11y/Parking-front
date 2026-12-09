@@ -33,7 +33,7 @@
   place-items: center;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--borde-control);
   border-radius: .4rem;
   background: var(--fondo);
   color: var(--texto);
@@ -48,8 +48,8 @@
 
 .pagination .page-item .pagina-actual {
   border-color: var(--primario);
-  background: var(--fondo-exito);
-  color: var(--exito);
+  background: var(--fondo-primario);
+  color: var(--primario-hover);
   cursor: default;
 }
 

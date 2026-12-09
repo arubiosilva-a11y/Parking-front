@@ -4,7 +4,7 @@ h2 { margin: 0; }
 form { margin-block: 1rem; }
 .cabecera { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; }
 th, td { white-space: nowrap; }
-.total { display: block; color: var(--exito); font-size: 1.65rem; }
+.total { display: block; color: var(--primario-hover); font-size: 1.65rem; }
 .valor-grafico { display: grid; align-items: center; gap: .5rem; grid-template-columns: minmax(2.5rem, 1fr) max-content; }
 .barra { display: block; border-radius: 8px; overflow: hidden; background: var(--superficie-elevada); }
 .barra > span { display: block; min-height: .4rem; max-width: 100%; background: var(--primario); }

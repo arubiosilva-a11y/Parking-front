@@ -19,7 +19,7 @@
 .controles-vista, .selector-vista, .leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .controles-vista { justify-content: space-between; gap: .8rem; margin-top: 1rem; }
 .leyenda { list-style: none; margin: 0; padding: 0; }
-.selector-vista button[aria-pressed='true'] { background: var(--fondo-exito); border-color: var(--primario-hover); color: var(--exito); }
+.selector-vista button[aria-pressed='true'] { background: var(--fondo-primario); border-color: var(--primario); color: var(--primario-hover); }
 .filtros label { flex: 0 1 11rem; }
 .filtros button[aria-disabled='true'] { opacity: .55; cursor: default; }
 .cabecera-planta { margin-top: 1.15rem; }

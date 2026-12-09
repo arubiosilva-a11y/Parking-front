@@ -1,10 +1,3 @@
-<ng-template #controlContraste>
-  <button type="button" class="boton secundaria control-contraste" aria-label="Alto contraste"
-          title="Alto contraste" [attr.aria-pressed]="altoContraste()" (click)="alternarContraste()">
-    <app-icono nombre="contraste" />
-  </button>
-</ng-template>
-
 @if (sesion(); as activa) {
   <div class="zona-privada" [class.contraida]="contraida()" (keydown.escape)="cerrarMenu(controlMovil)">
     <header class="barra-superior">
@@ -15,15 +8,13 @@
               [attr.aria-expanded]="menuAbierto()" [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú'"
               (click)="menuAbierto.update(invertir)"><app-icono nombre="menu" /></button>
       <span class="seccion">{{ seccion() }}</span>
-      <div class="controles-superiores">
-        <ng-container [ngTemplateOutlet]="controlContraste" />
-        <span class="usuario-superior"><span class="avatar" aria-hidden="true">{{ inicial() }}</span>{{ activa.nombre }}</span>
-      </div>
+      <span class="usuario-superior"><span class="avatar" aria-hidden="true">{{ inicial() }}</span>{{ activa.nombre }}</span>
     </header>
 
     <nav id="menu-privado" class="lateral" [class.abierto]="menuAbierto()" aria-label="Navegación principal">
       <a class="marca" routerLink="/" title="ParkControl" aria-label="ParkControl, inicio">
-        <span class="senal-marca" aria-hidden="true">P</span><span class="texto-menu">ParkControl</span>
+        <img class="senal-marca" src="logo-parkcontrol.svg" alt="">
+        <span class="texto-menu">ParkControl</span>
       </a>
       <div class="grupos">
         <div class="grupo">
@@ -79,7 +70,10 @@
 } @else {
   <header class="barra-publica">
     <nav class="container publica" aria-label="Navegación principal">
-      <a class="marca" routerLink="/"><span class="senal-marca" aria-hidden="true">P</span> ParkControl</a>
+      <a class="marca" routerLink="/">
+        <img class="senal-marca" src="logo-parkcontrol.svg" alt="">
+        <span>ParkControl</span>
+      </a>
       <div class="enlaces-publicos">
         @for (enlace of publicos; track enlace.ruta) {
           <a [routerLink]="enlace.ruta" routerLinkActive="activa" ariaCurrentWhenActive="page"
@@ -89,10 +83,7 @@
           </a>
         }
       </div>
-      <div class="controles-superiores">
-        <ng-container [ngTemplateOutlet]="controlContraste" />
-        <a class="boton secundaria" routerLink="/login" routerLinkActive="activa" ariaCurrentWhenActive="page">Iniciar sesión</a>
-      </div>
+      <a class="boton secundaria" routerLink="/login" routerLinkActive="activa" ariaCurrentWhenActive="page">Iniciar sesión</a>
     </nav>
   </header>
 }
