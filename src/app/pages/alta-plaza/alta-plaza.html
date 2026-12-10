@@ -1,23 +1,41 @@
 <h1>Nueva plaza</h1>
 <section class="panel">
-  <form #formulario="ngForm" (ngSubmit)="guardar(formulario)">
-    <fieldset [disabled]="guardando()">
-      <label>
-        Número de plaza
-        <input type="number" name="numero" min="1" step="1" [(ngModel)]="numero" required>
-      </label>
+  <form (ngSubmit)="guardar()">
+    <fieldset [disabled]="guardando() || cargando() || !!errorCarga()">
       <label>
         Planta
-        <input type="number" name="planta" step="1" [(ngModel)]="planta" required>
+        <select name="planta" [ngModel]="planta()" (ngModelChange)="planta.set($event)" required>
+          <option [ngValue]="null" disabled>Selecciona una planta</option>
+          @for (opcion of plantas; track opcion) {
+            <option [ngValue]="opcion">Planta {{ opcion }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Número de plaza
+        <input type="text" name="numero" [value]="numero() ?? ''" placeholder="Automático" readonly>
       </label>
       <label>
         Tipo de plaza
-        <input name="tipo" autocomplete="off" [(ngModel)]="tipo" required>
+        <select name="tipo" [(ngModel)]="tipo" required>
+          <option value="" disabled>Selecciona un tipo</option>
+          @for (opcion of tipos; track opcion.valor) {
+            <option [value]="opcion.valor">{{ opcion.etiqueta }}</option>
+          }
+        </select>
       </label>
-      <button type="submit">{{ guardando() ? 'Guardando…' : 'Crear plaza' }}</button>
+      <button type="submit" [disabled]="numero() === null || !tipo">
+        {{ guardando() ? 'Guardando…' : 'Crear plaza' }}
+      </button>
       <a class="boton secundaria" routerLink="/plazas">Ver mapa</a>
     </fieldset>
   </form>
+  @if (cargando()) {
+    <p role="status">Consultando las plazas…</p>
+  } @else if (errorCarga()) {
+    <p class="error" role="alert">{{ errorCarga() }}</p>
+    <button class="boton secundaria" type="button" (click)="cargar()">Reintentar</button>
+  }
   @if (error()) {
     <p class="error" role="alert">{{ error() }}</p>
   }

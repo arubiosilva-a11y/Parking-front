@@ -34,7 +34,7 @@
       </form>
       @if (seleccionada(); as tarifa) {
         <p class="pista detalle-tarifa">
-          {{ tarifa.minCortesia }} min de cortesía
+          {{ tarifa.minCortesia }} min de cortesía · Máximo de {{ tarifa.horasMaximas }} h facturables cada 24 h
           @if (tarifa.fechaAplicacion) {
             · Fecha programada: {{ tarifa.fechaAplicacion | date:'dd/MM/yyyy HH:mm' }}
           }
@@ -64,6 +64,10 @@
       <label>
         Minutos de cortesía
         <input type="number" name="minCortesia" min="0" step="1" [(ngModel)]="minCortesia" required>
+      </label>
+      <label>
+        Máximo de horas facturables cada 24 horas
+        <input type="number" name="horasMaximas" min="1" step="1" [(ngModel)]="horasMaximas" required>
       </label>
       <label>
         Fecha y hora de aplicación
