@@ -15,7 +15,6 @@ const tarifa = {
   idTarifa: 1,
   precioMin: 0.075,
   minCortesia: 10,
-  horasMaximas: 8,
   fechaAplicacion: '2026-01-01T00:00:00',
 };
 

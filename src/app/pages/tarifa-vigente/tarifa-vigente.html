@@ -9,7 +9,6 @@
     <dl class="datos">
       <div class="precio"><dt>Precio por minuto</dt><dd>{{ vigente.precioMin | currency:'EUR':'symbol':'1.2-4' }}</dd></div>
       <div><dt>Minutos de cortesía</dt><dd>{{ vigente.minCortesia }} min</dd></div>
-      <div><dt>Máximo facturable cada 24 horas</dt><dd>{{ vigente.horasMaximas }} h</dd></div>
       @if (vigente.fechaAplicacion) {
         <div><dt>En vigor desde</dt><dd>{{ vigente.fechaAplicacion | date:'dd/MM/yyyy HH:mm' }}</dd></div>
       }

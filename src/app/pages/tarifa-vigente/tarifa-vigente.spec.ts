@@ -20,7 +20,6 @@ describe('TarifaVigente', () => {
       idTarifa: 1,
       precioMin: 0.05,
       minCortesia: 10,
-      horasMaximas: 8,
       fechaAplicacion: '2026-01-01T00:00:00',
     });
     await fixture.whenStable();

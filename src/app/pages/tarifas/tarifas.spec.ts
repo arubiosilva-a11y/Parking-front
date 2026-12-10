@@ -30,7 +30,7 @@ describe('Tarifas', () => {
   it('crea la tarifa con el precio decimal y la fecha y hora locales', async () => {
     await responderCatalogo([], null);
     const pagina: HTMLElement = fixture.nativeElement;
-    const datos = { precioMin: 0.075, minCortesia: 0, horasMaximas: 8, fechaAplicacion: '2026-11-28T08:00' };
+    const datos = { precioMin: 0.075, minCortesia: 0, fechaAplicacion: '2026-11-28T08:00' };
     for (const [nombre, valor] of Object.entries(datos)) {
       const input = pagina.querySelector<HTMLInputElement>(`input[name="${nombre}"]`)!;
       input.value = String(valor);
@@ -49,7 +49,7 @@ describe('Tarifas', () => {
   });
 
   it('permite elegir una tarifa existente y vuelve a consultar cuál está vigente', async () => {
-    const datos = { precioMin: 0.075, minCortesia: 5, horasMaximas: 8, fechaAplicacion: '2026-11-28T08:00' };
+    const datos = { precioMin: 0.075, minCortesia: 5, fechaAplicacion: '2026-11-28T08:00' };
     const tarifas = [{ ...datos, idTarifa: 4 }, { ...datos, precioMin: 0.05, idTarifa: 7 }];
     const pagina: HTMLElement = fixture.nativeElement;
     await responderCatalogo(tarifas, 4);
