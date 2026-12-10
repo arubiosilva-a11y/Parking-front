@@ -46,7 +46,7 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/tickets/tickets').then((m) => m.Tickets),
   },
   {
-    path: 'tarifas', title: 'Nueva tarifa · ParkControl', ...acceso('ADMIN'),
+    path: 'tarifas', title: 'Tarifas · ParkControl', ...acceso('ADMIN'),
     loadComponent: () => import('./pages/tarifas/tarifas').then((m) => m.Tarifas),
   },
   {

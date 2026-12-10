@@ -1,8 +1,62 @@
-<h1>Nueva tarifa</h1>
-<p class="descripcion">Configura el precio, la cortesía y la fecha de aplicación.</p>
-<section class="panel">
+<h1>Tarifas</h1>
+<section class="panel" aria-labelledby="tarifa-vigente">
+  <h2 id="tarifa-vigente">Tarifa vigente</h2>
+  @if (cargandoCatalogo()) {
+    <p role="status">Consultando las tarifas…</p>
+  } @else if (errorCatalogo()) {
+    <p class="error" role="alert">{{ errorCatalogo() }}</p>
+    <button class="boton secundaria" type="button" (click)="cargarCatalogo()">Reintentar</button>
+  } @else if (catalogo(); as datos) {
+    @if (vigente(); as actual) {
+      <p>Tarifa nº {{ actual.idTarifa }} · <strong>{{ actual.precioMin | currency:'EUR':'symbol':'1.2-4' }} por minuto</strong></p>
+    } @else {
+      <p>No hay una tarifa vigente.</p>
+    }
+    @if (datos.tarifas.length) {
+      <form (ngSubmit)="activar()">
+        <fieldset class="selector-tarifa" [disabled]="activando() || guardando()">
+          <label>
+            Elegir tarifa
+            <select name="tarifa" [ngModel]="idSeleccionado()" (ngModelChange)="idSeleccionado.set($event)">
+              <option [ngValue]="null" disabled>Selecciona una tarifa</option>
+              @for (tarifa of datos.tarifas; track tarifa.idTarifa) {
+                <option [ngValue]="tarifa.idTarifa">
+                  Nº {{ tarifa.idTarifa }} · {{ tarifa.precioMin | currency:'EUR':'symbol':'1.2-4' }}/min
+                  {{ tarifa.idTarifa === datos.idTarifaVigente ? ' · Vigente' : '' }}
+                </option>
+              }
+            </select>
+          </label>
+          <button type="submit" [disabled]="!seleccionada() || idSeleccionado() === datos.idTarifaVigente">
+            {{ activando() ? 'Activando…' : 'Activar tarifa' }}
+          </button>
+        </fieldset>
+      </form>
+      @if (seleccionada(); as tarifa) {
+        <p class="pista detalle-tarifa">
+          {{ tarifa.minCortesia }} min de cortesía · Máximo de {{ tarifa.horasMaximas }} h facturables cada 24 h
+          @if (tarifa.fechaAplicacion) {
+            · Fecha programada: {{ tarifa.fechaAplicacion | date:'dd/MM/yyyy HH:mm' }}
+          }
+        </p>
+      }
+      <p class="pista">Se aplicará a las nuevas entradas hasta que entre en vigor otra tarifa.</p>
+    } @else {
+      <p>Crea una tarifa para poder activarla.</p>
+    }
+  }
+  @if (errorActivacion()) {
+    <p class="error" role="alert">{{ errorActivacion() }}</p>
+  }
+  @if (confirmacion()) {
+    <p class="exito" role="status">{{ confirmacion() }}</p>
+  }
+</section>
+
+<section class="panel" aria-labelledby="nueva-tarifa">
+  <h2 id="nueva-tarifa">Nueva tarifa</h2>
   <form #formulario="ngForm" (ngSubmit)="guardar(formulario)">
-    <fieldset [disabled]="guardando()">
+    <fieldset [disabled]="guardando() || activando() || cargandoCatalogo()">
       <label>
         Precio por minuto (€)
         <input type="number" name="precioMin" step="any" [(ngModel)]="precioMin" required>

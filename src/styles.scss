@@ -166,10 +166,18 @@ tbody tr:hover { background: var(--fondo); }
   font-size: .75rem;
   font-weight: 650;
 }
+.etiqueta:is([data-leyenda], [data-estado='ACTIVO' i]),
+.indicador > .etiqueta,
+:is([data-estado='LIBRE'], [data-estado='OCUPADO'], [data-estado='BLOQUEADA']) .etiqueta {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  font-weight: 700;
+}
 :is([data-estado='LIBRE'], [data-leyenda='LIBRE']), [data-estado='PAGADO'] { --tono-fondo: var(--fondo-exito); --tono-texto: var(--exito); }
 :is([data-estado='OCUPADO'], [data-leyenda='OCUPADO']) { --tono-fondo: var(--fondo-error); --tono-texto: #991b1b; }
 :is([data-estado='BLOQUEADA'], [data-leyenda='BLOQUEADA']) { --tono-fondo: var(--fondo-aviso); --tono-texto: #92400e; }
-[data-estado='ACTIVO'] { --tono-fondo: #eff6ff; --tono-texto: #1e40af; }
+[data-estado='ACTIVO' i] { --tono-texto: #1e40af; }
 .matricula {
   display: inline-block;
   padding: .13rem .38rem;

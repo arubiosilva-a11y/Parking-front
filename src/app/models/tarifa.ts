@@ -9,3 +9,8 @@ export interface Tarifa {
 }
 
 export type AltaTarifa = Omit<Tarifa, 'idTarifa'>;
+
+export interface CatalogoTarifas {
+  tarifas: Tarifa[];
+  idTarifaVigente: number | null;
+}
