@@ -2,13 +2,14 @@ import { CurrencyPipe, DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
+import { Calendario } from '../../components/calendario/calendario';
 import { OcupacionPlanta, RecaudacionDia } from '../../models/informe';
 import { ServicioInformes } from '../../services/informe';
 import { formatearDuracion } from '../../utils/duracion';
 import { mensajeApi } from '../../utils/error-api';
 
 @Component({
-  imports: [CurrencyPipe, DatePipe, DecimalPipe, FormsModule],
+  imports: [CurrencyPipe, DatePipe, DecimalPipe, FormsModule, Calendario],
   selector: 'app-informes',
   styleUrl: './informes.scss',
   templateUrl: './informes.html',

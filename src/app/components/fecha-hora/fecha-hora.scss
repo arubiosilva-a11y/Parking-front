@@ -1,5 +1,7 @@
 :host { display: block; min-width: 0; flex: 1 1 10rem; }
 .separado { display: none; }
+:host(:has(dialog[open])) .conjunto { display: none; }
+:host(:has(dialog[open])) .separado { display: block; }
 .titulo { display: block; font-weight: 600; margin-block-end: .35rem; }
 
 :host(.ng-invalid.ng-touched) input:invalid { border-color: var(--error); }

@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
 import { Abonados } from './abonados';
 
 describe('Abonados', () => {
@@ -18,21 +19,41 @@ describe('Abonados', () => {
     await fixture.whenStable();
   });
 
-  afterEach(() => http.verify());
+  afterEach(() => {
+    vi.useRealTimers();
+    http.verify();
+  });
 
   it('valida el intervalo y conserva los datos si la API rechaza el alta', async () => {
+    vi.setSystemTime(new Date(2026, 10, 11));
     const pagina: HTMLElement = fixture.nativeElement;
     const cambiar = (selector: string, valor: string) => {
       const input = pagina.querySelector<HTMLInputElement>(selector)!;
       input.value = valor;
       input.dispatchEvent(new Event('input'));
     };
+    const elegirFecha = async (nombre: string, dia: string, mesSiguiente = false) => {
+      const calendario = pagina.querySelector(`app-fecha-hora[name="${nombre}"] app-calendario`)!;
+      const dialogo = calendario.querySelector('dialog')!;
+      dialogo.showModal = () => { dialogo.open = true; };
+      dialogo.close = () => { dialogo.open = false; };
+      calendario.querySelector<HTMLButtonElement>('.abrir')!.click();
+      await fixture.whenStable();
+      if (mesSiguiente) {
+        dialogo.querySelector<HTMLButtonElement>('[aria-label="Mes siguiente"]')!.click();
+        await fixture.whenStable();
+      }
+      const botonDia = [...dialogo.querySelectorAll<HTMLButtonElement>('.dias button')]
+        .find((boton) => boton.textContent.trim() === dia)!;
+      botonDia.click();
+      await fixture.whenStable();
+    };
     cambiar('input[name="nombre"]', '  Ana López  ');
     cambiar('input[name="email"]', 'ana@example.com');
     cambiar('input[name="matricula"]', '1234 bcd');
-    cambiar('app-fecha-hora[name="fechaIni"] input[type="date"]', '2026-11-28');
+    await elegirFecha('fechaIni', '28');
     cambiar('app-fecha-hora[name="fechaIni"] input[type="time"]', '08:00');
-    cambiar('app-fecha-hora[name="fechaFin"] input[type="date"]', '2026-11-27');
+    await elegirFecha('fechaFin', '27');
     cambiar('app-fecha-hora[name="fechaFin"] input[type="time"]', '08:00');
     const boton = pagina.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     boton.click();
@@ -40,7 +61,7 @@ describe('Abonados', () => {
     http.expectNone('/api/v1/abonados');
     expect(pagina.querySelector('[role="alert"]')?.textContent).toContain('posterior o igual');
 
-    cambiar('app-fecha-hora[name="fechaFin"] input[type="date"]', '2026-12-28');
+    await elegirFecha('fechaFin', '28', true);
     boton.click();
     const peticion = http.expectOne('/api/v1/abonados');
     expect(peticion.request.method).toBe('POST');

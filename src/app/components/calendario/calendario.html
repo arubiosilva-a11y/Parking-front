@@ -1,0 +1,57 @@
+@if (!soloCalendario()) {
+  <label class="fecha-nativa">
+    {{ etiqueta() }}
+    <input #nativa type="date" [name]="name()" [value]="valor()" [disabled]="deshabilitado()"
+           [required]="requerido()" (input)="cambiar(nativa.value)" (blur)="tocar()">
+  </label>
+}
+
+<div class="fecha-calendario" [class.solo-calendario]="soloCalendario()">
+  <span class="etiqueta-fecha" [id]="name() + '-etiqueta'">{{ etiqueta() }}</span>
+  <button #abrirCalendario type="button" class="abrir"
+          [attr.aria-labelledby]="name() + '-etiqueta ' + name() + '-valor'"
+          aria-haspopup="dialog" [disabled]="deshabilitado()" (click)="abrir(dialogo)" (blur)="!dialogo.open && tocar()">
+    <span [id]="name() + '-valor'" [class.sin-fecha]="!valor()">{{ fechaVisible() }}</span>
+    <app-icono nombre="calendario" />
+  </button>
+
+  <dialog #dialogo [attr.aria-labelledby]="name() + '-calendario'" (close)="alCerrar(abrirCalendario)">
+    <header class="cabecera">
+      <h2 [id]="name() + '-calendario'">{{ tituloCalendario() || etiqueta() }}</h2>
+      <button type="button" class="boton secundaria icono-boton" aria-label="Cerrar calendario"
+              (click)="dialogo.close()"><app-icono nombre="cerrar" /></button>
+    </header>
+    <div class="contenido">
+      <div class="navegacion">
+        <button type="button" class="boton secundaria icono-boton" aria-label="Año anterior"
+                (click)="moverMes(-12)"><app-icono nombre="anioAnterior" /></button>
+        <button type="button" class="boton secundaria icono-boton" aria-label="Mes anterior"
+                (click)="moverMes(-1)"><app-icono nombre="anterior" /></button>
+        <span class="mes" aria-live="polite">{{ mesVisible() }}</span>
+        <button type="button" class="boton secundaria icono-boton" aria-label="Mes siguiente"
+                (click)="moverMes(1)"><app-icono nombre="siguiente" /></button>
+        <button type="button" class="boton secundaria icono-boton" aria-label="Año siguiente"
+                (click)="moverMes(12)"><app-icono nombre="anioSiguiente" /></button>
+      </div>
+      <div class="semana" aria-hidden="true">
+        @for (dia of diasSemana; track dia) { <span>{{ dia }}</span> }
+      </div>
+      <div class="dias" role="group" aria-label="Días del mes" (keydown)="navegar($event, dialogo)">
+        @for (dia of dias(); track $index) {
+          @if (dia) {
+            <button type="button" [attr.tabindex]="dia.iso === diaEnFoco() ? 0 : -1"
+                    [attr.aria-label]="dia.etiqueta" [attr.aria-pressed]="dia.iso === valor()"
+                    [attr.aria-current]="dia.iso === hoyIso() ? 'date' : null"
+                    (click)="cambiar(dia.iso, dialogo)">{{ dia.numero }}</button>
+          } @else {
+            <span aria-hidden="true"></span>
+          }
+        }
+      </div>
+      <div class="acciones">
+        <button type="button" class="boton secundaria" (click)="cambiar('', dialogo)">Borrar fecha</button>
+        <button type="button" class="boton secundaria" (click)="cambiar(hoyIso(), dialogo)">Hoy</button>
+      </div>
+    </div>
+  </dialog>
+</div>

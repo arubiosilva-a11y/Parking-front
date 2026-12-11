@@ -7,11 +7,9 @@
 <div class="separado" role="group" [attr.aria-labelledby]="name() + '-titulo'">
   <span class="titulo" [id]="name() + '-titulo'">{{ etiqueta() }}</span>
   <div class="controles">
-    <label>
-      Fecha
-      <input #entradaFecha type="date" [value]="fecha()" [disabled]="deshabilitado()"
-             (input)="cambiarFecha(entradaFecha.value)" (blur)="tocar()" required>
-    </label>
+    <app-calendario [name]="name() + '-fecha'" etiqueta="Fecha" [tituloCalendario]="etiqueta()" soloCalendario
+                    [ngModel]="fecha()" (ngModelChange)="cambiarFecha($event)"
+                    [ngModelOptions]="{ standalone: true }" [disabled]="deshabilitado()" required />
     <label>
       Hora
       <input #entradaHora type="time" [value]="hora()" [disabled]="deshabilitado()"

@@ -6,8 +6,8 @@
   <h2 id="titulo-recaudacion">Recaudación diaria</h2>
   <form (ngSubmit)="cargarRecaudacion()">
     <fieldset [disabled]="cargandoRecaudacion()">
-      <label>Desde <input type="date" name="desde" [(ngModel)]="desde" required></label>
-      <label>Hasta <input type="date" name="hasta" [(ngModel)]="hasta" required></label>
+      <app-calendario name="desde" etiqueta="Desde" [(ngModel)]="desde" required />
+      <app-calendario name="hasta" etiqueta="Hasta" [(ngModel)]="hasta" required />
       <button type="submit">Consultar recaudación</button>
     </fieldset>
   </form>

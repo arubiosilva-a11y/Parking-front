@@ -19,8 +19,8 @@
           <option value="PAGADO">Pagado</option>
         </select>
       </label>
-      <label>Desde <input type="date" name="desde" [(ngModel)]="desde"></label>
-      <label>Hasta <input type="date" name="hasta" [(ngModel)]="hasta"></label>
+      <app-calendario name="desde" etiqueta="Desde" [(ngModel)]="desde" />
+      <app-calendario name="hasta" etiqueta="Hasta" [(ngModel)]="hasta" />
       <button type="submit">Aplicar filtros</button>
     </fieldset>
   </form>
