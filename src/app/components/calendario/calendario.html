@@ -1,12 +1,4 @@
-@if (!soloCalendario()) {
-  <label class="fecha-nativa">
-    {{ etiqueta() }}
-    <input #nativa type="date" [name]="name()" [value]="valor()" [disabled]="deshabilitado()"
-           [required]="requerido()" (input)="cambiar(nativa.value)" (blur)="tocar()">
-  </label>
-}
-
-<div class="fecha-calendario" [class.solo-calendario]="soloCalendario()">
+<div>
   <span class="etiqueta-campo" [id]="name() + '-etiqueta'">{{ etiqueta() }}</span>
   <button #abrirCalendario type="button" class="abrir"
           [attr.aria-labelledby]="name() + '-etiqueta ' + name() + '-valor'"

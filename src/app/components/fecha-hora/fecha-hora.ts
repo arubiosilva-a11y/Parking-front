@@ -17,7 +17,7 @@ export class FechaHora implements ControlValueAccessor {
   protected readonly fecha = signal('');
   protected readonly hora = signal('');
   protected readonly deshabilitado = signal(false);
-  protected readonly valor = computed(() => {
+  private readonly valor = computed(() => {
     const fecha = this.fecha();
     const hora = this.hora();
     return fecha && hora ? `${fecha}T${hora}` : '';
@@ -42,11 +42,6 @@ export class FechaHora implements ControlValueAccessor {
 
   setDisabledState(deshabilitado: boolean): void {
     this.deshabilitado.set(deshabilitado);
-  }
-
-  protected cambiarFechaHora(valor: string): void {
-    this.writeValue(valor);
-    this.cambio(valor);
   }
 
   protected cambiarFecha(fecha: string): void {

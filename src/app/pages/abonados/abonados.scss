@@ -6,3 +6,10 @@ h2 { margin-top: 0; }
 .abono-creado dl { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin-bottom: 0; }
 .abono-creado dt { color: var(--exito); }
 .abono-creado dd { margin: 0; font-weight: 650; }
+
+@media (min-width: 48rem) {
+  .alta-abonado fieldset { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .alta-abonado fieldset > label { grid-column: span 2; }
+  .alta-abonado app-fecha-hora { grid-column: span 3; }
+  .alta-abonado fieldset > button { grid-column: 1 / -1; }
+}

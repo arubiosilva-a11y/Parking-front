@@ -4,10 +4,7 @@
 @include selector.dialogo;
 
 :host { display: block; min-inline-size: 0; flex: 1 1 10rem; }
-.fecha-calendario { display: none; }
-.fecha-calendario:is(.solo-calendario, :has(dialog[open])) { display: block; }
-:host(:has(dialog[open])) .fecha-nativa { display: none; }
-:host(.ng-invalid.ng-touched) .abrir, :host(.ng-invalid.ng-touched) input { border-color: var(--error); }
+:host(.ng-invalid.ng-touched) .abrir { border-color: var(--error); }
 
 .contenido {
   min-block-size: 0;
@@ -44,8 +41,3 @@
 .dias button[aria-pressed='true'] { background: var(--primario); color: white; }
 .dias button:focus-visible { outline-offset: -2px; }
 .acciones { justify-content: space-between; gap: var(--paso-2); margin-block-start: var(--paso-3); }
-
-@media (max-width: 47rem), (max-width: 63rem) and (max-height: 30rem) and (pointer: coarse) {
-  .fecha-nativa { display: none; }
-  .fecha-calendario { display: block; }
-}

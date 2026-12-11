@@ -23,7 +23,11 @@
 @mixin dialogo($ancho: 26rem) {
   dialog {
     box-sizing: border-box;
-    inline-size: min($ancho, calc(100% - 1.5rem));
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    inline-size: min($ancho, calc(100dvw - 1.5rem));
+    block-size: fit-content;
     max-block-size: calc(100dvh - 1.5rem);
     padding: 0;
     overflow: hidden;

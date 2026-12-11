@@ -1,13 +1,7 @@
-<label class="conjunto">
-  {{ etiqueta() }}
-  <input #conjunto type="datetime-local" [name]="name()" [value]="valor()" [disabled]="deshabilitado()"
-         (input)="cambiarFechaHora(conjunto.value)" (blur)="tocar()" required>
-</label>
-
-<div class="separado" role="group" [attr.aria-labelledby]="name() + '-titulo'">
+<div role="group" [attr.aria-labelledby]="name() + '-titulo'">
   <span class="titulo" [id]="name() + '-titulo'">{{ etiqueta() }}</span>
   <div class="controles">
-    <app-calendario [name]="name() + '-fecha'" etiqueta="Fecha" [tituloCalendario]="etiqueta()" soloCalendario
+    <app-calendario [name]="name() + '-fecha'" etiqueta="Fecha" [tituloCalendario]="etiqueta()"
                     [ngModel]="fecha()" (ngModelChange)="cambiarFecha($event)"
                     [ngModelOptions]="{ standalone: true }" [disabled]="deshabilitado()" required />
     <app-selector-hora [name]="name() + '-hora'" [valor]="hora()" [deshabilitado]="deshabilitado()"

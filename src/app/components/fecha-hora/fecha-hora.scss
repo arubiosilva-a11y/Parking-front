@@ -1,7 +1,4 @@
-:host { display: block; min-width: 0; flex: 1 1 10rem; }
-.separado { display: none; }
-:host(:has(dialog[open])) .conjunto { display: none; }
-:host(:has(dialog[open])) .separado { display: block; }
+:host { display: block; min-width: 0; flex: 1 1 19.25rem; }
 .titulo { display: block; font-weight: 600; margin-block-end: .35rem; }
 .controles {
   display: grid;
@@ -9,10 +6,4 @@
   gap: var(--paso-3);
 }
 
-:host(.ng-invalid.ng-touched) input:invalid { border-color: var(--error); }
 :host(.ng-invalid.ng-touched) app-selector-hora { --borde-hora-vacia: var(--error); }
-
-@media (max-width: 47rem), (max-width: 63rem) and (max-height: 30rem) and (pointer: coarse) {
-  .conjunto { display: none; }
-  .separado { display: block; }
-}

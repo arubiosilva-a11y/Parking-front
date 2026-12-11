@@ -1,6 +1,8 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
+import { elegirFecha } from '../../components/fecha-hora/fecha-hora.testing';
 import { Informes } from './informes';
 
 describe('Informes', () => {
@@ -22,16 +24,16 @@ describe('Informes', () => {
     await fixture.whenStable();
   });
 
-  afterEach(() => http.verify());
+  afterEach(() => {
+    vi.useRealTimers();
+    http.verify();
+  });
 
   it('consulta la recaudación por fechas y mantiene visible la ocupación de cada planta', async () => {
+    vi.setSystemTime(new Date(2026, 10, 11));
     const pagina: HTMLElement = fixture.nativeElement;
-    const fechas = { desde: '2026-11-26', hasta: '2026-11-27' };
-    for (const [nombre, valor] of Object.entries(fechas)) {
-      const input = pagina.querySelector<HTMLInputElement>(`input[name="${nombre}"]`)!;
-      input.value = valor;
-      input.dispatchEvent(new Event('input'));
-    }
+    await elegirFecha(fixture, 'app-calendario[name="desde"]', '26');
+    await elegirFecha(fixture, 'app-calendario[name="hasta"]', '27');
     pagina.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
     http.expectOne('/api/v1/informes/recaudacion?desde=2026-11-26&hasta=2026-11-27').flush([
       { fecha: '2026-11-26', total: 8 },

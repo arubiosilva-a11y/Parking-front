@@ -1,6 +1,8 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
+import { elegirFecha, elegirHora } from '../../components/fecha-hora/fecha-hora.testing';
 import { Tarifa } from '../../models/tarifa';
 import { Tarifas } from './tarifas';
 
@@ -25,17 +27,24 @@ describe('Tarifas', () => {
     await fixture.whenStable();
   }
 
-  afterEach(() => http.verify());
+  afterEach(() => {
+    vi.useRealTimers();
+    http.verify();
+  });
 
   it('crea la tarifa con el precio decimal y la fecha y hora locales', async () => {
+    vi.setSystemTime(new Date(2026, 10, 11));
     await responderCatalogo([], null);
     const pagina: HTMLElement = fixture.nativeElement;
-    const datos = { precioMin: 0.075, minCortesia: 0, horasMaximas: 8, fechaAplicacion: '2026-11-28T08:00' };
-    for (const [nombre, valor] of Object.entries(datos)) {
+    const importes = { precioMin: 0.075, minCortesia: 0, horasMaximas: 8 };
+    for (const [nombre, valor] of Object.entries(importes)) {
       const input = pagina.querySelector<HTMLInputElement>(`input[name="${nombre}"]`)!;
       input.value = String(valor);
       input.dispatchEvent(new Event('input'));
     }
+    await elegirFecha(fixture, 'app-fecha-hora app-calendario', '28');
+    await elegirHora(fixture, 'app-fecha-hora app-selector-hora', 8, 0);
+    const datos = { ...importes, fechaAplicacion: '2026-11-28T08:00' };
     const formulario = pagina.querySelector('#nueva-tarifa + form')!;
     formulario.dispatchEvent(new Event('submit', { cancelable: true }));
     formulario.dispatchEvent(new Event('submit', { cancelable: true }));

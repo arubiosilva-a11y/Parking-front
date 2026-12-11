@@ -1,4 +1,4 @@
-import { afterNextRender, booleanAttribute, Component, computed, inject, Injector, input, signal } from '@angular/core';
+import { afterNextRender, Component, computed, inject, Injector, input, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Icono } from '../icono/icono';
 
@@ -34,8 +34,6 @@ export class Calendario implements ControlValueAccessor {
   readonly name = input.required<string>();
   readonly etiqueta = input.required<string>();
   readonly tituloCalendario = input('');
-  readonly requerido = input(false, { alias: 'required', transform: booleanAttribute });
-  readonly soloCalendario = input(false, { transform: booleanAttribute });
   readonly deshabilitado = signal(false);
 
   private readonly injector = inject(Injector);
@@ -82,10 +80,10 @@ export class Calendario implements ControlValueAccessor {
     this.deshabilitado.set(deshabilitado);
   }
 
-  protected cambiar(valor: string, dialogo?: HTMLDialogElement): void {
+  protected cambiar(valor: string, dialogo: HTMLDialogElement): void {
     this.valor.set(valor);
     this.cambio(valor);
-    dialogo?.close();
+    dialogo.close();
   }
 
   protected abrir(dialogo: HTMLDialogElement): void {
