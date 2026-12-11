@@ -1,0 +1,17 @@
+:host { display: block; min-width: 0; flex: 1 1 10rem; }
+.separado { display: none; }
+.titulo { display: block; font-weight: 600; margin-block-end: .35rem; }
+
+:host(.ng-invalid.ng-touched) input:invalid { border-color: var(--error); }
+
+@media (max-width: 47rem), (max-width: 63rem) and (max-height: 30rem) and (pointer: coarse) {
+  .conjunto { display: none; }
+  .separado { display: block; }
+  .controles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.25rem), 1fr));
+    gap: var(--paso-3);
+  }
+  .controles label { color: var(--texto-secundario); }
+  .controles input { padding-inline: var(--paso-2); }
+}

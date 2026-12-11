@@ -16,14 +16,8 @@
         <input name="matricula" placeholder="1234BCD" autocapitalize="characters"
                autocomplete="off" [(ngModel)]="matricula" required>
       </label>
-      <label>
-        Inicio del abono
-        <input type="datetime-local" name="fechaIni" [(ngModel)]="fechaIni" required>
-      </label>
-      <label>
-        Fin del abono
-        <input type="datetime-local" name="fechaFin" [(ngModel)]="fechaFin" required>
-      </label>
+      <app-fecha-hora name="fechaIni" etiqueta="Inicio del abono" [(ngModel)]="fechaIni" required />
+      <app-fecha-hora name="fechaFin" etiqueta="Fin del abono" [(ngModel)]="fechaFin" required />
       <button type="submit">{{ guardando() ? 'Guardando…' : 'Dar de alta' }}</button>
     </fieldset>
   </form>

@@ -151,6 +151,47 @@ input { caret-color: var(--primario-hover); }
 .panel + .panel { margin-block-start: 1rem; }
 h1 + .descripcion { margin-top: -.85rem; margin-bottom: 1.4rem; color: var(--texto-secundario); }
 fieldset > label { flex: 1 1 10rem; }
+
+@media (max-width: 47rem), (max-width: 63rem) and (max-height: 30rem) and (pointer: coarse) {
+  form fieldset { display: grid; grid-template-columns: minmax(0, 1fr); }
+  form fieldset > .boton, form fieldset > button { justify-self: start; }
+
+  input, select {
+    min-height: 44px;
+    font-size: max(16px, 1rem);
+  }
+
+  // WebKit can size the native date editor from its contents.
+  :is(input[type='date'], input[type='time'])::-webkit-date-and-time-value {
+    min-inline-size: 0;
+    text-align: start;
+  }
+
+  @supports (appearance: base-select) and selector(::picker(select)) {
+    select, select::picker(select) { appearance: base-select; }
+
+    select { overflow-wrap: anywhere; }
+    select::picker(select) {
+      inline-size: anchor-size(width);
+      max-inline-size: calc(100dvw - 2rem);
+      max-block-size: min(18rem, 45dvh);
+      overflow: auto;
+      border: 1px solid var(--borde-control);
+      border-radius: var(--radio);
+      background: var(--superficie);
+      color: var(--texto);
+      box-shadow: var(--sombra);
+    }
+
+    select option {
+      min-block-size: 44px;
+      padding: .5rem .75rem;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
 form [aria-invalid='true'], form .ng-invalid.ng-touched { border-color: var(--error); }
 form + [role='status'], .filtros + [role='status'] { margin-block-start: 1rem; }
 tbody tr:hover { background: var(--fondo); }

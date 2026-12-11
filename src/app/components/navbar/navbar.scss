@@ -58,6 +58,6 @@
 
 @media (max-width: 32rem) {
   .barra-superior { flex-wrap: wrap; }
-  .usuario-superior { max-width: 10ch; }
+  .usuario-superior { max-width: 40%; text-align: end; }
   .usuario-superior .avatar { display: none; }
 }

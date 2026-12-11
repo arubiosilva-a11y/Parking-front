@@ -22,23 +22,25 @@ describe('Abonados', () => {
 
   it('valida el intervalo y conserva los datos si la API rechaza el alta', async () => {
     const pagina: HTMLElement = fixture.nativeElement;
-    const cambiar = (nombre: string, valor: string) => {
-      const input = pagina.querySelector<HTMLInputElement>(`input[name="${nombre}"]`)!;
+    const cambiar = (selector: string, valor: string) => {
+      const input = pagina.querySelector<HTMLInputElement>(selector)!;
       input.value = valor;
       input.dispatchEvent(new Event('input'));
     };
-    cambiar('nombre', '  Ana López  ');
-    cambiar('email', 'ana@example.com');
-    cambiar('matricula', '1234 bcd');
-    cambiar('fechaIni', '2026-11-28T08:00');
-    cambiar('fechaFin', '2026-11-27T08:00');
+    cambiar('input[name="nombre"]', '  Ana López  ');
+    cambiar('input[name="email"]', 'ana@example.com');
+    cambiar('input[name="matricula"]', '1234 bcd');
+    cambiar('app-fecha-hora[name="fechaIni"] input[type="date"]', '2026-11-28');
+    cambiar('app-fecha-hora[name="fechaIni"] input[type="time"]', '08:00');
+    cambiar('app-fecha-hora[name="fechaFin"] input[type="date"]', '2026-11-27');
+    cambiar('app-fecha-hora[name="fechaFin"] input[type="time"]', '08:00');
     const boton = pagina.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     boton.click();
     await fixture.whenStable();
     http.expectNone('/api/v1/abonados');
     expect(pagina.querySelector('[role="alert"]')?.textContent).toContain('posterior o igual');
 
-    cambiar('fechaFin', '2026-12-28T08:00');
+    cambiar('app-fecha-hora[name="fechaFin"] input[type="date"]', '2026-12-28');
     boton.click();
     const peticion = http.expectOne('/api/v1/abonados');
     expect(peticion.request.method).toBe('POST');

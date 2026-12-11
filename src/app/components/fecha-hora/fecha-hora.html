@@ -1,0 +1,21 @@
+<label class="conjunto">
+  {{ etiqueta() }}
+  <input #conjunto type="datetime-local" [name]="name()" [value]="valor()" [disabled]="deshabilitado()"
+         (input)="cambiarFechaHora(conjunto.value)" (blur)="tocar()" required>
+</label>
+
+<div class="separado" role="group" [attr.aria-labelledby]="name() + '-titulo'">
+  <span class="titulo" [id]="name() + '-titulo'">{{ etiqueta() }}</span>
+  <div class="controles">
+    <label>
+      Fecha
+      <input #entradaFecha type="date" [value]="fecha()" [disabled]="deshabilitado()"
+             (input)="cambiarFecha(entradaFecha.value)" (blur)="tocar()" required>
+    </label>
+    <label>
+      Hora
+      <input #entradaHora type="time" [value]="hora()" [disabled]="deshabilitado()"
+             (input)="cambiarHora(entradaHora.value)" (blur)="tocar()" required>
+    </label>
+  </div>
+</div>

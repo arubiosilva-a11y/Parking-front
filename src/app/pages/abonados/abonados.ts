@@ -2,13 +2,14 @@ import { DatePipe } from '@angular/common';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule, NgForm } from '@angular/forms';
+import { FechaHora } from '../../components/fecha-hora/fecha-hora';
 import { Abonado, ActivacionAbonado } from '../../models/abonado';
 import { ServicioAbonados } from '../../services/abonado';
 import { mensajeApi } from '../../utils/error-api';
 import { validarMatricula } from '../../utils/matricula';
 
 @Component({
-  imports: [DatePipe, FormsModule],
+  imports: [DatePipe, FechaHora, FormsModule],
   selector: 'app-abonados',
   styleUrl: './abonados.scss',
   templateUrl: './abonados.html',

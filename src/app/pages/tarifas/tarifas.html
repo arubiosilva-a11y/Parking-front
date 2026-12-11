@@ -69,10 +69,8 @@
         Máximo de horas facturables cada 24 horas
         <input type="number" name="horasMaximas" min="1" step="1" [(ngModel)]="horasMaximas" required>
       </label>
-      <label>
-        Fecha y hora de aplicación
-        <input type="datetime-local" name="fechaAplicacion" [(ngModel)]="fechaAplicacion" required>
-      </label>
+      <app-fecha-hora name="fechaAplicacion" etiqueta="Fecha y hora de aplicación"
+                     [(ngModel)]="fechaAplicacion" required />
       <button type="submit">{{ guardando() ? 'Guardando…' : 'Crear tarifa' }}</button>
     </fieldset>
   </form>

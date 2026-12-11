@@ -2,12 +2,13 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule, NgForm } from '@angular/forms';
+import { FechaHora } from '../../components/fecha-hora/fecha-hora';
 import { CatalogoTarifas, Tarifa } from '../../models/tarifa';
 import { ServicioTarifas } from '../../services/tarifa';
 import { mensajeApi } from '../../utils/error-api';
 
 @Component({
-  imports: [CurrencyPipe, DatePipe, FormsModule],
+  imports: [CurrencyPipe, DatePipe, FechaHora, FormsModule],
   selector: 'app-tarifas',
   styleUrl: './tarifas.scss',
   templateUrl: './tarifas.html',

@@ -14,7 +14,7 @@
 }
 .mapa h3 { margin: 0 0 .45rem; font-variant-numeric: tabular-nums; }
 .mapa h3 app-icono { color: var(--tono-texto, var(--texto)); }
-.mapa p { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-bottom: .45rem; font-size: .75rem; }
+.mapa p { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-bottom: .45rem; font-size: .75rem; overflow-wrap: anywhere; }
 .mapa button, .tabla-plazas button { min-height: 2rem; padding: .22rem .5rem; font-size: .75rem; background: var(--superficie); }
 .controles-vista, .selector-vista, .leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .controles-vista { justify-content: space-between; gap: .8rem; margin-top: 1rem; }
@@ -26,4 +26,7 @@
 .cabecera-planta h2 { margin: 0 0 .55rem; }
 .tabla-plazas td { white-space: nowrap; }
 .vacio { margin-top: 1rem; }
-@media (max-width: 35rem) { .filtros label { flex: 1 1 8rem; } }
+
+@media (max-width: 39rem) {
+  .filtros label { flex-basis: 100%; }
+}
