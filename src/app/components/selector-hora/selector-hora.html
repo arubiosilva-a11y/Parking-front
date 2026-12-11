@@ -1,0 +1,35 @@
+<span class="etiqueta-campo" [id]="name() + '-etiqueta'">Hora</span>
+<button #abrirHora type="button" class="abrir"
+        [attr.aria-labelledby]="name() + '-etiqueta ' + name() + '-valor'"
+        aria-haspopup="dialog"
+        [disabled]="deshabilitado()" (click)="abrir(dialogo)" (blur)="!dialogo.open && tocado.emit()">
+  <span [id]="name() + '-valor'" [class.sin-valor]="!valor()">{{ valor() || 'hh:mm' }}</span>
+  <app-icono nombre="hora" />
+</button>
+
+<dialog #dialogo [attr.aria-labelledby]="name() + '-dialogo'" (close)="alCerrar(abrirHora)">
+  <header class="cabecera">
+    <h2 [id]="name() + '-dialogo'">Elegir hora</h2>
+    <button type="button" class="boton secundaria icono-boton" aria-label="Cerrar selector de hora"
+            (click)="dialogo.close()"><app-icono nombre="cerrar" /></button>
+  </header>
+  <div class="contenido">
+    @for (parte of opciones; track parte.etiqueta) {
+      <div class="columna">
+        <span [id]="name() + parte.etiqueta">{{ parte.etiqueta }}</span>
+        <div #lista class="lista" role="group" [attr.aria-labelledby]="name() + parte.etiqueta"
+             (keydown)="navegar($event, lista, parte.seleccion)">
+          @for (opcion of parte.valores; track opcion; let i = $index) {
+            <button type="button" [attr.tabindex]="i === parte.seleccion() ? 0 : -1"
+                    [attr.aria-pressed]="i === parte.seleccion()"
+                    (click)="parte.seleccion.set(i)">{{ opcion }}</button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+  <footer class="acciones">
+    <button type="button" class="boton secundaria" [disabled]="!valor()" (click)="borrar(dialogo)">Borrar hora</button>
+    <button type="button" (click)="aplicar(dialogo)">Aplicar</button>
+  </footer>
+</dialog>

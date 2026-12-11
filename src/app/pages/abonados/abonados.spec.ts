@@ -48,13 +48,26 @@ describe('Abonados', () => {
       botonDia.click();
       await fixture.whenStable();
     };
+    const elegirHora = async (nombre: string, hora: number, minuto: number) => {
+      const selector = pagina.querySelector(`app-fecha-hora[name="${nombre}"] app-selector-hora`)!;
+      const dialogo = selector.querySelector('dialog')!;
+      dialogo.showModal = () => { dialogo.open = true; };
+      dialogo.close = () => { dialogo.open = false; };
+      selector.querySelector<HTMLButtonElement>('.abrir')!.click();
+      await fixture.whenStable();
+      const [horas, minutos] = dialogo.querySelectorAll('.lista');
+      horas.querySelectorAll('button')[hora].click();
+      minutos.querySelectorAll('button')[minuto].click();
+      dialogo.querySelector<HTMLButtonElement>('footer button:last-child')!.click();
+      await fixture.whenStable();
+    };
     cambiar('input[name="nombre"]', '  Ana López  ');
     cambiar('input[name="email"]', 'ana@example.com');
     cambiar('input[name="matricula"]', '1234 bcd');
     await elegirFecha('fechaIni', '28');
-    cambiar('app-fecha-hora[name="fechaIni"] input[type="time"]', '08:00');
+    await elegirHora('fechaIni', 8, 15);
     await elegirFecha('fechaFin', '27');
-    cambiar('app-fecha-hora[name="fechaFin"] input[type="time"]', '08:00');
+    await elegirHora('fechaFin', 18, 45);
     const boton = pagina.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     boton.click();
     await fixture.whenStable();
@@ -67,7 +80,7 @@ describe('Abonados', () => {
     expect(peticion.request.method).toBe('POST');
     expect(peticion.request.body).toEqual({
       nombre: 'Ana López', email: 'ana@example.com', matricula: '1234BCD',
-      fechaIni: '2026-11-28T08:00', fechaFin: '2026-12-28T08:00',
+      fechaIni: '2026-11-28T08:15', fechaFin: '2026-12-28T18:45',
     });
     peticion.flush({ detail: 'Ya existe un abonado con esa matrícula' }, { status: 409, statusText: 'Conflict' });
     await fixture.whenStable();

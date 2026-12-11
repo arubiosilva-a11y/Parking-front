@@ -1,0 +1,56 @@
+@mixin campo {
+  .etiqueta-campo { display: block; margin-block-end: .35rem; font-weight: 600; }
+  .sin-valor { color: var(--texto-secundario); }
+
+  .abrir {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--paso-2);
+    inline-size: 100%;
+    min-block-size: 44px;
+    padding: .5rem .65rem;
+    border-color: var(--borde-control);
+    background: var(--superficie);
+    color: var(--texto);
+    font-size: max(16px, 1rem);
+    text-align: start;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .abrir:is(:hover, :active):not(:disabled) { background: var(--superficie-elevada); }
+}
+
+@mixin dialogo($ancho: 26rem) {
+  dialog {
+    box-sizing: border-box;
+    inline-size: min($ancho, calc(100% - 1.5rem));
+    max-block-size: calc(100dvh - 1.5rem);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--superficie);
+    color: var(--texto);
+    box-shadow: var(--sombra);
+  }
+  dialog[open] { display: flex; flex-direction: column; }
+  dialog::backdrop { background: rgb(15 23 42 / .52); }
+
+  .cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--paso-2);
+    padding: var(--paso-2) var(--paso-3);
+    border-block-end: 1px solid var(--borde);
+  }
+  h2 { margin: 0; }
+
+  .icono-boton {
+    display: grid;
+    place-items: center;
+    inline-size: 40px;
+    min-block-size: 40px;
+    padding: 0;
+  }
+}

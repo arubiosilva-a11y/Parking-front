@@ -7,11 +7,11 @@
 }
 
 <div class="fecha-calendario" [class.solo-calendario]="soloCalendario()">
-  <span class="etiqueta-fecha" [id]="name() + '-etiqueta'">{{ etiqueta() }}</span>
+  <span class="etiqueta-campo" [id]="name() + '-etiqueta'">{{ etiqueta() }}</span>
   <button #abrirCalendario type="button" class="abrir"
           [attr.aria-labelledby]="name() + '-etiqueta ' + name() + '-valor'"
           aria-haspopup="dialog" [disabled]="deshabilitado()" (click)="abrir(dialogo)" (blur)="!dialogo.open && tocar()">
-    <span [id]="name() + '-valor'" [class.sin-fecha]="!valor()">{{ fechaVisible() }}</span>
+    <span [id]="name() + '-valor'" [class.sin-valor]="!valor()">{{ fechaVisible() }}</span>
     <app-icono nombre="calendario" />
   </button>
 

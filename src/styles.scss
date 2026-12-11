@@ -161,12 +161,6 @@ fieldset > label { flex: 1 1 10rem; }
     font-size: max(16px, 1rem);
   }
 
-  // WebKit can size the native date editor from its contents.
-  :is(input[type='date'], input[type='time'])::-webkit-date-and-time-value {
-    min-inline-size: 0;
-    text-align: start;
-  }
-
   @supports (appearance: base-select) and selector(::picker(select)) {
     select, select::picker(select) { appearance: base-select; }
 

@@ -1,10 +1,11 @@
 import { Component, computed, input, signal } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Calendario } from '../calendario/calendario';
+import { SelectorHora } from '../selector-hora/selector-hora';
 
 @Component({
   selector: 'app-fecha-hora',
-  imports: [Calendario, FormsModule],
+  imports: [Calendario, FormsModule, SelectorHora],
   templateUrl: './fecha-hora.html',
   styleUrl: './fecha-hora.scss',
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: FechaHora, multi: true }],

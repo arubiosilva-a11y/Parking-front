@@ -1,52 +1,14 @@
+@use '../../../estilos/selector';
+
+@include selector.campo;
+@include selector.dialogo;
+
 :host { display: block; min-inline-size: 0; flex: 1 1 10rem; }
 .fecha-calendario { display: none; }
 .fecha-calendario:is(.solo-calendario, :has(dialog[open])) { display: block; }
 :host(:has(dialog[open])) .fecha-nativa { display: none; }
-.etiqueta-fecha { display: block; margin-block-end: .35rem; font-weight: 600; }
-
-.abrir {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--paso-2);
-  inline-size: 100%;
-  min-block-size: 44px;
-  padding: .5rem .65rem;
-  border-color: var(--borde-control);
-  background: var(--superficie);
-  color: var(--texto);
-  font-size: max(16px, 1rem);
-  text-align: start;
-  -webkit-tap-highlight-color: transparent;
-}
-.abrir:is(:hover, :active):not(:disabled) { background: var(--superficie-elevada); }
-.sin-fecha { color: var(--texto-secundario); }
 :host(.ng-invalid.ng-touched) .abrir, :host(.ng-invalid.ng-touched) input { border-color: var(--error); }
 
-dialog {
-  box-sizing: border-box;
-  inline-size: min(26rem, calc(100% - 1.5rem));
-  max-block-size: calc(100dvh - 1.5rem);
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
-  background: var(--superficie);
-  color: var(--texto);
-  box-shadow: var(--sombra);
-}
-dialog[open] { display: flex; flex-direction: column; }
-dialog::backdrop { background: rgb(15 23 42 / .52); }
-
-.cabecera {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--paso-2);
-  padding: var(--paso-2) var(--paso-3);
-  border-block-end: 1px solid var(--borde);
-}
-h2 { margin: 0; }
 .contenido {
   min-block-size: 0;
   padding: var(--paso-3);
@@ -61,13 +23,6 @@ h2 { margin: 0; }
 }
 .mes { font-weight: 700; text-align: center; }
 .mes::first-letter { text-transform: uppercase; }
-.icono-boton {
-  display: grid;
-  place-items: center;
-  inline-size: 40px;
-  min-block-size: 40px;
-  padding: 0;
-}
 .semana, .dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .semana {
   margin-block-start: var(--paso-3);

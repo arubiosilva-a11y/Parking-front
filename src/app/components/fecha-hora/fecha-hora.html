@@ -10,10 +10,7 @@
     <app-calendario [name]="name() + '-fecha'" etiqueta="Fecha" [tituloCalendario]="etiqueta()" soloCalendario
                     [ngModel]="fecha()" (ngModelChange)="cambiarFecha($event)"
                     [ngModelOptions]="{ standalone: true }" [disabled]="deshabilitado()" required />
-    <label>
-      Hora
-      <input #entradaHora type="time" [value]="hora()" [disabled]="deshabilitado()"
-             (input)="cambiarHora(entradaHora.value)" (blur)="tocar()" required>
-    </label>
+    <app-selector-hora [name]="name() + '-hora'" [valor]="hora()" [deshabilitado]="deshabilitado()"
+                       (horaCambiada)="cambiarHora($event)" (tocado)="tocar()" />
   </div>
 </div>
